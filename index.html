@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio-Entwurf für Architektur, Bauen im Bestand und digitale Planung.">
+  <meta name="theme-color" content="#f6f4ee">
+  <title>Portfolio · Architektur und digitale Planung</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body id="start">
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header shell">
+    <a class="wordmark" href="#start" aria-label="Portfolio, zum Seitenanfang">
+      <span class="mark" aria-hidden="true"></span>Portfolio<span class="wordmark-period" aria-hidden="true">.</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#projekte">Projekte</a>
+      <a href="#profil">Profil</a>
+      <a class="nav-contact" href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="inhalt">
+    <section class="intro shell" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow">Architektur &amp; digitale Planung</p>
+        <h1 id="intro-title">Räume mit<br>Perspektive<span>.</span></h1>
+        <p class="intro-description">Ein Portfolio für Entwurf, Bauen im Bestand und digitale Planung.</p>
+        <a class="button" href="#projekte">Projekte ansehen</a>
+      </div>
+      <figure class="hero-image">
+        <img src="./bilder/lernhaus.webp" width="1536" height="1024" alt="Zweigeschossiges Lernhaus mit Holzfassade, breitem Dach und begrüntem Vorplatz" fetchpriority="high">
+        <figcaption>Lernhaus am Hang · KI-Illustration</figcaption>
+      </figure>
+    </section>
+
+    <section class="work shell" id="projekte" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">Ausgewählte Projekte</h2>
+        <p>Beispielprojekte für diesen Entwurf</p>
+      </div>
+
+      <div class="projects">
+        <article class="project">
+          <img class="project-image project-image-school" src="./bilder/lernhaus.webp" width="1536" height="1024" alt="Blick entlang der vertikalen Holzlamellen des Lernhauses" loading="lazy">
+          <div class="project-copy">
+            <p class="category">Entwurf</p>
+            <h3>Lernhaus am Hang</h3>
+            <p>Ein Schulhaus, das den Hang für Unterricht und Pausen im Freien nutzt.</p>
+            <details>
+              <summary aria-label="Projektdetails zu Lernhaus am Hang">Projektdetails</summary>
+              <p>Das Beispiel zeigt eine kompakte Schule in Holzbauweise. Ein überdachter Vorplatz verbindet den Eingang mit dem Pausenhof. Im Obergeschoss passen sich die Lernräume dem Geländeverlauf an und öffnen sich zum Grün.</p>
+            </details>
+          </div>
+        </article>
+
+        <article class="project">
+          <img class="project-image" src="./bilder/werkstatt.webp" width="1536" height="1024" alt="Umgenutzte Werkstatt mit Sichtziegeln, hohen Fenstern und neuer Sitzbank aus Holz" loading="lazy">
+          <div class="project-copy">
+            <p class="category">Bauen im Bestand</p>
+            <h3>Werkstatt im Wandel</h3>
+            <p>Eine alte Werkstatt bekommt Raum für gemeinsames Arbeiten und Lesen.</p>
+            <details>
+              <summary aria-label="Projektdetails zu Werkstatt im Wandel">Projektdetails</summary>
+              <p>In diesem Umnutzungsbeispiel prägen Ziegelwände und Dachtragwerk weiterhin den Raum. Einbauten aus Holz bündeln Sitzplätze und Stauraum. Die Fläche in der Mitte bleibt für Gruppenarbeit und Veranstaltungen frei.</p>
+            </details>
+          </div>
+        </article>
+
+        <article class="project">
+          <img class="project-image" src="./bilder/fassade.webp" width="1536" height="1024" alt="Terrakottafarbene Fassadenlamellen mit tiefen Schatten" loading="lazy">
+          <div class="project-copy">
+            <p class="category">Digitale Planung</p>
+            <h3>Studie in Terrakotta</h3>
+            <p>Eine Fassadenstudie zu Material, Lamellenabstand und Schattenwurf.</p>
+            <details>
+              <summary aria-label="Projektdetails zu Studie in Terrakotta">Projektdetails</summary>
+              <p>Die Studie untersucht, wie verschiedene Lamellenabstände die Fassade bei wechselndem Licht wirken lassen. Ein digitales Modell macht die Varianten in der Gesamtansicht und im Detail vergleichbar.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="profile shell" id="profil" aria-labelledby="profile-title">
+      <h2 id="profile-title">Profil</h2>
+      <div>
+        <p class="profile-lead">Vom Blick auf den Bestand bis zur digitalen Ausarbeitung.</p>
+        <p>Mich interessiert, wie aus einem Ort und seinen Anforderungen ein nachvollziehbarer Entwurf entsteht. In diesem Portfolio finden Entwurf, Bestandsplanung und digitale Werkzeuge zusammen.</p>
+        <p class="draft-note">Beispieltext für das persönliche Profil</p>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt" aria-labelledby="contact-title">
+      <div class="contact-inner shell">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2 id="contact-title">Schreib mir<span>.</span></h2>
+          <p>Für Fragen zu einem Projekt oder eine mögliche Zusammenarbeit.</p>
+        </div>
+        <div class="contact-action">
+          <a class="button button-light" href="mailto:?subject=Anfrage%20zum%20Portfolio" aria-describedby="email-note">E-Mail schreiben</a>
+          <p id="email-note">Die persönliche E-Mail-Adresse folgt.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <small>Portfolio-Entwurf · Texte und KI-Bilder dienen als Beispiele</small>
+    <a href="#start">Nach oben</a>
+  </footer>
+</body>
+</html>
