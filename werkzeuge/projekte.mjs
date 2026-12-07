@@ -159,4 +159,11 @@ export const projekte = [
     text: 'Die Faltung und Überlagerung transparenter Papierschichten verändert, wie das Licht durch das Modell fällt. Die Materialstudie untersucht diesen Effekt an zwei Varianten eines Papiersterns.',
     bild: { datei: 'faltstern.webp', breite: 791, hoehe: 1405, alt: 'Zwei helle Papierfaltsterne vor schwarzem Hintergrund', beschriftung: 'Fotografie der Faltmodelle' },
   },
+  {
+    id: 'berufsprojekt',
+    titel: 'Berufsprojekt',
+    art: 'Projektvorlage',
+    gruppe: 'Berufspraxis',
+    vorlage: true,
+  },
 ];

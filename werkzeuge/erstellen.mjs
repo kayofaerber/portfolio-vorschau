@@ -79,25 +79,36 @@ function bildkarte(projekt, hero = false) {
 function archivreihen(gruppe) {
   return gruppe.map((projekt) => {
     const motiv = projekt.vorschau ?? projekt.bild;
+    const miniatur = motiv
+      ? bild(motiv, { klasse: 'archive-thumbnail', dekorativ: true })
+      : projekt.vorlage ? '<span class="archive-thumbnail archive-placeholder" aria-hidden="true"></span>' : '';
     return `<li>
           <a class="archive-row" href="${projektlink(projekt)}">
             <span class="archive-title">${html(projekt.titel)}</span>
             <span class="archive-type small">${html(projekt.art)}</span>
-            <span class="archive-year small">${html(projekt.jahr)}</span>
-            ${motiv ? bild(motiv, { klasse: 'archive-thumbnail', dekorativ: true }) : ''}
+            <span class="archive-year small">${html(projekt.jahr ?? '')}</span>
+            ${miniatur}
           </a>
         </li>`;
   }).join('\n        ');
 }
 
 function archivliste() {
-  const gruppen = [...new Set(projekte.map((projekt) => projekt.gruppe))];
-  return gruppen.map((gruppe) => `<section class="archive-group" aria-label="${html(gruppe)}">
-      <h2 class="group-title">${html(gruppe)}</h2>
+  const gruppen = [...new Set(projekte.map((projekt) => projekt.gruppe))].map((titel) => ({
+    titel,
+    id: titel.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+  }));
+  const spruenge = gruppen.map(({ id, titel }) => `<a href="#${id}">${html(titel)}</a>`).join('\n      ');
+  const abschnitte = gruppen.map(({ id, titel }) => `<section class="archive-group" id="${id}" aria-labelledby="gruppe-${id}">
+      <h2 class="group-title" id="gruppe-${id}">${html(titel)}</h2>
       <ul class="archive">
-        ${archivreihen(projekte.filter((projekt) => projekt.gruppe === gruppe))}
+        ${archivreihen(projekte.filter((projekt) => projekt.gruppe === titel))}
       </ul>
     </section>`).join('\n    ');
+  return `<nav class="archive-nav" aria-label="Projektbereiche">
+      ${spruenge}
+    </nav>
+    ${abschnitte}`;
 }
 
 function abbildung(motiv, hauptbild = false) {
@@ -112,12 +123,23 @@ function projektseite(projekt) {
   const merkmale = [
     ['Art', projekt.art], ['Jahr', projekt.jahr], ['Ort', projekt.ort],
     ['Hochschule', projekt.hochschule], ['Büro', projekt.buero],
-    ['Team', projekt.team], ['Mein Beitrag', projekt.beitrag],
+    ['Team', projekt.team],
   ].filter(([, wert]) => wert);
   const meta = merkmale.map(([feld, wert]) => `<div><dt>${feld}</dt><dd>${html(wert)}</dd></div>`).join('\n        ');
-  const galerie = projekt.galerie?.length ? `<section class="project-gallery" aria-label="Projektgalerie">
-      ${projekt.galerie.map((motiv) => abbildung(motiv)).join('\n      ')}
+  const titelbild = projekt.bild
+    ? abbildung(projekt.bild, true)
+    : projekt.vorlage ? '<div class="project-main-image"><p class="image-slot image-slot-cover small">Platz für ein Titelbild</p></div>' : '';
+  const galeriebilder = projekt.galerie?.length
+    ? projekt.galerie.map((motiv) => abbildung(motiv)).join('\n      ')
+    : projekt.vorlage ? '<p class="image-slot small">Projektbild</p>\n      <p class="image-slot small">Plan oder Detail</p>' : '';
+  const galerie = galeriebilder ? `<section class="project-gallery" aria-label="Projektgalerie">
+      ${galeriebilder}
     </section>` : '';
+  const beitrag = projekt.beitrag || projekt.vorlage ? `
+        <section class="project-role" aria-labelledby="mein-beitrag">
+          <h2 id="mein-beitrag" class="section-title">Mein Beitrag</h2>
+          <p>${html(projekt.beitrag || 'Meine Aufgaben und mein Anteil am Projekt werden hier ergänzt.')}</p>
+        </section>` : '';
 
   return layout({ titel: projekt.titel, beschreibung: projekt.text || projekt.titel, pfad: '../', inhalt: `  <main id="inhalt" class="shell">
     <header class="project-header heading-block">
@@ -125,12 +147,12 @@ function projektseite(projekt) {
       <h1 class="display-title">${html(projekt.titel)}</h1>
       ${projekt.untertitel ? `<p class="project-subtitle">${html(projekt.untertitel)}</p>` : ''}
     </header>
-    ${projekt.bild ? abbildung(projekt.bild, true) : ''}
+    ${titelbild}
     <section class="project-info" aria-labelledby="zum-projekt">
       <div class="project-copy">
         <h2 id="zum-projekt" class="section-title">Zum Projekt</h2>
         <p>${html(projekt.text || 'Die Projektbeschreibung wird ergänzt.')}</p>
-        ${projekt.bild || galerie ? '' : '<p class="small">Pläne und Abbildungen werden ergänzt.</p>'}
+        ${projekt.bild || galerie ? '' : '<p class="small">Pläne und Abbildungen werden ergänzt.</p>'}${beitrag}
       </div>
       <dl class="project-meta">
         ${meta}
