@@ -14,7 +14,7 @@ function html(wert) {
   return String(wert).replace(/[&<>"']/g, (zeichenwert) => zeichen[zeichenwert]);
 }
 
-function layout({ titel, beschreibung, pfad = './', aktiv, inhalt }) {
+function layout({ titel, beschreibung, pfad = './', aktiv, inhalt, berufspraxis = false }) {
   const links = seiten.map((seite) => {
     const aktuell = seite.datei === aktiv ? ' aria-current="page"' : '';
     return `        <a href="${pfad}${seite.datei}"${aktuell}>${seite.titel}</a>`;
@@ -28,7 +28,7 @@ function layout({ titel, beschreibung, pfad = './', aktiv, inhalt }) {
   <meta name="description" content="${html(beschreibung)}">
   <meta name="theme-color" content="#f7f7f4">
   <title>${html(titel)} · ${name}</title>
-  <link rel="stylesheet" href="${pfad}styles.css">
+  <link rel="stylesheet" href="${pfad}styles.css">${berufspraxis ? `\n  <link rel="stylesheet" href="${pfad}berufspraxis.css">` : ''}
   <script src="${pfad}menue.js" defer></script>
 </head>
 <body id="anfang">
@@ -141,7 +141,7 @@ function projektseite(projekt) {
           <p>${html(projekt.beitrag || 'Meine Aufgaben und mein Anteil am Projekt werden hier ergänzt.')}</p>
         </section>` : '';
 
-  return layout({ titel: projekt.titel, beschreibung: projekt.text || projekt.titel, pfad: '../', inhalt: `  <main id="inhalt" class="shell">
+  return layout({ titel: projekt.titel, beschreibung: projekt.text || projekt.titel, pfad: '../', berufspraxis: Boolean(beitrag || projekt.vorlage), inhalt: `  <main id="inhalt" class="shell">
     <header class="project-header heading-block">
       <a class="access-link" href="../projekte.html">Projektübersicht</a>
       <h1 class="display-title">${html(projekt.titel)}</h1>
@@ -193,7 +193,7 @@ const home = layout({ titel: 'Architekturportfolio', beschreibung: `Ausgewählte
     </section>
   </main>` });
 
-const archiv = layout({ titel: 'Projektübersicht', beschreibung: `Projektübersicht im Architekturportfolio von ${name}.`, aktiv: 'projekte.html', inhalt: `  <main id="inhalt" class="shell">
+const archiv = layout({ titel: 'Projektübersicht', beschreibung: `Projektübersicht im Architekturportfolio von ${name}.`, aktiv: 'projekte.html', berufspraxis: true, inhalt: `  <main id="inhalt" class="shell">
     <header class="heading-block">
       <h1 class="display-title">Projekte</h1>
     </header>
