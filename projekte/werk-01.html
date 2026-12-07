@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Der Entwurf kombiniert eine Halle für produzierendes Gewerbe mit einem Turm für kleinteiligere Nutzungen. Gemeinsame Erschließung und geteilte Räume verbinden beide Teile.">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="#ffffff">
   <title>Werk 01 · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
 </head>
 <body id="anfang">
@@ -22,21 +23,39 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="shell">
-    <header class="project-header heading-block">
-      <a class="access-link" href="../projekte.html">Projektübersicht</a>
-      <h1 class="display-title">Werk 01</h1>
-      <p class="project-subtitle">Production Gate Graz</p>
-    </header>
-    <figure class="project-main-image">
+  <main id="inhalt" class="project-page shell">
+    <div class="project-opening">
+      <header class="project-header heading-block">
+        <a class="access-link" href="../projekte.html">Projektübersicht</a>
+        <h1 class="display-title">Werk 01</h1>
+        <p class="project-subtitle">Production Gate Graz</p>
+        <nav class="project-jumps" aria-label="Auf dieser Projektseite">
+          <a href="#bilder">Bilder</a>
+          <a href="#beschreibung">Beschreibung</a>
+          <a href="#konzept">Konzept</a>
+          <a href="#plaene">Pläne</a>
+        </nav>
+      </header>
+      <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
+        <h2 id="visualisierungen" class="visual-heading small">Bilder &amp; Visualisierungen</h2>
+        <figure class="project-main-image">
         <img src="../assets/bilder/werk-01.webp" alt="Außenperspektive des mehrgeschossigen Werkstattgebäudes in Graz" width="1600" height="1600" fetchpriority="high">
         <figcaption class="caption">Außenperspektive</figcaption>
       </figure>
-    <section class="project-info" aria-labelledby="zum-projekt">
+      </section>
+    </div>
+    <section class="project-info" id="beschreibung" aria-labelledby="zum-projekt">
       <div class="project-copy">
-        <h2 id="zum-projekt" class="section-title">Zum Projekt</h2>
-        <p>Der Entwurf kombiniert eine Halle für produzierendes Gewerbe mit einem Turm für kleinteiligere Nutzungen. Gemeinsame Erschließung und geteilte Räume verbinden beide Teile.</p>
-        
+        <h2 id="zum-projekt" class="section-title">Projektbeschreibung</h2>
+        <details class="project-description">
+          <summary>
+            <span class="description-lead">Der Entwurf kombiniert eine Halle für produzierendes Gewerbe mit einem Turm für kleinteiligere Nutzungen. Gemeinsame Erschließung und geteilte Räume verbinden beide Teile.</span>
+            <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
+          </summary>
+          <div class="description-extra">
+            <p>In der Halle sind unter anderem Holz- und Metallwerkstätten vorgesehen. Der Turm ergänzt kleinere Einheiten und gemeinschaftliche Angebote. In Grundriss und Schnitt wird deutlich, wie die verschiedenen Raumgrößen und Geschosshöhen zusammenwirken.</p>
+          </div>
+        </details>
       </div>
       <dl class="project-meta">
         <div><dt>Art</dt><dd>Studioentwurf</dd></div>
@@ -46,7 +65,24 @@
         <div><dt>Team</dt><dd>mit Johannes Grymer</dd></div>
       </dl>
     </section>
-    
+    <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
+      <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
+      <div class="concept-steps">
+        <div><h3>Produktion braucht verschiedene Maßstäbe</h3><p>Große Werkstätten und kleinere Betriebe stellen unterschiedliche Anforderungen an Fläche, Höhe und Zugang.</p></div>
+        <div><h3>Halle und Turm verbinden</h3><p>Ein gemeinsamer Kern ordnet die Erschließung und verbindet die beiden Gebäudeteile.</p></div>
+      </div>
+    </section>
+    <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
+      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
+      <div class="plan-gallery">
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/werk-01-plaene.webp" target="_blank" rel="noopener" aria-label="Grundrisse und Gebäudeschnitt vergrößern (neuer Tab)">
+          <img src="../assets/bilder/werk-01-plaene.webp" alt="Zwei Grundrisse und ein Schnitt durch Werkhalle und Turm" width="1020" height="1468" loading="lazy">
+        </a>
+        <figcaption class="caption">Grundrisse und Gebäudeschnitt</figcaption>
+      </figure>
+      </div>
+    </section>
     <a class="access-link back-end" href="../projekte.html">Alle Projekte</a>
   </main>
   <footer class="site-footer shell">

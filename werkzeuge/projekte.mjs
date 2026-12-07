@@ -18,11 +18,20 @@ export const projekte = [
     hochschule: 'Technische Universität München',
     gruppe: 'Studium',
     text: 'Die Masterthesis untersucht, wie sich Hanf, Holz und Lehm im städtischen Wohnungsbau einsetzen lassen. Der Entwurf für ein Wohnhaus an der Ligsalzstraße übersetzt die Materialstudien in eine konkrete Bauaufgabe.',
+    vertiefung: ['Die Untersuchung wechselt zwischen Material und Gebäude. Der Grundriss zeigt, wie das Haus zwischen Straße, Nachbarbebauung und Hof vermittelt. Im Fassadenschnitt lässt sich dieselbe Fragestellung im Detail nachvollziehen, etwa an den Übergängen zwischen Wand, Geschossdecke und Öffnung.'],
+    konzept: [
+      { titel: 'Material als Ausgangspunkt', text: 'Hanf, Holz und Lehm werden daraufhin untersucht, welche Aufgaben sie im Bau übernehmen können.' },
+      { titel: 'Vom Detail zum Stadthaus', text: 'Die Materialstudien werden an einem konkreten Wohnhaus erprobt, vom Grundriss bis zum Fassadenaufbau.' },
+    ],
     bild: { datei: 'l25-strasse.webp', breite: 1093, hoehe: 1640, alt: 'Straßenperspektive des Wohnhauses L25 zwischen zwei Bestandsgebäuden', beschriftung: 'Straßenansicht, Entwurfsvisualisierung' },
     vorschau: { datei: 'l25-hof.webp', alt: 'Begrünter Hof mit Balkonen des Wohnhauses L25' },
     galerie: [
       { datei: 'l25-hof.webp', alt: 'Garten mit Balkonen und Sitzbereichen am Wohnhaus', beschriftung: 'Hofperspektive' },
       { datei: 'l25-innen.webp', alt: 'Innenraum mit sichtbaren Holzbalken und einer langen Fensterseite', beschriftung: 'Innenperspektive' },
+    ],
+    plaene: [
+      { datei: 'l25-grundriss.webp', breite: 2450, hoehe: 1677, alt: 'Grundriss des Erdgeschosses mit angrenzender Bebauung und Hof', beschriftung: 'Erdgeschoss im Umfeld' },
+      { datei: 'l25-fassadenschnitt.webp', breite: 619, hoehe: 1950, alt: 'Vertikaler Schnitt durch die Fassade und ihre Geschossanschlüsse', beschriftung: 'Fassadenschnitt' },
     ],
   },
   {
@@ -35,12 +44,51 @@ export const projekte = [
     hochschule: 'Technische Universität München',
     gruppe: 'Studium',
     team: 'mit Robin Rüger',
-    text: 'Der Entwurf aus dem Studio Transformative Stadt untersucht, wie ein Gebäude als Parkgarage und als Konzertsaal funktionieren kann. Rampen, Geschosse und Tragwerk bilden den gemeinsamen räumlichen Rahmen für beide Nutzungen.',
-    bild: { datei: 'kulturgarage.webp', breite: 1650, hoehe: 971, alt: 'Blick in den Konzertsaal mit umlaufenden roten Rängen', beschriftung: 'Nutzung als Konzertsaal' },
-    galerie: [
-      { datei: 'kulturgarage-garage.webp', alt: 'Perspektive der zentralen Rampe mit Fahrzeugen', beschriftung: 'Nutzung als Parkgarage' },
-      { datei: 'kulturgarage-modell.webp', alt: 'Architekturmodell mit ovaler Öffnung im Hof und umlaufender Bebauung', beschriftung: 'Ausschnitt aus dem Gruppenmodell' },
+    text: 'Die Kulturgarage bringt Parken und Konzert in einer Halle unter dem Hof eines Sendlinger Wohnblocks zusammen. Der Entwurf entstand im Studio Transformative Stadt.',
+    vertiefung: ['Die Parkgarage nutzt die Rampe als Fahrweg und rote Stahlplattformen als Stellflächen. In der Konzertvariante nimmt der ovale Raum Bühne und Bestuhlung auf. Die gestaffelten Ebenen werden zu Zuschauerrängen und richten den Blick auf die Bühne.'],
+    konzept: [
+      { titel: 'Ein Raum für beide Nutzungen', text: 'Tragwerk, Rampen und Geschosse geben der Halle ihren Grundriss. Die ovale Mitte bleibt beim Nutzungswechsel erkennbar.' },
+      { titel: 'Von der Fahrspur zum Zuschauerraum', text: 'Die Garage organisiert die Bewegung der Autos um die Mitte. Im Konzertbetrieb stehen Bühne, Sitzplätze und die Sicht von den umlaufenden Rängen im Vordergrund.' },
     ],
+    bild: { datei: 'kulturgarage-rampe.webp', breite: 1300, hoehe: 823, alt: 'Zwei festlich gekleidete Personen gehen eine gebogene Betonrampe entlang', beschriftung: 'Über die Rampe zum Konzert' },
+    vorschau: { datei: 'kulturgarage.webp', breite: 1650, hoehe: 971, alt: 'Blick in den Konzertsaal mit umlaufenden roten Rängen' },
+    konzeptbilder: [
+      { datei: 'kulturgarage-nutzungskonzept.webp', breite: 1500, hoehe: 1134, alt: 'Farbiges Volumendiagramm mit der unterirdischen Halle unter dem Wohnblock', beschriftung: 'Nutzungskonzept' },
+      { datei: 'kulturgarage-axonometrie.webp', breite: 2000, hoehe: 1647, alt: 'Axonometrie des Wohnblocks mit offenem Hof und der umliegenden Bebauung', beschriftung: 'Die Kulturgarage im Quartier' },
+      { datei: 'kulturgarage-schwarzplan.webp', breite: 1599, hoehe: 1496, alt: 'Schwarzplan von Sendling mit rot hervorgehobenem Projekt', beschriftung: 'Schwarzplan Sendling' },
+    ],
+    praesentation: {
+      titel: 'Von der Parkgarage zur Konzerthalle',
+      lage: 'Die Kulturgarage liegt unter dem Hof eines Wohnblocks in München-Sendling. Wie lässt sich dieser Raum so entwerfen, dass er sowohl den Fahrverkehr einer Garage als auch einen Konzertabend aufnehmen kann?',
+      umschaltbar: true,
+      paare: [
+        {
+          zustand: 'Struktur',
+          bild: { datei: 'kulturgarage-struktur.webp', breite: 1600, hoehe: 941, alt: 'Innenperspektive der unmöblierten Halle mit ovaler Mitte, Stützen und gestaffelten Ebenen', beschriftung: 'Gemeinsame Raumstruktur' },
+          plaene: [{ datei: 'kulturgarage-ug-struktur.webp', breite: 2400, hoehe: 1291, alt: 'Untergeschoss ohne Nutzungseinbauten mit Tragwerksraster und ovaler Hallenmitte', beschriftung: 'Untergeschoss · Struktur' }],
+        },
+        {
+          zustand: 'Garage',
+          bild: { datei: 'kulturgarage-garage.webp', breite: 1440, hoehe: 847, alt: 'Innenperspektive der Parkgarage mit Fahrzeugen auf roten Stahlplattformen', beschriftung: 'Nutzung als Parkgarage' },
+          plaene: [{ datei: 'kulturgarage-ug-garage.webp', breite: 2400, hoehe: 1291, alt: 'Untergeschoss als Parkgarage mit Fahrspur und Stellplätzen in der ovalen Halle', beschriftung: 'Untergeschoss · Parkgarage' }],
+        },
+        {
+          zustand: 'Konzerthalle',
+          bild: { datei: 'kulturgarage.webp', breite: 1650, hoehe: 971, alt: 'Innenperspektive der Konzerthalle mit Bühne, Flügel und umlaufenden roten Rängen', beschriftung: 'Nutzung als Konzerthalle' },
+          plaene: [{ datei: 'kulturgarage-ug-konzert.webp', breite: 2400, hoehe: 1291, alt: 'Untergeschoss als Konzerthalle mit Bühne und Sitzreihen in der ovalen Halle', beschriftung: 'Untergeschoss · Konzerthalle' }],
+        },
+      ],
+      weiterePlaeneOffen: true,
+      weiterePlaene: [
+        { datei: 'kulturgarage-erdgeschoss.webp', breite: 2400, hoehe: 1328, alt: 'Erdgeschoss des Wohnblocks mit Hof, Rampenzugang und umliegenden Freiflächen', beschriftung: 'Erdgeschoss im Umfeld' },
+        { datei: 'kulturgarage-laengsschnitt.webp', breite: 2400, hoehe: 721, alt: 'Längsschnitt durch den Baukörper und die darunterliegenden Rampenebenen', beschriftung: 'Längsschnitt' },
+        { datei: 'kulturgarage-querschnitt.webp', breite: 2200, hoehe: 872, alt: 'Querschnitt durch die Bebauung und die unterirdische Halle', beschriftung: 'Querschnitt' },
+      ],
+      modellfotos: [
+        { datei: 'kulturgarage-strukturmodell.webp', breite: 1600, hoehe: 1202, alt: 'Filigranes Tragwerksmodell der langgestreckten Halle auf einer roten Grundplatte', beschriftung: 'Strukturmodell der Halle' },
+        { datei: 'kulturgarage-modell.webp', breite: 1440, hoehe: 1081, alt: 'Blick auf die ovale Öffnung im Hof des Gruppenmodells mit umliegenden Wohnfassaden', beschriftung: 'Ausschnitt aus dem Gruppenmodell' },
+      ],
+    },
   },
   {
     id: 'sendlinger-blocks',
@@ -53,6 +101,13 @@ export const projekte = [
     gruppe: 'Studium',
     team: 'mit Robin Rüger',
     text: 'Die Studie verbindet Wohnen und Gewerbe in einer Blockstruktur. Eine Hockeyhalle und eine Kleinmarkthalle sind als Nutzungspaar Teil des städtebaulichen Vorschlags.',
+    vertiefung: ['Die Studie zoomt vom Quartier in die Halle. Die Axonometrie zeigt, wie der Block im Stadtgefüge liegt. Die zwei Innenperspektiven vergleichen anschließend, wie derselbe Raum als Sporthalle und als Markthalle wirken kann.'],
+    konzept: [
+      { titel: 'Der Block im Quartier', text: 'Die Blockstruktur ordnet Wohnen und Gewerbe und gibt der Halle einen Platz im städtebaulichen Gefüge.' },
+      { titel: 'Vom Sport zum Markt', text: 'Ein Paar von Innenperspektiven untersucht, wie sich der Hallenraum für Sport und für Marktstände lesen lässt.' },
+    ],
+    bild: { datei: 'sendlinger-visualisierung.webp', breite: 1256, hoehe: 827, alt: 'Zwei Innenperspektiven derselben Halle mit Hockeyfeld und Marktständen', beschriftung: 'Hockeyhalle und Kleinmarkthalle im Vergleich' },
+    plaene: [{ datei: 'sendlinger-axonometrie.webp', breite: 904, hoehe: 1025, alt: 'Städtebauliche Axonometrie des Blockentwurfs mit seiner Umgebung', beschriftung: 'Blockstruktur im Quartier' }],
   },
   {
     id: 'pinakothek',
@@ -65,11 +120,45 @@ export const projekte = [
     gruppe: 'Studium',
     team: 'mit Tom Prante',
     text: 'Der Museumsentwurf setzt sich mit dem Bestand im Münchner Kunstareal auseinander. Der Rückbau ausgewählter Teile öffnet das Grundstück zur Maxvorstadt. Eine große Halle bildet das Zentrum des Entwurfs.',
-    bild: { datei: 'pinakothek.webp', breite: 2048, hoehe: 1412, alt: 'Blick durch die Stützen einer Halle auf den Museumsentwurf im Kunstareal', beschriftung: 'Blick auf die Pinakothek' },
-    galerie: [
-      { datei: 'pinakothek-halle.webp', alt: 'Mehrgeschossige Museumshalle mit zentraler Treppenanlage unter einem Glasdach', beschriftung: 'Zentrale Halle' },
-      { datei: 'pinakothek-ecke.webp', alt: 'Museumsentwurf zwischen Bäumen im öffentlichen Freiraum', beschriftung: 'Ansicht aus dem Stadtraum' },
+    vertiefung: ['Der Entwurf lässt sich über zwei Maßstäbe lesen. Im Erdgeschossplan steht das Verhältnis zwischen Museum, Freiraum und Stadtraum im Vordergrund. Im Längsschnitt wird sichtbar, wie die zentrale Halle über mehrere Geschosse die innere Organisation bestimmt.'],
+    konzept: [
+      { titel: 'Zum Stadtraum öffnen', text: 'Der Entwurf untersucht, welche Teile des Bestands zurückgebaut werden, um das Grundstück zur Maxvorstadt zu öffnen.' },
+      { titel: 'Die Halle als Mitte', text: 'Die zentrale Halle gibt dem Museum einen räumlichen Schwerpunkt und macht seine Geschosse im Zusammenhang erfahrbar.' },
     ],
+    bild: { datei: 'pinakothek.webp', breite: 2048, hoehe: 1412, alt: 'Blick durch die Stützen einer Halle auf den Museumsentwurf im Kunstareal', beschriftung: 'Blick auf die Pinakothek' },
+    konzeptbilder: [
+      { datei: 'pinakothek-konzept.webp', breite: 1731, hoehe: 1900, alt: 'Drei Axonometrien zeigen den Bestand, den Rückbau zur Maxvorstadt und den Endzustand des Museums', beschriftung: 'Bestand, Rückbau und Endzustand' },
+      { datei: 'pinakothek-axonometrie.webp', breite: 2400, hoehe: 1686, alt: 'Der Museumsentwurf in einer Axonometrie mit den umliegenden Gebäuden des Kunstareals', beschriftung: 'Entwurf im Kunstareal' },
+      { datei: 'pinakothek-kunstareal-gedreht.webp', breite: 1684, hoehe: 2400, alt: 'Lageplan mit der Pinakothek und den umliegenden Museen im Münchner Kunstareal', beschriftung: 'Kunstareal im Stadtgrundriss' },
+    ],
+    praesentation: {
+      lage: 'Im Münchner Kunstareal steht die Pinakothek inmitten mehrerer Museen und öffentlicher Freiräume. Wie lässt sich der Standort zur Maxvorstadt öffnen und mit dem umliegenden Stadtraum verbinden?',
+      paare: [
+        {
+          bild: { datei: 'pinakothek-ecke.webp', breite: 1440, hoehe: 994, alt: 'Museumsentwurf zwischen Bäumen im öffentlichen Freiraum', beschriftung: 'Ansicht aus dem Stadtraum' },
+          plaene: [{ datei: 'pinakothek-eg-stadtraum.webp', breite: 2400, hoehe: 1683, alt: 'Erdgeschoss und Außenanlagen der Pinakothek mit angrenzenden Straßen und Nachbargebäuden', beschriftung: 'Erdgeschoss im Stadtraum' }],
+        },
+        {
+          bild: { datei: 'pinakothek-halle.webp', breite: 1440, hoehe: 993, alt: 'Mehrgeschossige Museumshalle mit zentraler Treppenanlage unter einem Glasdach', beschriftung: 'Zentrale Halle' },
+          plaene: [
+            { datei: 'pinakothek-ostansicht.webp', breite: 2400, hoehe: 442, alt: 'Ostansicht des Museums mit den angrenzenden Gebäuden und Bäumen', beschriftung: 'Ansicht Ost' },
+            { datei: 'pinakothek-laengsschnitt.webp', breite: 2400, hoehe: 476, alt: 'Längsschnitt durch das Museum mit der hohen Halle in der Mitte', beschriftung: 'Längsschnitt durch die zentrale Halle' },
+          ],
+        },
+        {
+          bild: { datei: 'pinakothek-innen.webp', breite: 2000, hoehe: 1379, alt: 'Innenperspektive der obersten Museumsebene mit Glasfassade und Blick über die Stadt', beschriftung: 'Innenraum mit Blick zur Stadt' },
+          plaene: [{ datei: 'pinakothek-regelgeschoss.webp', breite: 2400, hoehe: 1779, alt: 'Grundriss des Regelgeschosses mit Ausstellungsräumen rund um die zentrale Halle', beschriftung: 'Regelgeschoss', einzug: true }],
+        },
+      ],
+      weiterePlaene: [
+        { datei: 'pinakothek-grundriss.webp', breite: 2443, hoehe: 1707, alt: 'Erdgeschossgrundriss der Pinakothek mit dem umgebenden Freiraum', beschriftung: 'Erdgeschoss und Freiraum' },
+        { datei: 'pinakothek-dachgeschoss.webp', breite: 2400, hoehe: 1779, alt: 'Grundriss des Dachgeschosses mit zentralem Luftraum', beschriftung: 'Dachgeschoss' },
+        { datei: 'pinakothek-fassadendetail.webp', breite: 2338, hoehe: 1900, alt: 'Detailansicht und Detailschnitt der Fassade bis zum gewölbten Dach', beschriftung: 'Fassade in Ansicht und Detailschnitt' },
+      ],
+      modellfotos: [
+        { datei: 'pinakothek-modell.webp', breite: 1062, hoehe: 1900, alt: 'Fotografie des Fassadenmodells auf einem grauen Untergrund', beschriftung: 'Modellfoto' },
+      ],
+    },
   },
   {
     id: 'stadl-manufakturen',
@@ -82,7 +171,13 @@ export const projekte = [
     gruppe: 'Studium',
     team: 'mit Jannes Scherzer',
     text: 'Auf dem ehemaligen Bräustadl-Areal entstehen Parzellen, die Wohnen und handwerkliches Arbeiten verbinden. Die frühere Silostraße erschließt die Werkstätten. Der Bräustadl nimmt gemeinschaftliche Nutzungen auf.',
+    vertiefung: ['Die Werkstatt liegt an der Silostraße und kann von dort beliefert werden. Bei gutem Wetter lässt sich die Arbeit nach draußen erweitern. Küche und Bad sind innerhalb der Wohnparzelle gebündelt. So stehen die fest eingebauten Teile den nutzungsoffeneren Räumen gegenüber.'],
+    konzept: [
+      { titel: 'Die Silostraße als Rückgrat', text: 'Der frühere Arbeitsweg wird zum Zugang für Werkstätten und bindet das Areal zusammen.' },
+      { titel: 'Wohnen und Arbeiten auf einer Parzelle', text: 'Die Parzelle verbindet beide Nutzungen. Gemeinsame Angebote liegen im Bräustadl und in den Freiräumen.' },
+    ],
     bild: { datei: 'stadl-manufakturen.webp', breite: 1600, hoehe: 1044, alt: 'Perspektive entlang der Silostraße mit Werkstattzugängen und Menschen im Außenraum', beschriftung: 'Perspektive an der Silostraße' },
+    plaene: [{ datei: 'stadl-grundriss.webp', breite: 2058, hoehe: 1090, alt: 'Erdgeschossplan des Bräustadl-Areals mit gereihten Wohn- und Arbeitsparzellen', beschriftung: 'Grundriss des Areals' }],
   },
   {
     id: 'literaturhochhaus',
@@ -94,7 +189,13 @@ export const projekte = [
     gruppe: 'Studium',
     team: 'mit Jannes Scherzer',
     text: 'Die oberen Geschosse des Frankfurter Schwesternhochhauses erhalten eine neue öffentliche Nutzung. Bibliothek, Lesesaal und Arbeitsplätze erschließen Teile des Bestands, die zuvor leer standen.',
+    vertiefung: ['Die oberen Etagen standen lange leer. Der Entwurf differenziert die Bibliothek in Bereiche für Ausleihe, ruhiges Lesen und konzentriertes Arbeiten. Auf der ehemaligen Dachebene entsteht ein Lesesaal, der auch für Lesungen und Vorträge vorgesehen ist.'],
+    konzept: [
+      { titel: 'Leerstand als Ausgangspunkt', text: 'Die bislang ungenutzten oberen Etagen bilden den Ansatzpunkt für die Umgestaltung des Hochhauses.' },
+      { titel: 'Das obere Haus öffentlich machen', text: 'Die Bibliothek verteilt unterschiedliche Formen des Lesens und Arbeitens auf die oberen Geschosse und die Dachebene.' },
+    ],
     bild: { datei: 'literaturhochhaus.webp', breite: 1233, hoehe: 800, alt: 'Stadtperspektive von Frankfurt mit dem Hochhaus am Main', beschriftung: 'Einordnung in die Frankfurter Skyline' },
+    plaene: [{ datei: 'literaturhochhaus-bibliothek.webp', breite: 1395, hoehe: 994, alt: 'Grundriss eines Bibliotheksgeschosses mit zentralem Erschließungskern', beschriftung: 'Bibliotheksgeschoss' }],
   },
   {
     id: 'werk-01',
@@ -107,7 +208,13 @@ export const projekte = [
     gruppe: 'Studium',
     team: 'mit Johannes Grymer',
     text: 'Der Entwurf kombiniert eine Halle für produzierendes Gewerbe mit einem Turm für kleinteiligere Nutzungen. Gemeinsame Erschließung und geteilte Räume verbinden beide Teile.',
+    vertiefung: ['In der Halle sind unter anderem Holz- und Metallwerkstätten vorgesehen. Der Turm ergänzt kleinere Einheiten und gemeinschaftliche Angebote. In Grundriss und Schnitt wird deutlich, wie die verschiedenen Raumgrößen und Geschosshöhen zusammenwirken.'],
+    konzept: [
+      { titel: 'Produktion braucht verschiedene Maßstäbe', text: 'Große Werkstätten und kleinere Betriebe stellen unterschiedliche Anforderungen an Fläche, Höhe und Zugang.' },
+      { titel: 'Halle und Turm verbinden', text: 'Ein gemeinsamer Kern ordnet die Erschließung und verbindet die beiden Gebäudeteile.' },
+    ],
     bild: { datei: 'werk-01.webp', breite: 1600, hoehe: 1600, alt: 'Außenperspektive des mehrgeschossigen Werkstattgebäudes in Graz', beschriftung: 'Außenperspektive' },
+    plaene: [{ datei: 'werk-01-plaene.webp', breite: 1020, hoehe: 1468, alt: 'Zwei Grundrisse und ein Schnitt durch Werkhalle und Turm', beschriftung: 'Grundrisse und Gebäudeschnitt' }],
   },
   {
     id: 'az-all',
@@ -120,7 +227,13 @@ export const projekte = [
     gruppe: 'Studium',
     team: 'mit Manuel Breksler und Daniel Gradwohl',
     text: 'Die Arbeit vertieft den Entwurf eines Architekturzeichensaals bis zur Ausführungsplanung. Das Fassadenmodell zeigt, wie die Konstruktion und der Aufbau der Gebäudehülle zusammenkommen.',
+    vertiefung: ['Die Arbeit wechselt vom Maßstab des Gebäudes zu dem eines einzelnen Fassadenfelds. Modell, Ansicht und Schnitt zeigen dieselbe Stelle aus unterschiedlichen Blickwinkeln. So lässt sich ablesen, wie Fenster, Bekleidung und die dahinterliegende Konstruktion zueinander liegen.'],
+    konzept: [
+      { titel: 'Den Entwurf konstruktiv prüfen', text: 'Der Architekturzeichensaal bildet den Ausgangspunkt für die Ausarbeitung bis zur Fassadenebene.' },
+      { titel: 'Die Fassade im Detail lesen', text: 'Die Zeichnungen und das Modell machen die Schichten der Hülle und ihre Anschlüsse nachvollziehbar.' },
+    ],
     bild: { datei: 'az-all.webp', breite: 587, hoehe: 1390, alt: 'Fassadenmodell aus Holz mit sichtbaren Schichten und Fensteröffnung', beschriftung: 'Modell des Fassadenaufbaus' },
+    plaene: [{ datei: 'az-all-fassadenschnitt.webp', breite: 1058, hoehe: 1442, alt: 'Fassadenansicht und detaillierte Schnitte mit der Lage der Fensteröffnung', beschriftung: 'Fassadenansicht und Schnitte' }],
   },
   {
     id: 'schraege-sache',
@@ -133,7 +246,13 @@ export const projekte = [
     gruppe: 'Studium',
     team: 'mit Karolin Schneider, Anais Brox und Jannes Scherzer',
     text: 'Die Studie setzt an einer städtebaulichen Schnittstelle in Giesing an. Eine diagonale Verbindung verknüpft bestehende Wege mit neuen Höfen und öffentlichen Freiräumen.',
+    vertiefung: ['Der Lageplan unterscheidet den öffentlichen Weg, die Innenhöfe und die angrenzenden Freiflächen. Die Grünperspektive zeigt einen Teil dieses Netzes auf Augenhöhe und macht den Übergang von der Bewegung durch das Quartier zum Aufenthalt sichtbar.'],
+    konzept: [
+      { titel: 'Ein Quartier an der Schnittstelle', text: 'Unterschiedliche Stadtstrukturen treffen in Giesing aufeinander. Die Studie setzt an ihren Übergängen an.' },
+      { titel: 'Eine Diagonale als Verbindung', text: 'Der neue Weg bindet Höfe, Grünflächen und öffentliche Plätze an das vorhandene Wegenetz an.' },
+    ],
     bild: { datei: 'schraege-sache.webp', breite: 1480, hoehe: 680, alt: 'Entwurfsvisualisierung mit Grünfläche und neuen Wohnbauten', beschriftung: 'Perspektive im öffentlichen Freiraum' },
+    plaene: [{ datei: 'schraege-sache-lageplan.webp', breite: 1230, hoehe: 1141, alt: 'Lageplan mit einer diagonalen Verbindung zwischen Höfen und Grünflächen', beschriftung: 'Lageplan und diagonaler Weg' }],
   },
   {
     id: 'grande-tour',
@@ -145,7 +264,13 @@ export const projekte = [
     hochschule: 'Technische Universität München',
     gruppe: 'Studium',
     text: 'Die Zeichnungen halten Räume, Gebäude und Geländesprünge in der Altstadt von Perugia fest.',
+    vertiefung: ['Die Skizzen wechseln zwischen einzelnen Gebäuden und ganzen Straßenräumen. Die ausgewählte Straßenansicht zeigt, wie die Staffelung der Fassaden und der ansteigende Boden zusammen den Raumeindruck prägen.'],
+    konzept: [
+      { titel: 'Den Ort beobachten', text: 'Die Altstadt am Hang ist der Gegenstand der Zeichenstudie. Im Fokus stehen die Übergänge zwischen Gebäude und Straße.' },
+      { titel: 'Räumliche Beziehungen festhalten', text: 'Die Zeichnungen machen Höhenwechsel, Enge und Öffnungen im Straßenraum sichtbar.' },
+    ],
     bild: { datei: 'grande-tour.webp', breite: 959, hoehe: 1301, alt: 'Handzeichnungen von Gebäuden und Straßenräumen in Perugia', beschriftung: 'Zeichnungen aus Perugia' },
+    plaene: [{ datei: 'grande-tour-skizze.webp', breite: 887, hoehe: 934, alt: 'Handskizze einer ansteigenden Straße zwischen historischen Häusern', beschriftung: 'Skizze eines Straßenraums' }],
   },
   {
     id: 'faltstern',
@@ -157,7 +282,13 @@ export const projekte = [
     gruppe: 'Studium',
     team: 'mit Mudar Alsaid und Raphael Braham',
     text: 'Die Faltung und Überlagerung transparenter Papierschichten verändert, wie das Licht durch das Modell fällt. Die Materialstudie untersucht diesen Effekt an zwei Varianten eines Papiersterns.',
+    vertiefung: ['Die Studienbilder zeigen einzelne Faltungen und Schlaufen. An Knicken und Überlagerungen wird das Papier unterschiedlich hell. Die beiden Sternmodelle zeigen, wie sich dieser Effekt über mehrere gefaltete Teile zu einer räumlichen Figur zusammensetzt.'],
+    konzept: [
+      { titel: 'Mit dem Material beginnen', text: 'Einzelne Streifen und Flächen aus transparentem Papier werden gebogen, gefaltet und überlagert.' },
+      { titel: 'Lichtwirkung im Modell vergleichen', text: 'Die Sternvarianten zeigen, wie die Faltung das Licht verteilt und Schatten entstehen lässt.' },
+    ],
     bild: { datei: 'faltstern.webp', breite: 791, hoehe: 1405, alt: 'Zwei helle Papierfaltsterne vor schwarzem Hintergrund', beschriftung: 'Fotografie der Faltmodelle' },
+    plaene: [{ datei: 'faltstern-studien.webp', breite: 998, hoehe: 909, alt: 'Vier kleine Materialaufnahmen mit Knicken, Schlaufen und Überlagerungen im Papier', beschriftung: 'Faltstudien und Materialproben' }],
   },
   {
     id: 'berufsprojekt',

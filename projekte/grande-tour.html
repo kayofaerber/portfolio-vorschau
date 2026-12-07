@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Die Zeichnungen halten Räume, Gebäude und Geländesprünge in der Altstadt von Perugia fest.">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="#ffffff">
   <title>Grande Tour · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
 </head>
 <body id="anfang">
@@ -22,21 +23,39 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="shell">
-    <header class="project-header heading-block">
-      <a class="access-link" href="../projekte.html">Projektübersicht</a>
-      <h1 class="display-title">Grande Tour</h1>
-      <p class="project-subtitle">Zeichenreise in Umbrien</p>
-    </header>
-    <figure class="project-main-image">
+  <main id="inhalt" class="project-page shell">
+    <div class="project-opening">
+      <header class="project-header heading-block">
+        <a class="access-link" href="../projekte.html">Projektübersicht</a>
+        <h1 class="display-title">Grande Tour</h1>
+        <p class="project-subtitle">Zeichenreise in Umbrien</p>
+        <nav class="project-jumps" aria-label="Auf dieser Projektseite">
+          <a href="#bilder">Bilder</a>
+          <a href="#beschreibung">Beschreibung</a>
+          <a href="#konzept">Konzept</a>
+          <a href="#plaene">Pläne</a>
+        </nav>
+      </header>
+      <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
+        <h2 id="visualisierungen" class="visual-heading small">Bilder &amp; Visualisierungen</h2>
+        <figure class="project-main-image">
         <img src="../assets/bilder/grande-tour.webp" alt="Handzeichnungen von Gebäuden und Straßenräumen in Perugia" width="959" height="1301" fetchpriority="high">
         <figcaption class="caption">Zeichnungen aus Perugia</figcaption>
       </figure>
-    <section class="project-info" aria-labelledby="zum-projekt">
+      </section>
+    </div>
+    <section class="project-info" id="beschreibung" aria-labelledby="zum-projekt">
       <div class="project-copy">
-        <h2 id="zum-projekt" class="section-title">Zum Projekt</h2>
-        <p>Die Zeichnungen halten Räume, Gebäude und Geländesprünge in der Altstadt von Perugia fest.</p>
-        
+        <h2 id="zum-projekt" class="section-title">Projektbeschreibung</h2>
+        <details class="project-description">
+          <summary>
+            <span class="description-lead">Die Zeichnungen halten Räume, Gebäude und Geländesprünge in der Altstadt von Perugia fest.</span>
+            <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
+          </summary>
+          <div class="description-extra">
+            <p>Die Skizzen wechseln zwischen einzelnen Gebäuden und ganzen Straßenräumen. Die ausgewählte Straßenansicht zeigt, wie die Staffelung der Fassaden und der ansteigende Boden zusammen den Raumeindruck prägen.</p>
+          </div>
+        </details>
       </div>
       <dl class="project-meta">
         <div><dt>Art</dt><dd>Zeichenstudie</dd></div>
@@ -45,7 +64,24 @@
         <div><dt>Hochschule</dt><dd>Technische Universität München</dd></div>
       </dl>
     </section>
-    
+    <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
+      <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
+      <div class="concept-steps">
+        <div><h3>Den Ort beobachten</h3><p>Die Altstadt am Hang ist der Gegenstand der Zeichenstudie. Im Fokus stehen die Übergänge zwischen Gebäude und Straße.</p></div>
+        <div><h3>Räumliche Beziehungen festhalten</h3><p>Die Zeichnungen machen Höhenwechsel, Enge und Öffnungen im Straßenraum sichtbar.</p></div>
+      </div>
+    </section>
+    <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
+      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
+      <div class="plan-gallery">
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/grande-tour-skizze.webp" target="_blank" rel="noopener" aria-label="Skizze eines Straßenraums vergrößern (neuer Tab)">
+          <img src="../assets/bilder/grande-tour-skizze.webp" alt="Handskizze einer ansteigenden Straße zwischen historischen Häusern" width="887" height="934" loading="lazy">
+        </a>
+        <figcaption class="caption">Skizze eines Straßenraums</figcaption>
+      </figure>
+      </div>
+    </section>
     <a class="access-link back-end" href="../projekte.html">Alle Projekte</a>
   </main>
   <footer class="site-footer shell">

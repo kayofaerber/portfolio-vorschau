@@ -1,6 +1,3 @@
-.archive-placeholder, .image-slot { background: var(--tint); border: 1px solid var(--rule); }
+.archive-placeholder { background: var(--tint); border: 1px solid var(--rule); }
 .archive-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.45rem; margin-bottom: 1.75rem; font-size: .925rem; }
 .archive-group { scroll-margin-block-start: 1.25rem; }
-.project-role { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
-.image-slot { display: grid; place-items: center; min-height: 7rem; aspect-ratio: 1.45; padding: 1rem; text-align: center; }
-.image-slot-cover { aspect-ratio: 2.7; max-height: 27rem; }

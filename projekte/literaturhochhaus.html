@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Die oberen Geschosse des Frankfurter Schwesternhochhauses erhalten eine neue öffentliche Nutzung. Bibliothek, Lesesaal und Arbeitsplätze erschließen Teile des Bestands, die zuvor leer standen.">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="#ffffff">
   <title>Literaturhochhaus · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
 </head>
 <body id="anfang">
@@ -22,21 +23,38 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="shell">
-    <header class="project-header heading-block">
-      <a class="access-link" href="../projekte.html">Projektübersicht</a>
-      <h1 class="display-title">Literaturhochhaus</h1>
-      
-    </header>
-    <figure class="project-main-image">
+  <main id="inhalt" class="project-page shell">
+    <div class="project-opening">
+      <header class="project-header heading-block">
+        <a class="access-link" href="../projekte.html">Projektübersicht</a>
+        <h1 class="display-title">Literaturhochhaus</h1>
+        <nav class="project-jumps" aria-label="Auf dieser Projektseite">
+          <a href="#bilder">Bilder</a>
+          <a href="#beschreibung">Beschreibung</a>
+          <a href="#konzept">Konzept</a>
+          <a href="#plaene">Pläne</a>
+        </nav>
+      </header>
+      <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
+        <h2 id="visualisierungen" class="visual-heading small">Bilder &amp; Visualisierungen</h2>
+        <figure class="project-main-image">
         <img src="../assets/bilder/literaturhochhaus.webp" alt="Stadtperspektive von Frankfurt mit dem Hochhaus am Main" width="1233" height="800" fetchpriority="high">
         <figcaption class="caption">Einordnung in die Frankfurter Skyline</figcaption>
       </figure>
-    <section class="project-info" aria-labelledby="zum-projekt">
+      </section>
+    </div>
+    <section class="project-info" id="beschreibung" aria-labelledby="zum-projekt">
       <div class="project-copy">
-        <h2 id="zum-projekt" class="section-title">Zum Projekt</h2>
-        <p>Die oberen Geschosse des Frankfurter Schwesternhochhauses erhalten eine neue öffentliche Nutzung. Bibliothek, Lesesaal und Arbeitsplätze erschließen Teile des Bestands, die zuvor leer standen.</p>
-        
+        <h2 id="zum-projekt" class="section-title">Projektbeschreibung</h2>
+        <details class="project-description">
+          <summary>
+            <span class="description-lead">Die oberen Geschosse des Frankfurter Schwesternhochhauses erhalten eine neue öffentliche Nutzung. Bibliothek, Lesesaal und Arbeitsplätze erschließen Teile des Bestands, die zuvor leer standen.</span>
+            <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
+          </summary>
+          <div class="description-extra">
+            <p>Die oberen Etagen standen lange leer. Der Entwurf differenziert die Bibliothek in Bereiche für Ausleihe, ruhiges Lesen und konzentriertes Arbeiten. Auf der ehemaligen Dachebene entsteht ein Lesesaal, der auch für Lesungen und Vorträge vorgesehen ist.</p>
+          </div>
+        </details>
       </div>
       <dl class="project-meta">
         <div><dt>Art</dt><dd>Entwurf im Bestand</dd></div>
@@ -46,7 +64,24 @@
         <div><dt>Team</dt><dd>mit Jannes Scherzer</dd></div>
       </dl>
     </section>
-    
+    <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
+      <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
+      <div class="concept-steps">
+        <div><h3>Leerstand als Ausgangspunkt</h3><p>Die bislang ungenutzten oberen Etagen bilden den Ansatzpunkt für die Umgestaltung des Hochhauses.</p></div>
+        <div><h3>Das obere Haus öffentlich machen</h3><p>Die Bibliothek verteilt unterschiedliche Formen des Lesens und Arbeitens auf die oberen Geschosse und die Dachebene.</p></div>
+      </div>
+    </section>
+    <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
+      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
+      <div class="plan-gallery">
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/literaturhochhaus-bibliothek.webp" target="_blank" rel="noopener" aria-label="Bibliotheksgeschoss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/literaturhochhaus-bibliothek.webp" alt="Grundriss eines Bibliotheksgeschosses mit zentralem Erschließungskern" width="1395" height="994" loading="lazy">
+        </a>
+        <figcaption class="caption">Bibliotheksgeschoss</figcaption>
+      </figure>
+      </div>
+    </section>
     <a class="access-link back-end" href="../projekte.html">Alle Projekte</a>
   </main>
   <footer class="site-footer shell">

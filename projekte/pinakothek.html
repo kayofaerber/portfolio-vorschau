@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Der Museumsentwurf setzt sich mit dem Bestand im Münchner Kunstareal auseinander. Der Rückbau ausgewählter Teile öffnet das Grundstück zur Maxvorstadt. Eine große Halle bildet das Zentrum des Entwurfs.">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="#ffffff">
   <title>Pinakothek des 21. Jahrhunderts · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
+  <script src="../konzeptgalerie.js" defer></script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -22,21 +24,41 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="shell">
-    <header class="project-header heading-block">
-      <a class="access-link" href="../projekte.html">Projektübersicht</a>
-      <h1 class="display-title">Pinakothek des 21. Jahrhunderts</h1>
-      <p class="project-subtitle">P21 im Münchner Kunstareal</p>
-    </header>
-    <figure class="project-main-image">
+  <main id="inhalt" class="project-page shell project-presentation">
+    <div class="project-opening">
+      <header class="project-header heading-block">
+        <a class="access-link" href="../projekte.html">Projektübersicht</a>
+        <h1 class="display-title">Pinakothek des 21. Jahrhunderts</h1>
+        <p class="project-subtitle">P21 im Münchner Kunstareal</p>
+        <nav class="project-jumps" aria-label="Auf dieser Projektseite">
+          <a href="#bilder">Bilder</a>
+          <a href="#beschreibung">Beschreibung</a>
+          <a href="#konzept">Konzept</a>
+          <a href="#lageplaene">Lage</a>
+          <a href="#plaene">Pläne</a>
+          <a href="#modellfotos">Modellfotos</a>
+        </nav>
+      </header>
+      <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
+        <h2 id="visualisierungen" class="visual-heading small">Bilder &amp; Visualisierungen</h2>
+        <figure class="project-main-image">
         <img src="../assets/bilder/pinakothek.webp" alt="Blick durch die Stützen einer Halle auf den Museumsentwurf im Kunstareal" width="2048" height="1412" fetchpriority="high">
         <figcaption class="caption">Blick auf die Pinakothek</figcaption>
       </figure>
-    <section class="project-info" aria-labelledby="zum-projekt">
+      </section>
+    </div>
+    <section class="project-info" id="beschreibung" aria-labelledby="zum-projekt">
       <div class="project-copy">
-        <h2 id="zum-projekt" class="section-title">Zum Projekt</h2>
-        <p>Der Museumsentwurf setzt sich mit dem Bestand im Münchner Kunstareal auseinander. Der Rückbau ausgewählter Teile öffnet das Grundstück zur Maxvorstadt. Eine große Halle bildet das Zentrum des Entwurfs.</p>
-        
+        <h2 id="zum-projekt" class="section-title">Projektbeschreibung</h2>
+        <details class="project-description">
+          <summary>
+            <span class="description-lead">Der Museumsentwurf setzt sich mit dem Bestand im Münchner Kunstareal auseinander. Der Rückbau ausgewählter Teile öffnet das Grundstück zur Maxvorstadt. Eine große Halle bildet das Zentrum des Entwurfs.</span>
+            <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
+          </summary>
+          <div class="description-extra">
+            <p>Der Entwurf lässt sich über zwei Maßstäbe lesen. Im Erdgeschossplan steht das Verhältnis zwischen Museum, Freiraum und Stadtraum im Vordergrund. Im Längsschnitt wird sichtbar, wie die zentrale Halle über mehrere Geschosse die innere Organisation bestimmt.</p>
+          </div>
+        </details>
       </div>
       <dl class="project-meta">
         <div><dt>Art</dt><dd>Masterentwurf</dd></div>
@@ -46,15 +68,129 @@
         <div><dt>Team</dt><dd>mit Tom Prante</dd></div>
       </dl>
     </section>
-    <section class="project-gallery" aria-label="Projektgalerie">
-      <figure>
-        <img src="../assets/bilder/pinakothek-halle.webp" alt="Mehrgeschossige Museumshalle mit zentraler Treppenanlage unter einem Glasdach" loading="lazy">
-        <figcaption class="caption">Zentrale Halle</figcaption>
+    <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
+      <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
+      <section id="lageplaene" aria-labelledby="lageplaene-titel" class="concept-location">
+        <h3 id="lageplaene-titel" class="concept-subtitle">Lage &amp; Fragestellung</h3>
+        <p>Im Münchner Kunstareal steht die Pinakothek inmitten mehrerer Museen und öffentlicher Freiräume. Wie lässt sich der Standort zur Maxvorstadt öffnen und mit dem umliegenden Stadtraum verbinden?</p>
+      </section>
+      <h3 class="concept-subtitle concept-approach">Entwurfsansatz</h3>
+      <div class="concept-steps">
+        <div><h4>Zum Stadtraum öffnen</h4><p>Der Entwurf untersucht, welche Teile des Bestands zurückgebaut werden, um das Grundstück zur Maxvorstadt zu öffnen.</p></div>
+        <div><h4>Die Halle als Mitte</h4><p>Die zentrale Halle gibt dem Museum einen räumlichen Schwerpunkt und macht seine Geschosse im Zusammenhang erfahrbar.</p></div>
+      </div>
+      <div class="concept-slider">
+        <div class="concept-slider-controls" hidden>
+          <output aria-label="Aktuelle Darstellung">1 / 3</output>
+          <button type="button" class="concept-prev" aria-label="Vorherige Darstellung" aria-controls="konzept-reihe">←</button>
+          <button type="button" class="concept-next" aria-label="Nächste Darstellung" aria-controls="konzept-reihe">→</button>
+        </div>
+        <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/pinakothek-konzept.webp" target="_blank" rel="noopener" aria-label="Bestand, Rückbau und Endzustand vergrößern (neuer Tab)">
+          <img src="../assets/bilder/pinakothek-konzept.webp" alt="Drei Axonometrien zeigen den Bestand, den Rückbau zur Maxvorstadt und den Endzustand des Museums" width="1731" height="1900" loading="lazy">
+        </a>
+        <figcaption class="caption">Bestand, Rückbau und Endzustand</figcaption>
       </figure>
-      <figure>
-        <img src="../assets/bilder/pinakothek-ecke.webp" alt="Museumsentwurf zwischen Bäumen im öffentlichen Freiraum" loading="lazy">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/pinakothek-axonometrie.webp" target="_blank" rel="noopener" aria-label="Entwurf im Kunstareal vergrößern (neuer Tab)">
+          <img src="../assets/bilder/pinakothek-axonometrie.webp" alt="Der Museumsentwurf in einer Axonometrie mit den umliegenden Gebäuden des Kunstareals" width="2400" height="1686" loading="lazy">
+        </a>
+        <figcaption class="caption">Entwurf im Kunstareal</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/pinakothek-kunstareal-gedreht.webp" target="_blank" rel="noopener" aria-label="Kunstareal im Stadtgrundriss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/pinakothek-kunstareal-gedreht.webp" alt="Lageplan mit der Pinakothek und den umliegenden Museen im Münchner Kunstareal" width="1684" height="2400" loading="lazy">
+        </a>
+        <figcaption class="caption">Kunstareal im Stadtgrundriss</figcaption>
+      </figure>
+        </div>
+      </div>
+    </section>
+    <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
+      <h2 id="plan-titel" class="section-title">Bilder &amp; Pläne</h2>
+      <div class="project-pairs">
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/pinakothek-ecke.webp" alt="Museumsentwurf zwischen Bäumen im öffentlichen Freiraum" width="1440" height="994" loading="lazy">
         <figcaption class="caption">Ansicht aus dem Stadtraum</figcaption>
       </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/pinakothek-eg-stadtraum.webp" target="_blank" rel="noopener" aria-label="Erdgeschoss im Stadtraum vergrößern (neuer Tab)">
+          <img src="../assets/bilder/pinakothek-eg-stadtraum.webp" alt="Erdgeschoss und Außenanlagen der Pinakothek mit angrenzenden Straßen und Nachbargebäuden" width="2400" height="1683" loading="lazy">
+        </a>
+        <figcaption class="caption">Erdgeschoss im Stadtraum</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/pinakothek-halle.webp" alt="Mehrgeschossige Museumshalle mit zentraler Treppenanlage unter einem Glasdach" width="1440" height="993" loading="lazy">
+        <figcaption class="caption">Zentrale Halle</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/pinakothek-ostansicht.webp" target="_blank" rel="noopener" aria-label="Ansicht Ost vergrößern (neuer Tab)">
+          <img src="../assets/bilder/pinakothek-ostansicht.webp" alt="Ostansicht des Museums mit den angrenzenden Gebäuden und Bäumen" width="2400" height="442" loading="lazy">
+        </a>
+        <figcaption class="caption">Ansicht Ost</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/pinakothek-laengsschnitt.webp" target="_blank" rel="noopener" aria-label="Längsschnitt durch die zentrale Halle vergrößern (neuer Tab)">
+          <img src="../assets/bilder/pinakothek-laengsschnitt.webp" alt="Längsschnitt durch das Museum mit der hohen Halle in der Mitte" width="2400" height="476" loading="lazy">
+        </a>
+        <figcaption class="caption">Längsschnitt durch die zentrale Halle</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/pinakothek-innen.webp" alt="Innenperspektive der obersten Museumsebene mit Glasfassade und Blick über die Stadt" width="2000" height="1379" loading="lazy">
+        <figcaption class="caption">Innenraum mit Blick zur Stadt</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview plan-preview-inset" href="../assets/bilder/pinakothek-regelgeschoss.webp" target="_blank" rel="noopener" aria-label="Regelgeschoss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/pinakothek-regelgeschoss.webp" alt="Grundriss des Regelgeschosses mit Ausstellungsräumen rund um die zentrale Halle" width="2400" height="1779" loading="lazy">
+        </a>
+        <figcaption class="caption">Regelgeschoss</figcaption>
+      </figure>
+        </div>
+      </div>
+      </div>
+      <details class="project-additional">
+        <summary>Weitere Darstellungen</summary>
+        <div class="plan-gallery">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/pinakothek-grundriss.webp" target="_blank" rel="noopener" aria-label="Erdgeschoss und Freiraum vergrößern (neuer Tab)">
+          <img src="../assets/bilder/pinakothek-grundriss.webp" alt="Erdgeschossgrundriss der Pinakothek mit dem umgebenden Freiraum" width="2443" height="1707" loading="lazy">
+        </a>
+        <figcaption class="caption">Erdgeschoss und Freiraum</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/pinakothek-dachgeschoss.webp" target="_blank" rel="noopener" aria-label="Dachgeschoss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/pinakothek-dachgeschoss.webp" alt="Grundriss des Dachgeschosses mit zentralem Luftraum" width="2400" height="1779" loading="lazy">
+        </a>
+        <figcaption class="caption">Dachgeschoss</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/pinakothek-fassadendetail.webp" target="_blank" rel="noopener" aria-label="Fassade in Ansicht und Detailschnitt vergrößern (neuer Tab)">
+          <img src="../assets/bilder/pinakothek-fassadendetail.webp" alt="Detailansicht und Detailschnitt der Fassade bis zum gewölbten Dach" width="2338" height="1900" loading="lazy">
+        </a>
+        <figcaption class="caption">Fassade in Ansicht und Detailschnitt</figcaption>
+      </figure>
+        </div>
+      </details>
+    </section>
+    <section class="project-chapter" id="modellfotos" aria-labelledby="modellfotos-titel">
+      <h2 id="modellfotos-titel" class="section-title">Modellfotos</h2>
+      <div class="project-models">
+        <figure>
+        <img src="../assets/bilder/pinakothek-modell.webp" alt="Fotografie des Fassadenmodells auf einem grauen Untergrund" width="1062" height="1900" loading="lazy">
+        <figcaption class="caption">Modellfoto</figcaption>
+      </figure>
+      </div>
     </section>
     <a class="access-link back-end" href="../projekte.html">Alle Projekte</a>
   </main>

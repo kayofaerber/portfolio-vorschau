@@ -3,11 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Der Entwurf aus dem Studio Transformative Stadt untersucht, wie ein Gebäude als Parkgarage und als Konzertsaal funktionieren kann. Rampen, Geschosse und Tragwerk bilden den gemeinsamen räumlichen Rahmen für beide Nutzungen.">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="Die Kulturgarage bringt Parken und Konzert in einer Halle unter dem Hof eines Sendlinger Wohnblocks zusammen. Der Entwurf entstand im Studio Transformative Stadt.">
+  <meta name="theme-color" content="#ffffff">
   <title>Kulturgarage · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
+  <script src="../konzeptgalerie.js" defer></script>
+  <script src="../nutzungsvergleich.js" defer></script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -22,21 +25,41 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="shell">
-    <header class="project-header heading-block">
-      <a class="access-link" href="../projekte.html">Projektübersicht</a>
-      <h1 class="display-title">Kulturgarage</h1>
-      <p class="project-subtitle">Konzertsaal und Parkgarage in Sendling</p>
-    </header>
-    <figure class="project-main-image">
-        <img src="../assets/bilder/kulturgarage.webp" alt="Blick in den Konzertsaal mit umlaufenden roten Rängen" width="1650" height="971" fetchpriority="high">
-        <figcaption class="caption">Nutzung als Konzertsaal</figcaption>
+  <main id="inhalt" class="project-page shell project-presentation">
+    <div class="project-opening">
+      <header class="project-header heading-block">
+        <a class="access-link" href="../projekte.html">Projektübersicht</a>
+        <h1 class="display-title">Kulturgarage</h1>
+        <p class="project-subtitle">Konzertsaal und Parkgarage in Sendling</p>
+        <nav class="project-jumps" aria-label="Auf dieser Projektseite">
+          <a href="#bilder">Bilder</a>
+          <a href="#beschreibung">Beschreibung</a>
+          <a href="#konzept">Konzept</a>
+          <a href="#lageplaene">Lage</a>
+          <a href="#plaene">Pläne</a>
+          <a href="#modellfotos">Modellfotos</a>
+        </nav>
+      </header>
+      <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
+        <h2 id="visualisierungen" class="visual-heading small">Bilder &amp; Visualisierungen</h2>
+        <figure class="project-main-image">
+        <img src="../assets/bilder/kulturgarage-rampe.webp" alt="Zwei festlich gekleidete Personen gehen eine gebogene Betonrampe entlang" width="1300" height="823" fetchpriority="high">
+        <figcaption class="caption">Über die Rampe zum Konzert</figcaption>
       </figure>
-    <section class="project-info" aria-labelledby="zum-projekt">
+      </section>
+    </div>
+    <section class="project-info" id="beschreibung" aria-labelledby="zum-projekt">
       <div class="project-copy">
-        <h2 id="zum-projekt" class="section-title">Zum Projekt</h2>
-        <p>Der Entwurf aus dem Studio Transformative Stadt untersucht, wie ein Gebäude als Parkgarage und als Konzertsaal funktionieren kann. Rampen, Geschosse und Tragwerk bilden den gemeinsamen räumlichen Rahmen für beide Nutzungen.</p>
-        
+        <h2 id="zum-projekt" class="section-title">Projektbeschreibung</h2>
+        <details class="project-description">
+          <summary>
+            <span class="description-lead">Die Kulturgarage bringt Parken und Konzert in einer Halle unter dem Hof eines Sendlinger Wohnblocks zusammen. Der Entwurf entstand im Studio Transformative Stadt.</span>
+            <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
+          </summary>
+          <div class="description-extra">
+            <p>Die Parkgarage nutzt die Rampe als Fahrweg und rote Stahlplattformen als Stellflächen. In der Konzertvariante nimmt der ovale Raum Bühne und Bestuhlung auf. Die gestaffelten Ebenen werden zu Zuschauerrängen und richten den Blick auf die Bühne.</p>
+          </div>
+        </details>
       </div>
       <dl class="project-meta">
         <div><dt>Art</dt><dd>Masterentwurf</dd></div>
@@ -46,15 +69,132 @@
         <div><dt>Team</dt><dd>mit Robin Rüger</dd></div>
       </dl>
     </section>
-    <section class="project-gallery" aria-label="Projektgalerie">
-      <figure>
-        <img src="../assets/bilder/kulturgarage-garage.webp" alt="Perspektive der zentralen Rampe mit Fahrzeugen" loading="lazy">
+    <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
+      <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
+      <section id="lageplaene" aria-labelledby="lageplaene-titel" class="concept-location">
+        <h3 id="lageplaene-titel" class="concept-subtitle">Lage &amp; Fragestellung</h3>
+        <p>Die Kulturgarage liegt unter dem Hof eines Wohnblocks in München-Sendling. Wie lässt sich dieser Raum so entwerfen, dass er sowohl den Fahrverkehr einer Garage als auch einen Konzertabend aufnehmen kann?</p>
+      </section>
+      <h3 class="concept-subtitle concept-approach">Entwurfsansatz</h3>
+      <div class="concept-steps">
+        <div><h4>Ein Raum für beide Nutzungen</h4><p>Tragwerk, Rampen und Geschosse geben der Halle ihren Grundriss. Die ovale Mitte bleibt beim Nutzungswechsel erkennbar.</p></div>
+        <div><h4>Von der Fahrspur zum Zuschauerraum</h4><p>Die Garage organisiert die Bewegung der Autos um die Mitte. Im Konzertbetrieb stehen Bühne, Sitzplätze und die Sicht von den umlaufenden Rängen im Vordergrund.</p></div>
+      </div>
+      <div class="concept-slider">
+        <div class="concept-slider-controls" hidden>
+          <output aria-label="Aktuelle Darstellung">1 / 3</output>
+          <button type="button" class="concept-prev" aria-label="Vorherige Darstellung" aria-controls="konzept-reihe">←</button>
+          <button type="button" class="concept-next" aria-label="Nächste Darstellung" aria-controls="konzept-reihe">→</button>
+        </div>
+        <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/kulturgarage-nutzungskonzept.webp" target="_blank" rel="noopener" aria-label="Nutzungskonzept vergrößern (neuer Tab)">
+          <img src="../assets/bilder/kulturgarage-nutzungskonzept.webp" alt="Farbiges Volumendiagramm mit der unterirdischen Halle unter dem Wohnblock" width="1500" height="1134" loading="lazy">
+        </a>
+        <figcaption class="caption">Nutzungskonzept</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/kulturgarage-axonometrie.webp" target="_blank" rel="noopener" aria-label="Die Kulturgarage im Quartier vergrößern (neuer Tab)">
+          <img src="../assets/bilder/kulturgarage-axonometrie.webp" alt="Axonometrie des Wohnblocks mit offenem Hof und der umliegenden Bebauung" width="2000" height="1647" loading="lazy">
+        </a>
+        <figcaption class="caption">Die Kulturgarage im Quartier</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/kulturgarage-schwarzplan.webp" target="_blank" rel="noopener" aria-label="Schwarzplan Sendling vergrößern (neuer Tab)">
+          <img src="../assets/bilder/kulturgarage-schwarzplan.webp" alt="Schwarzplan von Sendling mit rot hervorgehobenem Projekt" width="1599" height="1496" loading="lazy">
+        </a>
+        <figcaption class="caption">Schwarzplan Sendling</figcaption>
+      </figure>
+        </div>
+      </div>
+    </section>
+    <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
+      <h2 id="plan-titel" class="section-title">Von der Parkgarage zur Konzerthalle</h2>
+      <fieldset class="project-pair-controls" aria-label="Nutzungszustand" hidden>
+        <label><input type="radio" name="nutzung" aria-controls="nutzung-1" checked><span>Struktur</span></label>
+        <label><input type="radio" name="nutzung" aria-controls="nutzung-2"><span>Garage</span></label>
+        <label><input type="radio" name="nutzung" aria-controls="nutzung-3"><span>Konzerthalle</span></label>
+      </fieldset>
+      <div class="project-pairs project-pairs-switchable">
+      <div class="project-pair" id="nutzung-1">
+        <figure>
+        <img src="../assets/bilder/kulturgarage-struktur.webp" alt="Innenperspektive der unmöblierten Halle mit ovaler Mitte, Stützen und gestaffelten Ebenen" width="1600" height="941" loading="lazy">
+        <figcaption class="caption">Gemeinsame Raumstruktur</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/kulturgarage-ug-struktur.webp" target="_blank" rel="noopener" aria-label="Untergeschoss · Struktur vergrößern (neuer Tab)">
+          <img src="../assets/bilder/kulturgarage-ug-struktur.webp" alt="Untergeschoss ohne Nutzungseinbauten mit Tragwerksraster und ovaler Hallenmitte" width="2400" height="1291" loading="lazy">
+        </a>
+        <figcaption class="caption">Untergeschoss · Struktur</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="project-pair" id="nutzung-2">
+        <figure>
+        <img src="../assets/bilder/kulturgarage-garage.webp" alt="Innenperspektive der Parkgarage mit Fahrzeugen auf roten Stahlplattformen" width="1440" height="847" loading="lazy">
         <figcaption class="caption">Nutzung als Parkgarage</figcaption>
       </figure>
-      <figure>
-        <img src="../assets/bilder/kulturgarage-modell.webp" alt="Architekturmodell mit ovaler Öffnung im Hof und umlaufender Bebauung" loading="lazy">
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/kulturgarage-ug-garage.webp" target="_blank" rel="noopener" aria-label="Untergeschoss · Parkgarage vergrößern (neuer Tab)">
+          <img src="../assets/bilder/kulturgarage-ug-garage.webp" alt="Untergeschoss als Parkgarage mit Fahrspur und Stellplätzen in der ovalen Halle" width="2400" height="1291" loading="lazy">
+        </a>
+        <figcaption class="caption">Untergeschoss · Parkgarage</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="project-pair" id="nutzung-3">
+        <figure>
+        <img src="../assets/bilder/kulturgarage.webp" alt="Innenperspektive der Konzerthalle mit Bühne, Flügel und umlaufenden roten Rängen" width="1650" height="971" loading="lazy">
+        <figcaption class="caption">Nutzung als Konzerthalle</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/kulturgarage-ug-konzert.webp" target="_blank" rel="noopener" aria-label="Untergeschoss · Konzerthalle vergrößern (neuer Tab)">
+          <img src="../assets/bilder/kulturgarage-ug-konzert.webp" alt="Untergeschoss als Konzerthalle mit Bühne und Sitzreihen in der ovalen Halle" width="2400" height="1291" loading="lazy">
+        </a>
+        <figcaption class="caption">Untergeschoss · Konzerthalle</figcaption>
+      </figure>
+        </div>
+      </div>
+      </div>
+      <section class="project-additional">
+        <h3 class="project-additional-title">Weitere Darstellungen</h3>
+        <div class="plan-gallery">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/kulturgarage-erdgeschoss.webp" target="_blank" rel="noopener" aria-label="Erdgeschoss im Umfeld vergrößern (neuer Tab)">
+          <img src="../assets/bilder/kulturgarage-erdgeschoss.webp" alt="Erdgeschoss des Wohnblocks mit Hof, Rampenzugang und umliegenden Freiflächen" width="2400" height="1328" loading="lazy">
+        </a>
+        <figcaption class="caption">Erdgeschoss im Umfeld</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/kulturgarage-laengsschnitt.webp" target="_blank" rel="noopener" aria-label="Längsschnitt vergrößern (neuer Tab)">
+          <img src="../assets/bilder/kulturgarage-laengsschnitt.webp" alt="Längsschnitt durch den Baukörper und die darunterliegenden Rampenebenen" width="2400" height="721" loading="lazy">
+        </a>
+        <figcaption class="caption">Längsschnitt</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/kulturgarage-querschnitt.webp" target="_blank" rel="noopener" aria-label="Querschnitt vergrößern (neuer Tab)">
+          <img src="../assets/bilder/kulturgarage-querschnitt.webp" alt="Querschnitt durch die Bebauung und die unterirdische Halle" width="2200" height="872" loading="lazy">
+        </a>
+        <figcaption class="caption">Querschnitt</figcaption>
+      </figure>
+        </div>
+      </section>
+    </section>
+    <section class="project-chapter" id="modellfotos" aria-labelledby="modellfotos-titel">
+      <h2 id="modellfotos-titel" class="section-title">Modellfotos</h2>
+      <div class="project-models">
+        <figure>
+        <img src="../assets/bilder/kulturgarage-strukturmodell.webp" alt="Filigranes Tragwerksmodell der langgestreckten Halle auf einer roten Grundplatte" width="1600" height="1202" loading="lazy">
+        <figcaption class="caption">Strukturmodell der Halle</figcaption>
+      </figure>
+        <figure>
+        <img src="../assets/bilder/kulturgarage-modell.webp" alt="Blick auf die ovale Öffnung im Hof des Gruppenmodells mit umliegenden Wohnfassaden" width="1440" height="1081" loading="lazy">
         <figcaption class="caption">Ausschnitt aus dem Gruppenmodell</figcaption>
       </figure>
+      </div>
     </section>
     <a class="access-link back-end" href="../projekte.html">Alle Projekte</a>
   </main>

@@ -14,11 +14,13 @@ function html(wert) {
   return String(wert).replace(/[&<>"']/g, (zeichenwert) => zeichen[zeichenwert]);
 }
 
-function layout({ titel, beschreibung, pfad = './', aktiv, inhalt, berufspraxis = false }) {
+function layout({ titel, beschreibung, pfad = './', aktiv, inhalt, styles = [], scripts = [], themeColor = '#f7f7f4' }) {
   const links = seiten.map((seite) => {
     const aktuell = seite.datei === aktiv ? ' aria-current="page"' : '';
     return `        <a href="${pfad}${seite.datei}"${aktuell}>${seite.titel}</a>`;
   }).join('\n');
+  const stylesheets = ['styles.css', ...styles].map((datei) => `  <link rel="stylesheet" href="${pfad}${datei}">`).join('\n');
+  const scriptTags = ['menue.js', ...scripts].map((datei) => `  <script src="${pfad}${datei}" defer></script>`).join('\n');
 
   return `<!doctype html>
 <html lang="de">
@@ -26,10 +28,10 @@ function layout({ titel, beschreibung, pfad = './', aktiv, inhalt, berufspraxis 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${html(beschreibung)}">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="${themeColor}">
   <title>${html(titel)} · ${name}</title>
-  <link rel="stylesheet" href="${pfad}styles.css">${berufspraxis ? `\n  <link rel="stylesheet" href="${pfad}berufspraxis.css">` : ''}
-  <script src="${pfad}menue.js" defer></script>
+${stylesheets}
+${scriptTags}
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -119,6 +121,89 @@ function abbildung(motiv, hauptbild = false) {
       </figure>`;
 }
 
+function planabbildung(motiv) {
+  const titel = motiv.beschriftung || 'Plan oder Zeichnung';
+  const klasse = motiv.einzug ? 'plan-preview plan-preview-inset' : 'plan-preview';
+  return `<figure class="plan-figure">
+        <a class="${klasse}" href="../assets/bilder/${html(motiv.datei)}" target="_blank" rel="noopener" aria-label="${html(titel)} vergrößern (neuer Tab)">
+          ${bild(motiv, { pfad: '../' })}
+        </a>
+        <figcaption class="caption">${html(titel)}</figcaption>
+      </figure>`;
+}
+
+function konzeptgalerie(motive) {
+  if (motive.length === 1) return `<div class="concept-single">${planabbildung(motive[0])}</div>`;
+
+  return `<div class="concept-slider">
+        <div class="concept-slider-controls" hidden>
+          <output aria-label="Aktuelle Darstellung">1 / ${motive.length}</output>
+          <button type="button" class="concept-prev" aria-label="Vorherige Darstellung" aria-controls="konzept-reihe">←</button>
+          <button type="button" class="concept-next" aria-label="Nächste Darstellung" aria-controls="konzept-reihe">→</button>
+        </div>
+        <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
+          ${motive.map(planabbildung).join('\n          ')}
+        </div>
+      </div>`;
+}
+
+function vergleichsbereich({ titel = 'Bilder & Pläne', paare, umschaltbar, weiterePlaene, weiterePlaeneOffen, modellfotos }) {
+  const auswahl = umschaltbar ? `
+      <fieldset class="project-pair-controls" aria-label="Nutzungszustand" hidden>
+        ${paare.map(({ zustand }, index) => `<label><input type="radio" name="nutzung" aria-controls="nutzung-${index + 1}"${index === 0 ? ' checked' : ''}><span>${html(zustand)}</span></label>`).join('\n        ')}
+      </fieldset>` : '';
+  const vergleiche = paare.map(({ bild, plaene }, index) => `<div class="project-pair"${umschaltbar ? ` id="nutzung-${index + 1}"` : ''}>
+        ${abbildung(bild)}
+        <div class="project-pair-plans">
+          ${plaene.map(planabbildung).join('\n          ')}
+        </div>
+      </div>`).join('\n      ');
+  const zusatzTag = weiterePlaeneOffen ? 'section' : 'details';
+  const zusatzTitel = weiterePlaeneOffen ? '<h3 class="project-additional-title">Weitere Darstellungen</h3>' : '<summary>Weitere Darstellungen</summary>';
+  return `<section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
+      <h2 id="plan-titel" class="section-title">${html(titel)}</h2>${auswahl}
+      <div class="project-pairs${umschaltbar ? ' project-pairs-switchable' : ''}">
+      ${vergleiche}
+      </div>${weiterePlaene?.length ? `
+      <${zusatzTag} class="project-additional">
+        ${zusatzTitel}
+        <div class="plan-gallery">
+          ${weiterePlaene.map(planabbildung).join('\n          ')}
+        </div>
+      </${zusatzTag}>` : ''}
+    </section>
+    <section class="project-chapter" id="modellfotos" aria-labelledby="modellfotos-titel">
+      <h2 id="modellfotos-titel" class="section-title">Modellfotos</h2>
+      <div class="project-models">
+        ${modellfotos.map((motiv) => abbildung(motiv)).join('\n        ')}
+      </div>
+    </section>`;
+}
+
+function medienbereich(projekt) {
+  if (projekt.praesentation) return vergleichsbereich(projekt.praesentation);
+
+  const plaene = projekt.plaene?.length
+    ? projekt.plaene.map(planabbildung).join('\n      ')
+    : '<p class="image-slot small">Platz für Pläne, Schnitte oder Zeichnungen</p>';
+  const galeriebilder = projekt.galerie?.length
+    ? projekt.galerie.map((motiv) => abbildung(motiv)).join('\n        ')
+    : projekt.vorlage ? '<p class="image-slot small">Platz für ein weiteres Projektbild</p>' : '';
+  const galerie = galeriebilder ? `
+    <section class="project-chapter" aria-labelledby="weitere-bilder">
+      <h2 id="weitere-bilder" class="section-title">Weitere Bilder</h2>
+      <div class="project-gallery">
+        ${galeriebilder}
+      </div>
+    </section>` : '';
+  return `<section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
+      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
+      <div class="plan-gallery">
+        ${plaene}
+      </div>
+    </section>${galerie}`;
+}
+
 function projektseite(projekt) {
   const merkmale = [
     ['Art', projekt.art], ['Jahr', projekt.jahr], ['Ort', projekt.ort],
@@ -128,37 +213,72 @@ function projektseite(projekt) {
   const meta = merkmale.map(([feld, wert]) => `<div><dt>${feld}</dt><dd>${html(wert)}</dd></div>`).join('\n        ');
   const titelbild = projekt.bild
     ? abbildung(projekt.bild, true)
-    : projekt.vorlage ? '<div class="project-main-image"><p class="image-slot image-slot-cover small">Platz für ein Titelbild</p></div>' : '';
-  const galeriebilder = projekt.galerie?.length
-    ? projekt.galerie.map((motiv) => abbildung(motiv)).join('\n      ')
-    : projekt.vorlage ? '<p class="image-slot small">Projektbild</p>\n      <p class="image-slot small">Plan oder Detail</p>' : '';
-  const galerie = galeriebilder ? `<section class="project-gallery" aria-label="Projektgalerie">
-      ${galeriebilder}
-    </section>` : '';
+    : '<p class="image-slot image-slot-cover small">Platz für ein Titelbild</p>';
+  const vertiefung = projekt.vertiefung?.length ? projekt.vertiefung : ['Hier werden später die Aufgabenstellung und die wichtigsten Entwurfsentscheidungen ausführlicher beschrieben.'];
+  const schritte = projekt.konzept?.length ? projekt.konzept : [
+    { titel: 'Ausgangspunkt', text: 'Platz für den Ort, die Aufgabe und die zentrale Fragestellung.' },
+    { titel: 'Entwurfsidee', text: 'Platz für die wichtigste Entscheidung und ihre räumliche Umsetzung.' },
+  ];
+  const konzeptbilder = projekt.konzeptbilder?.length ? `\n      ${konzeptgalerie(projekt.konzeptbilder)}` : '';
+  const lage = projekt.praesentation?.lage;
+  const konzeptEinstieg = lage ? `
+      <section id="lageplaene" aria-labelledby="lageplaene-titel" class="concept-location">
+        <h3 id="lageplaene-titel" class="concept-subtitle">Lage &amp; Fragestellung</h3>
+        <p>${html(lage)}</p>
+      </section>
+      <h3 class="concept-subtitle concept-approach">Entwurfsansatz</h3>` : '';
+  const schrittUeberschrift = lage ? 'h4' : 'h3';
   const beitrag = projekt.beitrag || projekt.vorlage ? `
         <section class="project-role" aria-labelledby="mein-beitrag">
           <h2 id="mein-beitrag" class="section-title">Mein Beitrag</h2>
           <p>${html(projekt.beitrag || 'Meine Aufgaben und mein Anteil am Projekt werden hier ergänzt.')}</p>
         </section>` : '';
 
-  return layout({ titel: projekt.titel, beschreibung: projekt.text || projekt.titel, pfad: '../', berufspraxis: Boolean(beitrag || projekt.vorlage), inhalt: `  <main id="inhalt" class="shell">
-    <header class="project-header heading-block">
-      <a class="access-link" href="../projekte.html">Projektübersicht</a>
-      <h1 class="display-title">${html(projekt.titel)}</h1>
-      ${projekt.untertitel ? `<p class="project-subtitle">${html(projekt.untertitel)}</p>` : ''}
-    </header>
-    ${titelbild}
-    <section class="project-info" aria-labelledby="zum-projekt">
+  const projektklasse = projekt.praesentation ? 'project-page shell project-presentation' : 'project-page shell';
+  const scripts = [];
+  if (projekt.konzeptbilder?.length > 1) scripts.push('konzeptgalerie.js');
+  if (projekt.praesentation?.umschaltbar) scripts.push('nutzungsvergleich.js');
+  return layout({ titel: projekt.titel, beschreibung: projekt.text || projekt.titel, pfad: '../', styles: ['projektdetail.css'], scripts, themeColor: '#ffffff', inhalt: `  <main id="inhalt" class="${projektklasse}">
+    <div class="project-opening">
+      <header class="project-header heading-block">
+        <a class="access-link" href="../projekte.html">Projektübersicht</a>
+        <h1 class="display-title">${html(projekt.titel)}</h1>${projekt.untertitel ? `\n        <p class="project-subtitle">${html(projekt.untertitel)}</p>` : ''}
+        <nav class="project-jumps" aria-label="Auf dieser Projektseite">
+          <a href="#bilder">Bilder</a>
+          <a href="#beschreibung">Beschreibung</a>
+          <a href="#konzept">Konzept</a>
+          ${lage ? '<a href="#lageplaene">Lage</a>\n          ' : ''}<a href="#plaene">Pläne</a>${projekt.praesentation ? '\n          <a href="#modellfotos">Modellfotos</a>' : ''}
+        </nav>
+      </header>
+      <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
+        <h2 id="visualisierungen" class="visual-heading small">Bilder &amp; Visualisierungen</h2>
+        ${titelbild}
+      </section>
+    </div>
+    <section class="project-info" id="beschreibung" aria-labelledby="zum-projekt">
       <div class="project-copy">
-        <h2 id="zum-projekt" class="section-title">Zum Projekt</h2>
-        <p>${html(projekt.text || 'Die Projektbeschreibung wird ergänzt.')}</p>
-        ${projekt.bild || galerie ? '' : '<p class="small">Pläne und Abbildungen werden ergänzt.</p>'}${beitrag}
+        <h2 id="zum-projekt" class="section-title">Projektbeschreibung</h2>
+        <details class="project-description">
+          <summary>
+            <span class="description-lead">${html(projekt.text || 'Die Projektbeschreibung wird ergänzt.')}</span>
+            <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
+          </summary>
+          <div class="description-extra">
+            ${vertiefung.map((absatz) => `<p>${html(absatz)}</p>`).join('\n            ')}
+          </div>
+        </details>${beitrag}
       </div>
       <dl class="project-meta">
         ${meta}
       </dl>
     </section>
-    ${galerie}
+    <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
+      <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>${konzeptEinstieg}
+      <div class="concept-steps">
+        ${schritte.map(({ titel, text }) => `<div><${schrittUeberschrift}>${html(titel)}</${schrittUeberschrift}><p>${html(text)}</p></div>`).join('\n        ')}
+      </div>${konzeptbilder}
+    </section>
+    ${medienbereich(projekt)}
     <a class="access-link back-end" href="../projekte.html">Alle Projekte</a>
   </main>` });
 }
@@ -193,7 +313,7 @@ const home = layout({ titel: 'Architekturportfolio', beschreibung: `Ausgewählte
     </section>
   </main>` });
 
-const archiv = layout({ titel: 'Projektübersicht', beschreibung: `Projektübersicht im Architekturportfolio von ${name}.`, aktiv: 'projekte.html', berufspraxis: true, inhalt: `  <main id="inhalt" class="shell">
+const archiv = layout({ titel: 'Projektübersicht', beschreibung: `Projektübersicht im Architekturportfolio von ${name}.`, aktiv: 'projekte.html', styles: ['berufspraxis.css'], inhalt: `  <main id="inhalt" class="shell">
     <header class="heading-block">
       <h1 class="display-title">Projekte</h1>
     </header>

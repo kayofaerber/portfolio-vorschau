@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Die Arbeit vertieft den Entwurf eines Architekturzeichensaals bis zur Ausführungsplanung. Das Fassadenmodell zeigt, wie die Konstruktion und der Aufbau der Gebäudehülle zusammenkommen.">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="#ffffff">
   <title>A.Z. ALL · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
 </head>
 <body id="anfang">
@@ -22,21 +23,39 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="shell">
-    <header class="project-header heading-block">
-      <a class="access-link" href="../projekte.html">Projektübersicht</a>
-      <h1 class="display-title">A.Z. ALL</h1>
-      <p class="project-subtitle">Architekturzeichensaal für alle</p>
-    </header>
-    <figure class="project-main-image">
+  <main id="inhalt" class="project-page shell">
+    <div class="project-opening">
+      <header class="project-header heading-block">
+        <a class="access-link" href="../projekte.html">Projektübersicht</a>
+        <h1 class="display-title">A.Z. ALL</h1>
+        <p class="project-subtitle">Architekturzeichensaal für alle</p>
+        <nav class="project-jumps" aria-label="Auf dieser Projektseite">
+          <a href="#bilder">Bilder</a>
+          <a href="#beschreibung">Beschreibung</a>
+          <a href="#konzept">Konzept</a>
+          <a href="#plaene">Pläne</a>
+        </nav>
+      </header>
+      <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
+        <h2 id="visualisierungen" class="visual-heading small">Bilder &amp; Visualisierungen</h2>
+        <figure class="project-main-image">
         <img src="../assets/bilder/az-all.webp" alt="Fassadenmodell aus Holz mit sichtbaren Schichten und Fensteröffnung" width="587" height="1390" fetchpriority="high">
         <figcaption class="caption">Modell des Fassadenaufbaus</figcaption>
       </figure>
-    <section class="project-info" aria-labelledby="zum-projekt">
+      </section>
+    </div>
+    <section class="project-info" id="beschreibung" aria-labelledby="zum-projekt">
       <div class="project-copy">
-        <h2 id="zum-projekt" class="section-title">Zum Projekt</h2>
-        <p>Die Arbeit vertieft den Entwurf eines Architekturzeichensaals bis zur Ausführungsplanung. Das Fassadenmodell zeigt, wie die Konstruktion und der Aufbau der Gebäudehülle zusammenkommen.</p>
-        
+        <h2 id="zum-projekt" class="section-title">Projektbeschreibung</h2>
+        <details class="project-description">
+          <summary>
+            <span class="description-lead">Die Arbeit vertieft den Entwurf eines Architekturzeichensaals bis zur Ausführungsplanung. Das Fassadenmodell zeigt, wie die Konstruktion und der Aufbau der Gebäudehülle zusammenkommen.</span>
+            <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
+          </summary>
+          <div class="description-extra">
+            <p>Die Arbeit wechselt vom Maßstab des Gebäudes zu dem eines einzelnen Fassadenfelds. Modell, Ansicht und Schnitt zeigen dieselbe Stelle aus unterschiedlichen Blickwinkeln. So lässt sich ablesen, wie Fenster, Bekleidung und die dahinterliegende Konstruktion zueinander liegen.</p>
+          </div>
+        </details>
       </div>
       <dl class="project-meta">
         <div><dt>Art</dt><dd>Ausführungsplanung</dd></div>
@@ -46,7 +65,24 @@
         <div><dt>Team</dt><dd>mit Manuel Breksler und Daniel Gradwohl</dd></div>
       </dl>
     </section>
-    
+    <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
+      <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
+      <div class="concept-steps">
+        <div><h3>Den Entwurf konstruktiv prüfen</h3><p>Der Architekturzeichensaal bildet den Ausgangspunkt für die Ausarbeitung bis zur Fassadenebene.</p></div>
+        <div><h3>Die Fassade im Detail lesen</h3><p>Die Zeichnungen und das Modell machen die Schichten der Hülle und ihre Anschlüsse nachvollziehbar.</p></div>
+      </div>
+    </section>
+    <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
+      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
+      <div class="plan-gallery">
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/az-all-fassadenschnitt.webp" target="_blank" rel="noopener" aria-label="Fassadenansicht und Schnitte vergrößern (neuer Tab)">
+          <img src="../assets/bilder/az-all-fassadenschnitt.webp" alt="Fassadenansicht und detaillierte Schnitte mit der Lage der Fensteröffnung" width="1058" height="1442" loading="lazy">
+        </a>
+        <figcaption class="caption">Fassadenansicht und Schnitte</figcaption>
+      </figure>
+      </div>
+    </section>
     <a class="access-link back-end" href="../projekte.html">Alle Projekte</a>
   </main>
   <footer class="site-footer shell">

@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Auf dem ehemaligen Bräustadl-Areal entstehen Parzellen, die Wohnen und handwerkliches Arbeiten verbinden. Die frühere Silostraße erschließt die Werkstätten. Der Bräustadl nimmt gemeinschaftliche Nutzungen auf.">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="#ffffff">
   <title>Stadl Manufakturen · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
 </head>
 <body id="anfang">
@@ -22,21 +23,39 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="shell">
-    <header class="project-header heading-block">
-      <a class="access-link" href="../projekte.html">Projektübersicht</a>
-      <h1 class="display-title">Stadl Manufakturen</h1>
-      <p class="project-subtitle">Wohnen und Arbeiten am Ort</p>
-    </header>
-    <figure class="project-main-image">
+  <main id="inhalt" class="project-page shell">
+    <div class="project-opening">
+      <header class="project-header heading-block">
+        <a class="access-link" href="../projekte.html">Projektübersicht</a>
+        <h1 class="display-title">Stadl Manufakturen</h1>
+        <p class="project-subtitle">Wohnen und Arbeiten am Ort</p>
+        <nav class="project-jumps" aria-label="Auf dieser Projektseite">
+          <a href="#bilder">Bilder</a>
+          <a href="#beschreibung">Beschreibung</a>
+          <a href="#konzept">Konzept</a>
+          <a href="#plaene">Pläne</a>
+        </nav>
+      </header>
+      <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
+        <h2 id="visualisierungen" class="visual-heading small">Bilder &amp; Visualisierungen</h2>
+        <figure class="project-main-image">
         <img src="../assets/bilder/stadl-manufakturen.webp" alt="Perspektive entlang der Silostraße mit Werkstattzugängen und Menschen im Außenraum" width="1600" height="1044" fetchpriority="high">
         <figcaption class="caption">Perspektive an der Silostraße</figcaption>
       </figure>
-    <section class="project-info" aria-labelledby="zum-projekt">
+      </section>
+    </div>
+    <section class="project-info" id="beschreibung" aria-labelledby="zum-projekt">
       <div class="project-copy">
-        <h2 id="zum-projekt" class="section-title">Zum Projekt</h2>
-        <p>Auf dem ehemaligen Bräustadl-Areal entstehen Parzellen, die Wohnen und handwerkliches Arbeiten verbinden. Die frühere Silostraße erschließt die Werkstätten. Der Bräustadl nimmt gemeinschaftliche Nutzungen auf.</p>
-        
+        <h2 id="zum-projekt" class="section-title">Projektbeschreibung</h2>
+        <details class="project-description">
+          <summary>
+            <span class="description-lead">Auf dem ehemaligen Bräustadl-Areal entstehen Parzellen, die Wohnen und handwerkliches Arbeiten verbinden. Die frühere Silostraße erschließt die Werkstätten. Der Bräustadl nimmt gemeinschaftliche Nutzungen auf.</span>
+            <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
+          </summary>
+          <div class="description-extra">
+            <p>Die Werkstatt liegt an der Silostraße und kann von dort beliefert werden. Bei gutem Wetter lässt sich die Arbeit nach draußen erweitern. Küche und Bad sind innerhalb der Wohnparzelle gebündelt. So stehen die fest eingebauten Teile den nutzungsoffeneren Räumen gegenüber.</p>
+          </div>
+        </details>
       </div>
       <dl class="project-meta">
         <div><dt>Art</dt><dd>Bachelorentwurf</dd></div>
@@ -46,7 +65,24 @@
         <div><dt>Team</dt><dd>mit Jannes Scherzer</dd></div>
       </dl>
     </section>
-    
+    <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
+      <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
+      <div class="concept-steps">
+        <div><h3>Die Silostraße als Rückgrat</h3><p>Der frühere Arbeitsweg wird zum Zugang für Werkstätten und bindet das Areal zusammen.</p></div>
+        <div><h3>Wohnen und Arbeiten auf einer Parzelle</h3><p>Die Parzelle verbindet beide Nutzungen. Gemeinsame Angebote liegen im Bräustadl und in den Freiräumen.</p></div>
+      </div>
+    </section>
+    <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
+      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
+      <div class="plan-gallery">
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/stadl-grundriss.webp" target="_blank" rel="noopener" aria-label="Grundriss des Areals vergrößern (neuer Tab)">
+          <img src="../assets/bilder/stadl-grundriss.webp" alt="Erdgeschossplan des Bräustadl-Areals mit gereihten Wohn- und Arbeitsparzellen" width="2058" height="1090" loading="lazy">
+        </a>
+        <figcaption class="caption">Grundriss des Areals</figcaption>
+      </figure>
+      </div>
+    </section>
     <a class="access-link back-end" href="../projekte.html">Alle Projekte</a>
   </main>
   <footer class="site-footer shell">
