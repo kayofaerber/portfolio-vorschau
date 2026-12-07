@@ -1,35 +1,23 @@
-# Portfolio-Vorschau
+# Architekturportfolio
 
-Das Portfolio zeigt einen ersten Entwurf für Architektur und digitale Planung. Es besteht aus HTML, CSS und Bildern und lässt sich direkt im Browser öffnen.
+Öffne `index.html` im Browser für die Startseite. Die Projektübersicht, Kontaktseite und Detailseiten funktionieren auch direkt aus dem entpackten Ordner. Dafür brauchst du keine Installation.
 
-[Veröffentlichte Vorschau öffnen](https://kayofaerber.github.io/portfolio-vorschau/)
+## Inhalte pflegen
 
-## Auf einem anderen Rechner weiterarbeiten
+- `werkzeuge/projekte.mjs` enthält die Projektliste, die Auswahl für die Startseite und die Einstellung für den Lebenslauf.
+- `assets/bilder/` enthält die Bilder für die Website. Lege neue Webbilder hier ab und gib den Dateinamen mit einem kurzen Alternativtext im jeweiligen Projekt an.
+- `styles.css` steuert Layout und Typografie. Instrument Sans liegt als lokale Schriftdatei samt [Lizenz](assets/schrift/OFL.txt) bei.
 
-Mit Git kannst du den aktuellen Stand herunterladen und später wieder veröffentlichen. Führe diesen Befehl im Terminal in deinem gewünschten Projektordner aus.
+Für ein weiteres Projekt kopierst du einen Eintrag in `werkzeuge/projekte.mjs`. Gib ihm eine neue `id`, zum Beispiel `umbau-atelier`. Die Felder `titel`, `art`, `jahr` und `gruppe` bilden die Projektliste. Titelbild, Text und Galerie kannst du später ergänzen. Unter `gruppe: 'Berufspraxis'` erscheint automatisch ein eigener Bereich in der Übersicht. Bei solchen Projekten kannst du mit `buero` und `beitrag` das Büro und deinen eigenen Anteil nennen.
+
+Wenn du einen Lebenslauf ergänzen möchtest, lege die freigegebene PDF-Datei zum Beispiel unter `assets/dateien/lebenslauf.pdf` ab und setze `kontakt.lebenslauf` in `werkzeuge/projekte.mjs` auf diesen relativen Pfad.
+
+Nach Inhaltsänderungen erzeugst du mit Node.js die HTML-Dateien neu. Führe diesen Befehl im Ordner `Website` aus.
 
 ```powershell
-git clone https://github.com/kayofaerber/portfolio-vorschau.git
+node werkzeuge/erstellen.mjs
 ```
 
-Öffne anschließend den Ordner `portfolio-vorschau` als Projekt in deinem Editor oder in Codex. Für die lokale Vorschau öffnest du `index.html` im Browser und lädst die Seite nach Änderungen neu. Für die Vorschau brauchst du keine weiteren Programme oder Pakete.
+## Für GitHub Pages
 
-Wenn du den Entwurf zunächst nur ansehen oder lokal bearbeiten willst, kannst du auch [die ZIP-Datei herunterladen](https://github.com/kayofaerber/portfolio-vorschau/archive/refs/heads/main.zip) und entpacken. Eine ZIP-Kopie ist unabhängig vom Repository. Für regelmäßige Änderungen an der veröffentlichten Website nutze den Git-Klon.
-
-## Eigene Inhalte einsetzen
-
-| Datei oder Abschnitt | Inhalt |
-| --- | --- |
-| `index.html` | Name und Einstieg, Projekte mit aufklappbaren Details, Profil und Kontakt. |
-| `styles.css` | Farben, Schrift, Abstände und Layout für Desktop und Smartphone. |
-| `bilder/` | Projektbilder. Passe in `index.html` die Dateipfade und Bildbeschreibungen an deine Bilder an. |
-
-- Ersetze die gekennzeichneten Beispielprojekte durch deine eigenen Projekttitel, Bilder und eine kurze Beschreibung deines Beitrags.
-- Ergänze deinen Namen und ersetze den Beispieltext im Abschnitt `Profil`.
-- Trage deine öffentliche Kontaktadresse in den `mailto:`-Link im Abschnitt `Kontakt` ein. Entferne danach den Platzhalterhinweis mit `id="email-note"` und den zugehörigen Verweis `aria-describedby="email-note"` am Link.
-
-## Änderungen veröffentlichen
-
-Die Testseite wird per GitHub Pages aus dem Stammverzeichnis des Branches `main` veröffentlicht. Prüfe deine Änderungen zuerst lokal. Wenn du sie online stellen möchtest, committe sie und pushe sie auf `main`. Verwende `git pull --ff-only` vor Beginn einer neuen Bearbeitungsrunde, um zwischen Rechnern den aktuellen Stand abzurufen.
-
-Den Status der Veröffentlichung findest du im Repository unter [Actions](https://github.com/kayofaerber/portfolio-vorschau/actions). Nach einem erfolgreichen Lauf kannst du die neue Version unter demselben Vorschau-Link öffnen.
+Der Ordner `Website` enthält die statischen Dateien. Für eine Veröffentlichung übernimmst du dessen Inhalt ins GitHub-Repository. Prüfe bei Teamarbeiten, welche Texte, Bilder und Namensnennungen öffentlich gezeigt werden dürfen. Die Quelldateien im Ordner `Grundlagen Projekte` liegen außerhalb der Website.
