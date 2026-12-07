@@ -2,6 +2,41 @@
 
 Öffne `index.html` im Browser für die Startseite. Die Projektübersicht, Kontaktseite und Detailseiten funktionieren auch direkt aus dem entpackten Ordner. Dafür brauchst du keine Installation.
 
+## Auf dem HP mit Codex weiterarbeiten
+
+1. Klone das Portfolio auf dem HP mit `git clone https://github.com/kayofaerber/portfolio-vorschau.git`. So kannst du deine Änderungen später zwischen beiden Rechnern abgleichen. Für eine einfache Kopie verwende auf GitHub **Code → Download ZIP** und entpacke den Ordner. Auf GitHub liegen die Website-Dateien direkt im Ordner `portfolio-vorschau`.
+2. Öffne diesen Ordner in der ChatGPT-Desktop-App und starte darin einen Codex-Chat. Wenn du die separate Datei `Portfolio-Website.zip` verwendest, öffne stattdessen den entpackten Unterordner `Website`. Wähle den Ordner, in dem `index.html` und `werkzeuge` liegen. [Anleitung zur Desktop-App](https://learn.chatgpt.com/docs/app#quickstart)
+3. Öffne `index.html` für die lokale Vorschau. Beschreibe im Codex-Chat die gewünschte Änderung und lass danach die Vorschau neu erzeugen. Dafür braucht der Rechner Node.js.
+
+### Ein neues Projekt anlegen
+
+Im Codex-Chat kannst du schreiben:
+
+> Lege „Umbau Atelier“ als neues Berufsprojekt aus der Portfolio-Vorlage an. Ergänze vorerst Platzhalter und zeige mir die lokale Vorschau.
+
+Du kannst das Projekt auch selbst im Terminal des Website-Ordners anlegen.
+
+```powershell
+node werkzeuge/projekt-anlegen.mjs "Umbau Atelier" Berufspraxis
+```
+
+Für ein Uniprojekt setze am Ende `Studium`. Der Befehl erzeugt für dieses Beispiel `werkzeuge/eigene-projekte/umbau-atelier.json` und ergänzt die lokale Projektübersicht. Die Vorschau findest du unter `projekte/umbau-atelier.html`. Du kannst die Vorlage auch von Hand kopieren. Lege [projekt-vorlage.json](werkzeuge/projekt-vorlage.json) unter `werkzeuge/eigene-projekte/` mit einem eigenen Dateinamen ab, etwa `umbau-atelier.json`, und baue die Seite neu. Der Dateiname bestimmt die Adresse des Projekts.
+
+### Die Website als Ganzes bearbeiten
+
+Bitte Codex um die gewünschte Änderung, zum Beispiel „Mach die Abstände auf der Startseite etwas kleiner und zeige mir die lokale Vorschau.“ Hier findest du die passenden Dateien.
+
+| Was du ändern möchtest | Datei oder Ordner |
+| --- | --- |
+| Dein neu angelegtes Projekt | `werkzeuge/eigene-projekte/<projektname>.json` |
+| Bestehende Projekte, Startseitenauswahl und Lebenslauf | `werkzeuge/projekte.mjs` |
+| Schrift und Layout der gesamten Website | `styles.css` |
+| Layout der Projektseiten | `projektdetail.css` |
+| Aufbau von Startseite, Übersicht, Kontakt und Projektseiten | `werkzeuge/erstellen.mjs` |
+| Bilder und Pläne | `assets/bilder/` |
+
+Änderungen in deinem Ordner kannst du zuerst lokal prüfen. Der öffentliche Link übernimmt sie, sobald du die geprüften Änderungen nach GitHub auf `main` überträgst. Bei einem geklonten Ordner hole vor der Arbeit am zweiten Rechner den aktuellen GitHub-Stand ab.
+
 ## Rezept für eine Projektseite
 
 1. **Einstieg.** Wähle eine Ansicht, die die Eigenart des Projekts auf einen Blick zeigt. Ergänze einen kurzen Absatz mit Ort und Aufgabe.
@@ -23,11 +58,11 @@ Die Kulturgarage zeigt eine Alternative für den direkten Vergleich. Mit `umscha
 
 Der Eintrag `berufsprojekt` in `werkzeuge/projekte.mjs` ist die Vorlage für den Bereich **Berufspraxis**. Ergänze den Titel, `art`, `jahr` und bei Bedarf `buero`, `ort` oder `team`. `beitrag` beschreibt deine eigenen Aufgaben. Entferne `vorlage: true`, wenn die zusätzlichen Platzhalter für Beitrag und ergänzende Bilder ausgeblendet werden sollen.
 
-Weitere Berufsprojekte kannst du aus diesem Eintrag anlegen. Vergib eine eigene `id`, zum Beispiel `umbau-atelier`, und behalte `gruppe: 'Berufspraxis'` bei. Wenn ein Projekt bereits online war, behalte seine `id` bei, damit bestehende Links weiter funktionieren.
+Für neue Einträge aus der JSON-Vorlage gilt der Dateiname als Projekt-ID. Wenn ein Projekt bereits online war, behalte seine ID bei, damit bestehende Links weiter funktionieren.
 
 Wenn du einen Lebenslauf ergänzen möchtest, lege die freigegebene PDF-Datei zum Beispiel unter `assets/dateien/lebenslauf.pdf` ab und setze `kontakt.lebenslauf` in `werkzeuge/projekte.mjs` auf diesen relativen Pfad.
 
-Nach Inhaltsänderungen erzeugst du mit Node.js die HTML-Dateien neu. Führe diesen Befehl im Ordner `Website` aus.
+Nach Inhaltsänderungen erzeugst du mit Node.js die HTML-Dateien neu. Führe diesen Befehl im Ordner mit `index.html` aus.
 
 ```powershell
 node werkzeuge/erstellen.mjs

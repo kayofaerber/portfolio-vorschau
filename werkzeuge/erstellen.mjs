@@ -1,7 +1,21 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import { kontakt, projekte, startseite } from './projekte.mjs';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { kontakt, projekte as vorhandeneProjekte, startseite } from './projekte.mjs';
 
 const website = new URL('../', import.meta.url);
+const projektordner = new URL('eigene-projekte/', import.meta.url);
+const projektdateien = await readdir(projektordner).catch((fehler) => {
+  if (fehler.code === 'ENOENT') return [];
+  throw fehler;
+});
+const eigeneProjekte = await Promise.all(projektdateien.filter((datei) => datei.endsWith('.json')).sort().map(async (datei) => {
+  const inhalt = await readFile(new URL(encodeURIComponent(datei), projektordner), 'utf8');
+  const projekt = JSON.parse(inhalt.replace(/^\uFEFF/, ''));
+  if (typeof projekt?.titel !== 'string' || !projekt.titel.trim() || typeof projekt.gruppe !== 'string' || !projekt.gruppe.trim()) {
+    throw new Error(`In werkzeuge/eigene-projekte/${datei} fehlen Titel oder Gruppe.`);
+  }
+  return { ...projekt, id: datei.slice(0, -5) };
+}));
+const projekte = [...vorhandeneProjekte, ...eigeneProjekte];
 const name = 'Kayo A. Färber';
 const seiten = [
   { titel: 'Home', datei: 'index.html' },
