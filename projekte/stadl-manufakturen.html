@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Auf dem ehemaligen Bräustadl-Areal entstehen Parzellen, die Wohnen und handwerkliches Arbeiten verbinden. Die frühere Silostraße erschließt die Werkstätten. Der Bräustadl nimmt gemeinschaftliche Nutzungen auf.">
+  <meta name="description" content="Auf dem ehemaligen Brauereiareal in Fridolfing verbinden gereihte Parzellen Wohnen und handwerkliches Arbeiten. Die Silostraße führt zu den Werkstätten. Eine Gemeinschaftshalle neben dem alten Bräustadl öffnet das Areal zum Dorf.">
   <meta name="theme-color" content="#ffffff">
   <title>Stadl Manufakturen · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
+  <script src="../konzeptgalerie.js" defer></script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -23,7 +24,7 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="project-page shell">
+  <main id="inhalt" class="project-page shell project-presentation">
     <div class="project-opening">
       <header class="project-header heading-block">
         <a class="access-link" href="../projekte.html">Projektübersicht</a>
@@ -33,7 +34,9 @@
           <a href="#bilder">Bilder</a>
           <a href="#beschreibung">Beschreibung</a>
           <a href="#konzept">Konzept</a>
+          <a href="#lageplaene">Lage</a>
           <a href="#plaene">Pläne</a>
+          <a href="#modellfotos">Modellfotos</a>
         </nav>
       </header>
       <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
@@ -49,11 +52,12 @@
         <h2 id="zum-projekt" class="section-title">Projektbeschreibung</h2>
         <details class="project-description">
           <summary>
-            <span class="description-lead">Auf dem ehemaligen Bräustadl-Areal entstehen Parzellen, die Wohnen und handwerkliches Arbeiten verbinden. Die frühere Silostraße erschließt die Werkstätten. Der Bräustadl nimmt gemeinschaftliche Nutzungen auf.</span>
+            <span class="description-lead">Auf dem ehemaligen Brauereiareal in Fridolfing verbinden gereihte Parzellen Wohnen und handwerkliches Arbeiten. Die Silostraße führt zu den Werkstätten. Eine Gemeinschaftshalle neben dem alten Bräustadl öffnet das Areal zum Dorf.</span>
             <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
           </summary>
           <div class="description-extra">
-            <p>Die Werkstatt liegt an der Silostraße und kann von dort beliefert werden. Bei gutem Wetter lässt sich die Arbeit nach draußen erweitern. Küche und Bad sind innerhalb der Wohnparzelle gebündelt. So stehen die fest eingebauten Teile den nutzungsoffeneren Räumen gegenüber.</p>
+            <p>Die Werkstatt wird von der Silostraße beliefert und lässt sich im Sommer nach draußen erweitern. Auf der Gartenseite bündelt ein Einbau Küche und Bad. Darüber liegt die Schlafgalerie.</p>
+            <p>Die Gemeinschaftshalle nimmt Angebote auf, die sich die Bewohnerinnen und Bewohner teilen können. Vorgesehen sind unter anderem ein Waschraum, ein kleiner Dorfladen und Platz für Feste. Der Freiraum steht auch dem Dorf offen.</p>
           </div>
         </details>
       </div>
@@ -67,19 +71,123 @@
     </section>
     <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
       <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
+      <section id="lageplaene" aria-labelledby="lageplaene-titel" class="concept-location">
+        <h3 id="lageplaene-titel" class="concept-subtitle">Lage &amp; Fragestellung</h3>
+        <p>Das ehemalige Brauereiareal liegt in Fridolfing nahe dem Dorfkern. Wie lässt sich dort wieder Platz für lokales Handwerk schaffen und zugleich ein Freiraum gewinnen, den das ganze Dorf nutzen kann?</p>
+      </section>
+      <h3 class="concept-subtitle concept-approach">Entwurfsansatz</h3>
       <div class="concept-steps">
-        <div><h3>Die Silostraße als Rückgrat</h3><p>Der frühere Arbeitsweg wird zum Zugang für Werkstätten und bindet das Areal zusammen.</p></div>
-        <div><h3>Wohnen und Arbeiten auf einer Parzelle</h3><p>Die Parzelle verbindet beide Nutzungen. Gemeinsame Angebote liegen im Bräustadl und in den Freiräumen.</p></div>
+        <div><h4>Die Silostraße weiter nutzen</h4><p>Entlang des früheren Arbeitswegs reihen sich die Werkstätten. Über die Straße werden sie beliefert und können ihr Handwerk im Freien zeigen.</p></div>
+        <div><h4>Eine Parzelle mit zwei Seiten</h4><p>Die Werkstatt öffnet sich nach Norden zur Silostraße. Auf der Südseite liegen der Wohn- und Essbereich mit Terrasse zum Garten.</p></div>
+      </div>
+      <div class="concept-slider">
+        <div class="concept-slider-controls" hidden>
+          <output aria-label="Aktuelle Darstellung">1 / 3</output>
+          <button type="button" class="concept-prev" aria-label="Vorherige Darstellung" aria-controls="konzept-reihe">←</button>
+          <button type="button" class="concept-next" aria-label="Nächste Darstellung" aria-controls="konzept-reihe">→</button>
+        </div>
+        <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/stadl-konzept-areal.webp" target="_blank" rel="noopener" aria-label="Wohnen, Arbeiten und Gemeinschaft im Areal vergrößern (neuer Tab)">
+          <img src="../assets/bilder/stadl-konzept-areal.webp" alt="Axonometrie mit farbiger Unterscheidung von Wohnen, Arbeiten und Gemeinschaft" width="1750" height="899" loading="lazy">
+        </a>
+        <figcaption class="caption">Wohnen, Arbeiten und Gemeinschaft im Areal</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/stadl-konzept-parzelle.webp" target="_blank" rel="noopener" aria-label="Nutzungsschema einer Parzelle vergrößern (neuer Tab)">
+          <img src="../assets/bilder/stadl-konzept-parzelle.webp" alt="Schematische Parzelle mit Wohnseite am Garten und Arbeitsseite an der Anlieferung" width="1599" height="619" loading="lazy">
+        </a>
+        <figcaption class="caption">Nutzungsschema einer Parzelle</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/stadl-schwarzplan.webp" target="_blank" rel="noopener" aria-label="Schwarzplan Fridolfing vergrößern (neuer Tab)">
+          <img src="../assets/bilder/stadl-schwarzplan.webp" alt="Schwarzplan von Fridolfing mit hervorgehobenem Projektareal" width="1239" height="1450" loading="lazy">
+        </a>
+        <figcaption class="caption">Schwarzplan Fridolfing</figcaption>
+      </figure>
+        </div>
       </div>
     </section>
     <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
-      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
-      <div class="plan-gallery">
-        <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/stadl-grundriss.webp" target="_blank" rel="noopener" aria-label="Grundriss des Areals vergrößern (neuer Tab)">
-          <img src="../assets/bilder/stadl-grundriss.webp" alt="Erdgeschossplan des Bräustadl-Areals mit gereihten Wohn- und Arbeitsparzellen" width="2058" height="1090" loading="lazy">
+      <h2 id="plan-titel" class="section-title">Von der Silostraße zur einzelnen Parzelle</h2>
+      <div class="project-pairs">
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/stadl-silostrasse-bestand.webp" alt="Bestandsfoto der ehemaligen Silostraße mit Blick zum Kirchturm von Fridolfing" width="1720" height="1122" loading="lazy">
+        <figcaption class="caption">Die Silostraße im Bestand</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/stadl-arealplan.webp" target="_blank" rel="noopener" aria-label="Erdgeschoss des Areals vergrößern (neuer Tab)">
+          <img src="../assets/bilder/stadl-arealplan.webp" alt="Arealgrundriss mit altem Bräustadl, Gemeinschaftshalle, Garten und gereihten Manufakturen" width="2549" height="1279" loading="lazy">
         </a>
-        <figcaption class="caption">Grundriss des Areals</figcaption>
+        <figcaption class="caption">Erdgeschoss des Areals</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/stadl-parzelle-innen.webp" alt="Blick aus einer Werkstatt durch das geöffnete Tor und das halbrunde Gitterfenster" width="1440" height="1440" loading="lazy">
+        <figcaption class="caption">Innenperspektive einer Manufaktur</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/stadl-parzelle-plaene.webp" target="_blank" rel="noopener" aria-label="Parzelle im Grundriss und Querschnitt vergrößern (neuer Tab)">
+          <img src="../assets/bilder/stadl-parzelle-plaene.webp" alt="Erdgeschoss, Obergeschoss und Querschnitt einer Parzelle mit Wohnbereich, Galerie und Werkstatt" width="2149" height="2010" loading="lazy">
+        </a>
+        <figcaption class="caption">Parzelle im Grundriss und Querschnitt</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/stadl-halle-innen.webp" alt="Innenraum der Gemeinschaftshalle mit freier Mitte und sichtbarem Dachtragwerk" width="1440" height="1440" loading="lazy">
+        <figcaption class="caption">Innenperspektive der Gemeinschaftshalle</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/stadl-halle-plaene.webp" target="_blank" rel="noopener" aria-label="Gemeinschaftshalle im Grundriss und Querschnitt vergrößern (neuer Tab)">
+          <img src="../assets/bilder/stadl-halle-plaene.webp" alt="Grundriss mit vier Einbauten und Querschnitt durch die Gemeinschaftshalle" width="1875" height="2200" loading="lazy">
+        </a>
+        <figcaption class="caption">Gemeinschaftshalle im Grundriss und Querschnitt</figcaption>
+      </figure>
+        </div>
+      </div>
+      </div>
+      <details class="project-additional">
+        <summary>Weitere Darstellungen</summary>
+        <div class="plan-gallery">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/stadl-arealansicht.webp" target="_blank" rel="noopener" aria-label="Ansicht zur Silostraße vergrößern (neuer Tab)">
+          <img src="../assets/bilder/stadl-arealansicht.webp" alt="Ansicht mit Bräustadl, Gemeinschaftshalle und der Reihe der Manufakturen" width="2400" height="263" loading="lazy">
+        </a>
+        <figcaption class="caption">Ansicht zur Silostraße</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/stadl-parzelle-isometrie.webp" target="_blank" rel="noopener" aria-label="Konstruktion der Parzelle vergrößern (neuer Tab)">
+          <img src="../assets/bilder/stadl-parzelle-isometrie.webp" alt="Explosionsisometrie mit Dach, Galerie, Wänden und Toren der Parzelle" width="1127" height="1649" loading="lazy">
+        </a>
+        <figcaption class="caption">Konstruktion der Parzelle</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/stadl-fassadendetail.webp" target="_blank" rel="noopener" aria-label="Fassade der Manufaktur im Detail vergrößern (neuer Tab)">
+          <img src="../assets/bilder/stadl-fassadendetail.webp" alt="Schnitt und farbige Ansicht der Werkstattfassade mit einem Rundbogen" width="2050" height="1326" loading="lazy">
+        </a>
+        <figcaption class="caption">Fassade der Manufaktur im Detail</figcaption>
+      </figure>
+        </div>
+      </details>
+    </section>
+    <section class="project-chapter" id="modellfotos" aria-labelledby="modellfotos-titel">
+      <h2 id="modellfotos-titel" class="section-title">Modellfotos</h2>
+      <div class="project-models">
+        <figure>
+        <img src="../assets/bilder/stadl-modell-areal.webp" alt="Übersicht des Arealmodells mit dem Kirchturm von Fridolfing im Vordergrund" width="1440" height="1440" loading="lazy">
+        <figcaption class="caption">Arealmodell</figcaption>
+      </figure>
+        <figure>
+        <img src="../assets/bilder/stadl-modell-silostrasse.webp" alt="Blick auf Augenhöhe entlang der Baumreihe und der Rundbögen im Modell" width="1720" height="1290" loading="lazy">
+        <figcaption class="caption">Silostraße im Modell</figcaption>
       </figure>
       </div>
     </section>

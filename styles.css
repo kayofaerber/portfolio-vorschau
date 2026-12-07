@@ -63,9 +63,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .image-link:hover .card-title { text-decoration: underline; }
 .work-section { margin-top: var(--space); }
 .section-bar { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem 1.1rem; border-top: 1px solid var(--rule); padding-block: .9rem 1.5rem; }
-.section-bar .access-link { flex-shrink: 0; }
-.feature-grid { display: grid; grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 3.4vw, 3.5rem); }
-.feature-grid .image-link:nth-child(even) { margin-top: clamp(1.8rem, 5vw, 5rem); }
+.section-bar .access-link { flex-shrink: 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(1.25rem, 3.4vw, 3.5rem); }
 .feature-grid img { aspect-ratio: 1.55; object-fit: cover; }
 
 .archive { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--rule); }
@@ -102,6 +101,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .resume-copy p { margin-top: .65rem; }
 .site-footer { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .65rem 1.5rem; margin-top: var(--space); padding-block: .95rem 1.5rem; border-top: 1px solid var(--rule); }
 .site-footer a { font-size: .9rem; }
+.home-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: .85rem; }
+.home-footer .home-contact-link { font-size: 1.05rem; font-weight: 500; }
+.home-footer a:last-child { justify-self: end; }
 
 @media (max-width: 48rem) {
   .intro { grid-template-columns: 1fr; align-items: start; }
@@ -117,7 +119,6 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
   .intro .display-title { font-size: clamp(2.75rem, 10.6vw, 4.3rem); }
   .site-header { min-height: 3.7rem; }
   .feature-grid, .project-gallery, .resume { grid-template-columns: 1fr; }
-  .feature-grid .image-link:nth-child(even) { margin-top: 0; }
   .project-main-image img { max-height: none; }
   .archive-row { grid-template-columns: minmax(0, 1fr) 3.5rem 3.4rem; }
   .archive-year { white-space: normal; }

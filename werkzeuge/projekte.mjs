@@ -170,14 +170,48 @@ export const projekte = [
     hochschule: 'Technische Universität München',
     gruppe: 'Studium',
     team: 'mit Jannes Scherzer',
-    text: 'Auf dem ehemaligen Bräustadl-Areal entstehen Parzellen, die Wohnen und handwerkliches Arbeiten verbinden. Die frühere Silostraße erschließt die Werkstätten. Der Bräustadl nimmt gemeinschaftliche Nutzungen auf.',
-    vertiefung: ['Die Werkstatt liegt an der Silostraße und kann von dort beliefert werden. Bei gutem Wetter lässt sich die Arbeit nach draußen erweitern. Küche und Bad sind innerhalb der Wohnparzelle gebündelt. So stehen die fest eingebauten Teile den nutzungsoffeneren Räumen gegenüber.'],
+    text: 'Auf dem ehemaligen Brauereiareal in Fridolfing verbinden gereihte Parzellen Wohnen und handwerkliches Arbeiten. Die Silostraße führt zu den Werkstätten. Eine Gemeinschaftshalle neben dem alten Bräustadl öffnet das Areal zum Dorf.',
+    vertiefung: [
+      'Die Werkstatt wird von der Silostraße beliefert und lässt sich im Sommer nach draußen erweitern. Auf der Gartenseite bündelt ein Einbau Küche und Bad. Darüber liegt die Schlafgalerie.',
+      'Die Gemeinschaftshalle nimmt Angebote auf, die sich die Bewohnerinnen und Bewohner teilen können. Vorgesehen sind unter anderem ein Waschraum, ein kleiner Dorfladen und Platz für Feste. Der Freiraum steht auch dem Dorf offen.',
+    ],
     konzept: [
-      { titel: 'Die Silostraße als Rückgrat', text: 'Der frühere Arbeitsweg wird zum Zugang für Werkstätten und bindet das Areal zusammen.' },
-      { titel: 'Wohnen und Arbeiten auf einer Parzelle', text: 'Die Parzelle verbindet beide Nutzungen. Gemeinsame Angebote liegen im Bräustadl und in den Freiräumen.' },
+      { titel: 'Die Silostraße weiter nutzen', text: 'Entlang des früheren Arbeitswegs reihen sich die Werkstätten. Über die Straße werden sie beliefert und können ihr Handwerk im Freien zeigen.' },
+      { titel: 'Eine Parzelle mit zwei Seiten', text: 'Die Werkstatt öffnet sich nach Norden zur Silostraße. Auf der Südseite liegen der Wohn- und Essbereich mit Terrasse zum Garten.' },
     ],
     bild: { datei: 'stadl-manufakturen.webp', breite: 1600, hoehe: 1044, alt: 'Perspektive entlang der Silostraße mit Werkstattzugängen und Menschen im Außenraum', beschriftung: 'Perspektive an der Silostraße' },
-    plaene: [{ datei: 'stadl-grundriss.webp', breite: 2058, hoehe: 1090, alt: 'Erdgeschossplan des Bräustadl-Areals mit gereihten Wohn- und Arbeitsparzellen', beschriftung: 'Grundriss des Areals' }],
+    konzeptbilder: [
+      { datei: 'stadl-konzept-areal.webp', breite: 1750, hoehe: 899, alt: 'Axonometrie mit farbiger Unterscheidung von Wohnen, Arbeiten und Gemeinschaft', beschriftung: 'Wohnen, Arbeiten und Gemeinschaft im Areal' },
+      { datei: 'stadl-konzept-parzelle.webp', breite: 1599, hoehe: 619, alt: 'Schematische Parzelle mit Wohnseite am Garten und Arbeitsseite an der Anlieferung', beschriftung: 'Nutzungsschema einer Parzelle' },
+      { datei: 'stadl-schwarzplan.webp', breite: 1239, hoehe: 1450, alt: 'Schwarzplan von Fridolfing mit hervorgehobenem Projektareal', beschriftung: 'Schwarzplan Fridolfing' },
+    ],
+    praesentation: {
+      titel: 'Von der Silostraße zur einzelnen Parzelle',
+      lage: 'Das ehemalige Brauereiareal liegt in Fridolfing nahe dem Dorfkern. Wie lässt sich dort wieder Platz für lokales Handwerk schaffen und zugleich ein Freiraum gewinnen, den das ganze Dorf nutzen kann?',
+      paare: [
+        {
+          bild: { datei: 'stadl-silostrasse-bestand.webp', breite: 1720, hoehe: 1122, alt: 'Bestandsfoto der ehemaligen Silostraße mit Blick zum Kirchturm von Fridolfing', beschriftung: 'Die Silostraße im Bestand' },
+          plaene: [{ datei: 'stadl-arealplan.webp', breite: 2549, hoehe: 1279, alt: 'Arealgrundriss mit altem Bräustadl, Gemeinschaftshalle, Garten und gereihten Manufakturen', beschriftung: 'Erdgeschoss des Areals' }],
+        },
+        {
+          bild: { datei: 'stadl-parzelle-innen.webp', breite: 1440, hoehe: 1440, alt: 'Blick aus einer Werkstatt durch das geöffnete Tor und das halbrunde Gitterfenster', beschriftung: 'Innenperspektive einer Manufaktur' },
+          plaene: [{ datei: 'stadl-parzelle-plaene.webp', breite: 2149, hoehe: 2010, alt: 'Erdgeschoss, Obergeschoss und Querschnitt einer Parzelle mit Wohnbereich, Galerie und Werkstatt', beschriftung: 'Parzelle im Grundriss und Querschnitt' }],
+        },
+        {
+          bild: { datei: 'stadl-halle-innen.webp', breite: 1440, hoehe: 1440, alt: 'Innenraum der Gemeinschaftshalle mit freier Mitte und sichtbarem Dachtragwerk', beschriftung: 'Innenperspektive der Gemeinschaftshalle' },
+          plaene: [{ datei: 'stadl-halle-plaene.webp', breite: 1875, hoehe: 2200, alt: 'Grundriss mit vier Einbauten und Querschnitt durch die Gemeinschaftshalle', beschriftung: 'Gemeinschaftshalle im Grundriss und Querschnitt' }],
+        },
+      ],
+      weiterePlaene: [
+        { datei: 'stadl-arealansicht.webp', breite: 2400, hoehe: 263, alt: 'Ansicht mit Bräustadl, Gemeinschaftshalle und der Reihe der Manufakturen', beschriftung: 'Ansicht zur Silostraße' },
+        { datei: 'stadl-parzelle-isometrie.webp', breite: 1127, hoehe: 1649, alt: 'Explosionsisometrie mit Dach, Galerie, Wänden und Toren der Parzelle', beschriftung: 'Konstruktion der Parzelle' },
+        { datei: 'stadl-fassadendetail.webp', breite: 2050, hoehe: 1326, alt: 'Schnitt und farbige Ansicht der Werkstattfassade mit einem Rundbogen', beschriftung: 'Fassade der Manufaktur im Detail' },
+      ],
+      modellfotos: [
+        { datei: 'stadl-modell-areal.webp', breite: 1440, hoehe: 1440, alt: 'Übersicht des Arealmodells mit dem Kirchturm von Fridolfing im Vordergrund', beschriftung: 'Arealmodell' },
+        { datei: 'stadl-modell-silostrasse.webp', breite: 1720, hoehe: 1290, alt: 'Blick auf Augenhöhe entlang der Baumreihe und der Rundbögen im Modell', beschriftung: 'Silostraße im Modell' },
+      ],
+    },
   },
   {
     id: 'literaturhochhaus',

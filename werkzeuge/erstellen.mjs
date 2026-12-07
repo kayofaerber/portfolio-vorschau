@@ -29,6 +29,7 @@ function html(wert) {
 }
 
 function layout({ titel, beschreibung, pfad = './', aktiv, inhalt, styles = [], scripts = [], themeColor = '#f7f7f4' }) {
+  const istStartseite = aktiv === 'index.html';
   const links = seiten.map((seite) => {
     const aktuell = seite.datei === aktiv ? ' aria-current="page"' : '';
     return `        <a href="${pfad}${seite.datei}"${aktuell}>${seite.titel}</a>`;
@@ -59,9 +60,9 @@ ${links}
     </details>
   </header>
 ${inhalt}
-  <footer class="site-footer shell">
+  <footer class="site-footer shell${istStartseite ? ' home-footer' : ''}">
     <p class="small">${name}</p>
-    <a href="#anfang">Nach oben</a>
+    ${istStartseite ? `<a class="home-contact-link" href="${pfad}kontakt.html">Kontakt</a>\n    ` : ''}<a href="#anfang">Nach oben</a>
   </footer>
 </body>
 </html>
