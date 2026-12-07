@@ -8,7 +8,9 @@
 - `assets/bilder/` enthält die Bilder für die Website. Lege neue Webbilder hier ab und gib den Dateinamen mit einem kurzen Alternativtext im jeweiligen Projekt an.
 - `styles.css` steuert Layout und Typografie. Instrument Sans liegt als lokale Schriftdatei samt [Lizenz](assets/schrift/OFL.txt) bei.
 
-Für ein weiteres Projekt kopierst du einen Eintrag in `werkzeuge/projekte.mjs`. Gib ihm eine neue `id`, zum Beispiel `umbau-atelier`. Die Felder `titel`, `art`, `jahr` und `gruppe` bilden die Projektliste. Titelbild, Text und Galerie kannst du später ergänzen. Unter `gruppe: 'Berufspraxis'` erscheint automatisch ein eigener Bereich in der Übersicht. Bei solchen Projekten kannst du mit `buero` und `beitrag` das Büro und deinen eigenen Anteil nennen.
+Der Eintrag `berufsprojekt` in `werkzeuge/projekte.mjs` ist die Vorlage für den Bereich **Berufspraxis**. Ergänze den Projekttitel, `art`, `jahr` und bei Bedarf `buero`, `ort` oder `team`. Verwende `bild` für das Titelbild, `galerie` für weitere Bilder und Pläne, `text` für die Projektbeschreibung und `beitrag` für deine Aufgaben. Entferne `vorlage: true`, sobald du die restlichen Platzhalter ausblenden möchtest.
+
+Weitere Berufsprojekte kannst du aus diesem Eintrag anlegen. Vergib eine eigene `id`, zum Beispiel `umbau-atelier`, und behalte `gruppe: 'Berufspraxis'` bei. Wenn ein Projekt bereits online war, behalte seine `id` bei, damit bestehende Links weiter funktionieren.
 
 Wenn du einen Lebenslauf ergänzen möchtest, lege die freigegebene PDF-Datei zum Beispiel unter `assets/dateien/lebenslauf.pdf` ab und setze `kontakt.lebenslauf` in `werkzeuge/projekte.mjs` auf diesen relativen Pfad.
 
