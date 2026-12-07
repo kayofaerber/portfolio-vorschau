@@ -74,6 +74,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .archive-title { font-size: clamp(1.25rem, 2.2vw, 2.25rem); letter-spacing: -.04em; font-weight: 500; line-height: 1.12; }
 .archive-year { white-space: nowrap; }
 .archive-thumbnail { grid-column: 4; width: 100%; aspect-ratio: 1.55; object-fit: cover; }
+.archive-placeholder, .image-slot { background: var(--tint); border: 1px solid var(--rule); }
+.archive-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.45rem; margin-bottom: 1.75rem; font-size: .925rem; }
+.archive-group { scroll-margin-block-start: 1.25rem; }
 .archive-group + .archive-group { margin-top: var(--space); }
 .group-title { margin-bottom: .85rem; font-size: 1rem; font-weight: 600; }
 
@@ -88,12 +91,15 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .project-info .section-title { margin-bottom: .8rem; }
 .project-copy { max-width: 59ch; }
 .project-copy p + p { margin-top: .75rem; }
+.project-role { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .project-meta { display: grid; align-content: start; }
 .project-meta div { display: grid; grid-template-columns: minmax(5rem, .7fr) 1fr; gap: .5rem; border-bottom: 1px solid var(--rule); padding-block: .55rem; font-size: .925rem; }
 .project-meta div:first-child { padding-top: 0; }
 .project-meta dt { color: var(--muted); }
 .project-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: clamp(2.5rem, 7vw, 6rem); }
 .project-gallery img { aspect-ratio: 1.45; object-fit: contain; }
+.image-slot { display: grid; place-items: center; min-height: 7rem; aspect-ratio: 1.45; padding: 1rem; text-align: center; }
+.image-slot-cover { aspect-ratio: 2.7; max-height: 27rem; }
 .back-end { display: inline-block; margin-top: clamp(2rem, 5vw, 4rem); }
 
 .contact-layout { min-height: 62vh; }
