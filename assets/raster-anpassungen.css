@@ -1,0 +1,209 @@
+/* Portfolio-Raster
+{
+  "kulturgarage": {
+    "kulturgarage-nutzungskonzept.webp": {
+      "rahmenBreite": 99.8,
+      "rahmenHoehe": 90.121,
+      "rahmenOben": -4.884,
+      "bildGroesse": 100,
+      "bildX": 0.086,
+      "bildY": 2.189,
+      "ausschnittBreite": 100,
+      "ausschnittHoehe": 100,
+      "horizontal": 49.99999999999999,
+      "vertikal": 49.99999999999999,
+      "bildfolge": 1
+    },
+    "kulturgarage-schwarzplan.webp": {
+      "rahmenBreite": 99.975,
+      "rahmenHoehe": 82.329,
+      "rahmenOben": 0,
+      "bildGroesse": 116,
+      "bildX": -0.571,
+      "bildY": 0.924,
+      "ausschnittBreite": 100,
+      "ausschnittHoehe": 100,
+      "horizontal": 50,
+      "vertikal": 50,
+      "bildfolge": 3
+    },
+    "kulturgarage-querschnitt.webp": {
+      "rahmenBreite": 31.909,
+      "rahmenHoehe": 12.136,
+      "rahmenOben": 0,
+      "bildGroesse": 100,
+      "bildX": 0,
+      "bildY": 0,
+      "ausschnittBreite": 100,
+      "ausschnittHoehe": 100,
+      "horizontal": 50,
+      "vertikal": 50
+    },
+    "kulturgarage-laengsschnitt.webp": {
+      "rahmenBreite": 31.909,
+      "rahmenHoehe": 12.136,
+      "ausschnittBreite": 100,
+      "ausschnittHoehe": 100,
+      "horizontal": 50,
+      "vertikal": 50
+    },
+    "kulturgarage-erdgeschoss.webp": {
+      "rahmenBreite": 31.909,
+      "rahmenHoehe": 12.136,
+      "rahmenOben": 0,
+      "rahmenLinks": 0,
+      "bildGroesse": 147,
+      "bildX": 22.25,
+      "bildY": -5,
+      "ausschnittBreite": 100,
+      "ausschnittHoehe": 100,
+      "horizontal": 50,
+      "vertikal": 50,
+      "platz": {
+        "start": 1,
+        "spalten": 4
+      }
+    },
+    "kulturgarage-axonometrie.webp": {
+      "rahmenBreite": 100,
+      "rahmenHoehe": null,
+      "ausschnittBreite": 100,
+      "ausschnittHoehe": 100,
+      "horizontal": 50,
+      "vertikal": 50,
+      "bildfolge": 2,
+      "platz": {
+        "start": 5,
+        "spalten": 4
+      }
+    },
+    "kulturgarage-ug-struktur.webp": {
+      "rahmenBreite": 100,
+      "rahmenHoehe": null,
+      "ausschnittBreite": 100,
+      "ausschnittHoehe": 100,
+      "horizontal": 50,
+      "vertikal": 50
+    }
+  },
+  "pinakothek": {
+    "pinakothek-konzept.webp": {
+      "rahmenBreite": 100,
+      "rahmenHoehe": 162.418,
+      "rahmenOben": -5.524,
+      "rahmenLinks": 0,
+      "bildGroesse": 100,
+      "bildX": 0,
+      "bildY": 0,
+      "ausschnittBreite": 100,
+      "ausschnittHoehe": 100,
+      "horizontal": 50,
+      "vertikal": 50,
+      "platz": {
+        "start": 1,
+        "spalten": 3
+      }
+    },
+    "pinakothek-eg-stadtraum.webp": {
+      "platz": {
+        "start": 6,
+        "spalten": 7
+      }
+    },
+    "pinakothek-regelgeschoss.webp": {
+      "platz": {
+        "start": 6,
+        "spalten": 7
+      }
+    },
+    "pinakothek-modell.webp": {
+      "rahmenBreite": 99.898,
+      "rahmenHoehe": 176.227,
+      "rahmenOben": -19.689,
+      "rahmenLinks": 0,
+      "bildGroesse": 104,
+      "bildX": 1.147,
+      "bildY": 1.632,
+      "ausschnittBreite": 100,
+      "ausschnittHoehe": 100,
+      "horizontal": 50,
+      "vertikal": 50,
+      "platz": {
+        "start": 1,
+        "spalten": 3
+      }
+    }
+  },
+  "werk-01": {
+    "werk-01-erdgeschoss.webp": {
+      "rahmenBreite": 99.965,
+      "rahmenHoehe": 67.636,
+      "rahmenOben": -23.365,
+      "rahmenLinks": 0,
+      "bildGroesse": 125,
+      "bildX": 0,
+      "bildY": 0,
+      "ausschnittBreite": 100,
+      "ausschnittHoehe": 100,
+      "horizontal": 50,
+      "vertikal": 50
+    },
+    "werk-01-nutzungen.webp": {
+      "rahmenBreite": 100,
+      "rahmenHoehe": 52.657,
+      "rahmenOben": 0,
+      "rahmenLinks": 0,
+      "bildGroesse": 90,
+      "bildX": 6.577,
+      "bildY": 2.025,
+      "ausschnittBreite": 100,
+      "ausschnittHoehe": 100,
+      "horizontal": 50,
+      "vertikal": 50
+    },
+    "werk-01-lageplan.webp": {
+      "rahmenBreite": 100,
+      "rahmenHoehe": 52.657,
+      "rahmenOben": 0,
+      "rahmenLinks": 0,
+      "bildGroesse": 115,
+      "bildX": 1.066,
+      "bildY": -5.068,
+      "ausschnittBreite": 100,
+      "ausschnittHoehe": 100,
+      "horizontal": 50,
+      "vertikal": 50
+    }
+  }
+}
+*/
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-nutzungskonzept.webp"]) { height: auto; grid-template-rows: auto; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure:has(> img[src$="/kulturgarage-nutzungskonzept.webp"]), main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-nutzungskonzept.webp"]) { overflow-x: clip; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure img[src$="/kulturgarage-nutzungskonzept.webp"] { max-width: 99.8%; width: 99.8%; height: auto; min-height: 0; max-height: none; aspect-ratio: 99.8 / 90.121; object-fit: contain; --raster-oben-erweitert: 1; margin-block-start: max(-4.884%, var(--raster-oben-grenze, 0px)); --raster-bild-faktor: 1; --raster-bild-x: 0.086; --raster-bild-y: 2.189; object-fit: contain; transform-origin: center; transform: translate(0.086%, 2.189%) scale(1); clip-path: inset(0.0000% 0.0860% 2.1890% 0.0000%); --raster-bildfolge: 1; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-schwarzplan.webp"]) { height: auto; grid-template-rows: auto; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure:has(> img[src$="/kulturgarage-schwarzplan.webp"]), main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-schwarzplan.webp"]) { overflow-x: clip; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure img[src$="/kulturgarage-schwarzplan.webp"] { max-width: 99.975%; width: 99.975%; height: auto; min-height: 0; max-height: none; aspect-ratio: 99.975 / 82.329; object-fit: contain; --raster-bild-faktor: 1.16; --raster-bild-x: -0.571; --raster-bild-y: 0.924; object-fit: contain; transform-origin: center; transform: translate(-0.571%, 0.924%) scale(1.16); clip-path: inset(6.1000% 6.4043% 7.6931% 7.3888%); --raster-bildfolge: 3; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-querschnitt.webp"]) { height: auto; grid-template-rows: auto; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure img[src$="/kulturgarage-querschnitt.webp"] { max-width: 31.909%; width: 31.909%; height: auto; min-height: 0; max-height: none; aspect-ratio: 31.909 / 12.136; object-fit: contain; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-laengsschnitt.webp"]) { height: auto; grid-template-rows: auto; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure img[src$="/kulturgarage-laengsschnitt.webp"] { max-width: 31.909%; width: 31.909%; height: auto; min-height: 0; max-height: none; aspect-ratio: 31.909 / 12.136; object-fit: contain; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-erdgeschoss.webp"]) { height: auto; grid-template-rows: auto; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure:has(> img[src$="/kulturgarage-erdgeschoss.webp"]), main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-erdgeschoss.webp"]) { overflow-x: clip; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure img[src$="/kulturgarage-erdgeschoss.webp"] { max-width: 31.909%; width: 31.909%; height: auto; min-height: 0; max-height: none; aspect-ratio: 31.909 / 12.136; object-fit: contain; --raster-bild-faktor: 1.47; --raster-bild-x: 22.25; --raster-bild-y: -5; object-fit: contain; transform-origin: center; transform: translate(22.25%, -5%) scale(1.47); clip-path: inset(19.3878% 31.1224% 12.5850% 0.8503%); --raster-start: 1; --raster-spalten: 4; }
+main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure img[src$="/kulturgarage-axonometrie.webp"] { --raster-start: 5; --raster-spalten: 4; --raster-bildfolge: 2; }
+main.project-page.project-page-grid[data-raster-projekt="pinakothek"] figure .plan-preview:has(> img[src$="/pinakothek-konzept.webp"]) { height: auto; grid-template-rows: auto; }
+main.project-page.project-page-grid[data-raster-projekt="pinakothek"] figure img[src$="/pinakothek-konzept.webp"] { width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 100 / 162.418; object-fit: contain; --raster-oben-erweitert: 1; margin-block-start: max(-5.524%, var(--raster-oben-grenze, 0px)); --raster-start: 1; --raster-spalten: 3; }
+main.project-page.project-page-grid[data-raster-projekt="pinakothek"] figure img[src$="/pinakothek-eg-stadtraum.webp"] { --raster-start: 6; --raster-spalten: 7; }
+main.project-page.project-page-grid[data-raster-projekt="pinakothek"] figure img[src$="/pinakothek-regelgeschoss.webp"] { --raster-start: 6; --raster-spalten: 7; }
+main.project-page.project-page-grid[data-raster-projekt="pinakothek"] figure .plan-preview:has(> img[src$="/pinakothek-modell.webp"]) { height: auto; grid-template-rows: auto; }
+main.project-page.project-page-grid[data-raster-projekt="pinakothek"] figure:has(> img[src$="/pinakothek-modell.webp"]), main.project-page.project-page-grid[data-raster-projekt="pinakothek"] figure .plan-preview:has(> img[src$="/pinakothek-modell.webp"]) { overflow-x: clip; }
+main.project-page.project-page-grid[data-raster-projekt="pinakothek"] figure img[src$="/pinakothek-modell.webp"] { max-width: 99.898%; width: 99.898%; height: auto; min-height: 0; max-height: none; aspect-ratio: 99.898 / 176.227; object-fit: contain; --raster-oben-erweitert: 1; margin-block-start: max(-19.689%, var(--raster-oben-grenze, 0px)); --raster-bild-faktor: 1.04; --raster-bild-x: 1.147; --raster-bild-y: 1.632; object-fit: contain; transform-origin: center; transform: translate(1.147%, 1.632%) scale(1.04); clip-path: inset(0.3538% 3.0260% 3.4923% 0.8202%); --raster-start: 1; --raster-spalten: 3; }
+main.project-page.project-page-grid[data-raster-projekt="werk-01"] figure .plan-preview:has(> img[src$="/werk-01-erdgeschoss.webp"]) { height: auto; grid-template-rows: auto; }
+main.project-page.project-page-grid[data-raster-projekt="werk-01"] figure:has(> img[src$="/werk-01-erdgeschoss.webp"]), main.project-page.project-page-grid[data-raster-projekt="werk-01"] figure .plan-preview:has(> img[src$="/werk-01-erdgeschoss.webp"]) { overflow-x: clip; }
+main.project-page.project-page-grid[data-raster-projekt="werk-01"] figure img[src$="/werk-01-erdgeschoss.webp"] { max-width: 99.965%; width: 99.965%; height: auto; min-height: 0; max-height: none; aspect-ratio: 99.965 / 67.636; object-fit: contain; --raster-oben-erweitert: 1; margin-block-start: max(-23.365%, var(--raster-oben-grenze, 0px)); --raster-bild-faktor: 1.25; --raster-bild-x: 0; --raster-bild-y: 0; object-fit: contain; transform-origin: center; transform: translate(0%, 0%) scale(1.25); clip-path: inset(10.0000% 10.0000% 10.0000% 10.0000%); }
+main.project-page.project-page-grid[data-raster-projekt="werk-01"] figure .plan-preview:has(> img[src$="/werk-01-nutzungen.webp"]) { height: auto; grid-template-rows: auto; }
+main.project-page.project-page-grid[data-raster-projekt="werk-01"] figure:has(> img[src$="/werk-01-nutzungen.webp"]), main.project-page.project-page-grid[data-raster-projekt="werk-01"] figure .plan-preview:has(> img[src$="/werk-01-nutzungen.webp"]) { overflow-x: clip; }
+main.project-page.project-page-grid[data-raster-projekt="werk-01"] figure img[src$="/werk-01-nutzungen.webp"] { width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 100 / 52.657; object-fit: contain; --raster-bild-faktor: 0.9; --raster-bild-x: 6.577; --raster-bild-y: 2.025; object-fit: contain; transform-origin: center; transform: translate(6.577%, 2.025%) scale(0.9); clip-path: inset(0.0000% 1.7522% 0.0000% 0.0000%); }
+main.project-page.project-page-grid[data-raster-projekt="werk-01"] figure .plan-preview:has(> img[src$="/werk-01-lageplan.webp"]) { height: auto; grid-template-rows: auto; }
+main.project-page.project-page-grid[data-raster-projekt="werk-01"] figure:has(> img[src$="/werk-01-lageplan.webp"]), main.project-page.project-page-grid[data-raster-projekt="werk-01"] figure .plan-preview:has(> img[src$="/werk-01-lageplan.webp"]) { overflow-x: clip; }
+main.project-page.project-page-grid[data-raster-projekt="werk-01"] figure img[src$="/werk-01-lageplan.webp"] { width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 100 / 52.657; object-fit: contain; --raster-bild-faktor: 1.15; --raster-bild-x: 1.066; --raster-bild-y: -5.068; object-fit: contain; transform-origin: center; transform: translate(1.066%, -5.068%) scale(1.15); clip-path: inset(10.9287% 7.4487% 2.1148% 5.5948%); }

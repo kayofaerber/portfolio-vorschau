@@ -47,18 +47,26 @@
 :is(.concept-slider-track, .concept-single) .plan-preview { justify-items: start; }
 .concept-slider-track .plan-preview img { max-height: min(46svh, 23rem); }
 .concept-slider-track .plan-preview:focus-visible { outline-offset: -2px; }
+.stadl-project .concept-slider-track .plan-preview-inset { --plan-inset: clamp(.85rem, 2.15vw, 1.65rem); }
+.stadl-project .concept-slider-track > figure:last-child img { max-height: min(51svh, 26rem); }
 @media (prefers-reduced-motion: no-preference) { .concept-slider-track { scroll-behavior: smooth; } }
 
 @container (min-width: 64rem) {
   .concept-slider-track:not(:has(> :nth-child(4))) { overflow: visible; scroll-snap-type: none; }
   .concept-slider-track:not(:has(> :nth-child(4)))::after { content: none; }
   .concept-slider-track:not(:has(> :nth-child(4))) > figure { flex: 0 1 auto; }
+  .stadl-project .concept-slider-track { align-items: stretch; }
+  .stadl-project .concept-slider-track > figure { display: grid; grid-template-rows: 1fr auto; flex: 1.1 1 0; }
+  .stadl-project .concept-slider-track > figure:nth-child(2) { flex-grow: 1.2; }
+  .stadl-project .concept-slider-track > figure:last-child { flex-grow: .55; }
+  .stadl-project .concept-slider-track .plan-preview { align-content: center; }
 }
 .plan-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.35rem; align-items: start; }
 .plan-preview { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; cursor: zoom-in; }
 .plan-preview img { width: auto; max-width: 100%; max-height: min(58svh, 35rem); object-fit: contain; }
 .project-presentation .plan-preview { justify-items: start; }
 .plan-preview-inset { --plan-inset: clamp(.6rem, 1.3vw, 1.2rem); padding: var(--plan-inset); }
+.plan-preview-headroom { padding-block-start: var(--plan-headroom, clamp(1.15rem, 3.5vw, 4rem)); }
 .plan-figure:only-child { max-width: 61rem; }
 .project-chapter .project-gallery { margin-top: 0; }
 .project-pairs { display: grid; gap: clamp(2rem, 4.5vw, 4.5rem); }
@@ -85,6 +93,9 @@
 .project-additional[open] summary::after { content: '−'; }
 .project-additional .plan-gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); max-width: 65rem; margin-top: .9rem; }
 .project-additional .plan-preview img { max-width: min(100%, 20rem); max-height: 15rem; }
+.plan-gallery .plan-figure-wide { grid-column: 1 / -1; }
+.project-additional .plan-figure-wide .plan-preview img { width: 100%; max-width: 100%; max-height: none; }
+.stadl-project .project-additional .plan-gallery { max-width: 78rem; row-gap: clamp(1.6rem, 3.2vw, 2.75rem); }
 .project-models { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.35rem; }
 .image-slot { display: grid; place-items: center; min-height: 8rem; padding: 1rem; border: 1px solid var(--rule); background: var(--tint); text-align: center; }
 .image-slot-cover { width: 100%; aspect-ratio: 2.8; max-height: 22rem; }
@@ -100,12 +111,126 @@
   /* Einzelne Pläne an der Breite der Bildspalte orientieren. */
   .project-pair-plans > figure:only-child .plan-preview { max-width: calc(100% * .9 / 1.1 - var(--plan-inset, 0px)); }
   .project-pair > figure, .project-pair-plans > figure:only-child { display: grid; grid-template-rows: 1fr auto; align-items: start; }
+  .project-pairs-compact .project-pair > figure { align-content: start; grid-template-rows: auto auto; }
+  .project-pairs-compact .project-pair-plans { justify-content: start; }
+  .project-pairs-compact .project-pair-plans:has(> figure:only-child) { justify-content: center; }
+  .project-pairs-compact .project-pair-plans > figure:only-child { flex: initial; }
+  .stadl-project .project-pair > figure > img { align-self: center; }
+  .stadl-project .project-pair-plans > figure:only-child .plan-preview { max-width: none; align-self: center; }
+  .stadl-project .project-pair-plans .plan-preview img { max-height: 34rem; }
   .project-pairs-switchable .project-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   section.project-additional .plan-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-pairs-compact + .project-additional .plan-figure { display: grid; grid-template-rows: 1fr auto; align-self: stretch; }
+  :is(.stadl-project, .literaturhochhaus-project) .project-additional .plan-figure { display: grid; grid-template-rows: 1fr auto; align-self: stretch; }
+  .literaturhochhaus-project .project-pair:first-child { width: min(100%, 62rem); margin-inline: auto; }
+  .literaturhochhaus-project .project-pair > figure > img { align-self: center; }
+  .literaturhochhaus-project .project-pair-plans > figure:only-child .plan-preview { max-width: none; align-self: center; justify-items: center; }
+  .literaturhochhaus-project .project-pair-plans img { max-height: 34rem; }
+  .literaturhochhaus-project .project-additional .plan-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .literaturhochhaus-project .project-additional .plan-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 78rem; }
 }
 
 @media (max-width: 34rem) {
   .project-jumps { gap: .5rem 1rem; }
   .concept-steps { grid-template-columns: 1fr; }
   .plan-preview img { max-height: none; }
+}
+
+.project-wide-plans { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); }
+.project-wide-plans > .plan-figure { max-width: none; }
+.project-wide-plans .plan-preview img { width: 100%; max-height: none; }
+
+.project-page-grid {
+  --project-columns: 4;
+  --project-gutter: clamp(1.1rem, 2.45vw, 2.2rem);
+}
+.project-page-grid :is(.project-opening, .project-info, .concept-steps, .concept-grid, .project-pair, .plan-gallery, .project-models, .project-wide-plans) {
+  display: grid;
+  grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr));
+  gap: var(--project-gutter);
+}
+.project-page-grid :is(.project-opening, .project-info, .concept-steps, .concept-grid, .project-pair, .plan-gallery, .project-models, .project-wide-plans) > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.project-page-grid .concept-grid { margin-top: var(--project-gutter); }
+.project-page-grid .project-pairs { gap: var(--project-gutter); }
+.project-page-grid .concept-slider-track .plan-preview img { width: 100%; max-height: none; }
+.project-page-grid .project-pairs-switchable .project-pair { align-items: start; }
+.project-page-grid .project-pairs-switchable .project-pair img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1.7;
+  object-fit: contain;
+}
+[data-raster-projekt='kulturgarage'] :is(.project-pair-plans .plan-preview, .project-additional .plan-preview:has(> img[src$='/kulturgarage-erdgeschoss.webp'])) {
+  background: #f1f0f0;
+}
+.project-page-grid .project-pair > figure .caption,
+.project-page-grid .project-main-image .caption,
+.project-page-grid .visual-heading { text-align: left; }
+.project-page-grid .project-additional .plan-gallery { max-width: none; }
+.project-page-grid :is(.concept-grid, .project-pair, .plan-gallery) .plan-preview img,
+.project-page-grid .project-pair > figure > img,
+.project-page-grid .project-main-image > img {
+  width: 100%;
+  max-height: none;
+  margin-inline: 0;
+}
+.project-page-grid .project-models img {
+  max-height: min(52svh, 23rem);
+  object-position: left bottom;
+}
+.pinakothek-project { --plan-headroom: clamp(.85rem, 2.45vw, 2.4rem); }
+
+@media (min-width: 49rem) {
+  .project-page-grid { --project-columns: 12; }
+  .project-page-grid .project-header,
+  .project-page-grid .project-pair > figure { grid-column: span 5; }
+  .project-page-grid :is(.project-visuals, .project-copy, .project-pair-plans) { grid-column: span 7; }
+  .project-page-grid .project-meta { grid-column: 9 / -1; }
+  .project-page-grid :is(.concept-steps, .concept-grid) > * { grid-column: span 6; }
+  .project-page-grid .project-models > figure,
+  .project-page-grid .plan-gallery > figure:not(.plan-figure-wide) { grid-column: span 4; }
+  .project-page-grid .project-main-image > img { aspect-ratio: 1.45; object-fit: cover; object-position: center 38%; }
+  .project-page-grid .concept-grid .plan-preview img { aspect-ratio: 1.9; object-position: left bottom; }
+  .project-page-grid .project-pair { align-items: end; }
+  .project-page-grid .project-pair > figure > img { aspect-ratio: var(--project-pair-ratio, 1.04); object-fit: cover; object-position: center 37%; }
+  .project-page-grid .project-pair-plans > figure:only-child .plan-preview { max-width: none; }
+  .project-page-grid .project-pair-plans > figure:only-child { max-width: none; }
+  .project-page-grid .project-pairs-switchable .project-pair > :is(figure, .project-pair-plans) { grid-column: span 6; }
+  .project-page-grid .project-additional .plan-preview img { aspect-ratio: 2.5; object-position: left bottom; }
+  .project-page-grid .project-models img { width: 100%; height: auto; aspect-ratio: 1.1; max-height: 23rem; }
+
+  .pinakothek-project { --project-pair-ratio: 1.45; }
+  .project-page-grid .concept-slider { max-width: none; }
+  .project-page-grid .concept-slider-track {
+    display: grid;
+    grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr));
+    column-gap: var(--project-gutter);
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .project-page-grid .concept-slider-track::after { content: none; }
+  .project-page-grid .concept-slider-track > figure { grid-column: span 4; }
+  .pinakothek-project .concept-slider-track > figure { grid-column: span 3; }
+  .pinakothek-project .concept-slider-track > figure:has(img[src$="/pinakothek-axonometrie.webp"]) { grid-column: span 6; }
+  .pinakothek-project .project-pair { align-items: start; }
+  .pinakothek-project .project-pair-plans { gap: calc(var(--project-gutter) / 2); }
+  .pinakothek-project .project-additional .plan-gallery > figure:not(.plan-figure-wide) { grid-column: span 5; }
+  .pinakothek-project .project-additional .plan-gallery > .plan-figure-massstab:not(.plan-figure-wide) { grid-column: 6 / -1; }
+  .pinakothek-project .project-additional .plan-preview img { aspect-ratio: 1.7; }
+}
+
+/* Gleich breite Exportfenster sichern den gemeinsamen Darstellungsmaßstab. */
+.project-page-grid .plan-figure-massstab .plan-preview img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
 }

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
+  <script src="../konzeptgalerie.js" defer></script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -23,7 +24,7 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="project-page shell">
+  <main id="inhalt" class="project-page shell project-presentation">
     <div class="project-opening">
       <header class="project-header heading-block">
         <a class="access-link" href="../projekte.html">Projektübersicht</a>
@@ -68,20 +69,72 @@
     <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
       <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
       <div class="concept-steps">
-        <div><h3>Den Entwurf konstruktiv prüfen</h3><p>Der Architekturzeichensaal bildet den Ausgangspunkt für die Ausarbeitung bis zur Fassadenebene.</p></div>
-        <div><h3>Die Fassade im Detail lesen</h3><p>Die Zeichnungen und das Modell machen die Schichten der Hülle und ihre Anschlüsse nachvollziehbar.</p></div>
+        <div><h3>Ein Saal zum Arbeiten</h3><p>Der Zeichensaal ist als Werkstatt für Studierende gedacht. Zeichnen, Modellbauen und gemeinsames Arbeiten teilen sich den Raum.</p></div>
+        <div><h3>Vom Grundriss zum Anschluss</h3><p>Die Ausführungsplanung führt vom Grundriss zu den Anschlüssen von Dachrand, Fenster und Sockel.</p></div>
+      </div>
+      <div class="concept-slider">
+        <div class="concept-slider-controls" hidden>
+          <output aria-label="Aktuelle Darstellung">1 / 2</output>
+          <button type="button" class="concept-prev" aria-label="Vorherige Darstellung" aria-controls="konzept-reihe">←</button>
+          <button type="button" class="concept-next" aria-label="Nächste Darstellung" aria-controls="konzept-reihe">→</button>
+        </div>
+        <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/az-all-lageplan.webp" target="_blank" rel="noopener" aria-label="Grundstück im Lageplan vergrößern (neuer Tab)">
+          <img src="../assets/bilder/az-all-lageplan.webp" alt="Lageplan mit markiertem Baufeld und den angrenzenden Grundstücken" width="2000" height="953" loading="lazy">
+        </a>
+        <figcaption class="caption">Grundstück im Lageplan</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/az-all-erdgeschoss.webp" target="_blank" rel="noopener" aria-label="Ausführungsgrundriss Erdgeschoss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/az-all-erdgeschoss.webp" alt="Ausführungsgrundriss des Erdgeschosses mit Zeichensaal und Nebenräumen" width="2199" height="2002" loading="lazy">
+        </a>
+        <figcaption class="caption">Ausführungsgrundriss Erdgeschoss</figcaption>
+      </figure>
+        </div>
       </div>
     </section>
     <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
-      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
-      <div class="plan-gallery">
-        <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/az-all-fassadenschnitt.webp" target="_blank" rel="noopener" aria-label="Fassadenansicht und Schnitte vergrößern (neuer Tab)">
-          <img src="../assets/bilder/az-all-fassadenschnitt.webp" alt="Fassadenansicht und detaillierte Schnitte mit der Lage der Fensteröffnung" width="1058" height="1442" loading="lazy">
+      <h2 id="plan-titel" class="section-title">Die Fassade im Modell und im Schnitt</h2>
+      <div class="project-pairs project-pairs-compact">
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/az-all-modell-ausschnitt.webp" alt="Ausschnitt des Fassadenmodells mit Holzlamellen und seitlich sichtbaren Bauteilschichten" width="854" height="1250" loading="lazy">
+        <figcaption class="caption">Fensterzone am Fassadenmodell</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/az-all-fassade.webp" target="_blank" rel="noopener" aria-label="Fassadenansicht und Schnitte vergrößern (neuer Tab)">
+          <img src="../assets/bilder/az-all-fassade.webp" alt="Fassadenansicht und detaillierte Schnitte mit der Lage der Fensteröffnung" width="1336" height="2032" loading="lazy">
         </a>
         <figcaption class="caption">Fassadenansicht und Schnitte</figcaption>
       </figure>
+        </div>
       </div>
+      </div>
+      <section class="project-additional">
+        <h3 class="project-additional-title">Weitere Darstellungen</h3>
+        <div class="plan-gallery">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/az-all-attika.webp" target="_blank" rel="noopener" aria-label="Attika vergrößern (neuer Tab)">
+          <img src="../assets/bilder/az-all-attika.webp" alt="Detailschnitt durch Dachaufbau und Attika" width="1187" height="1449" loading="lazy">
+        </a>
+        <figcaption class="caption">Attika</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/az-all-fenster.webp" target="_blank" rel="noopener" aria-label="Fensteranschlüsse vergrößern (neuer Tab)">
+          <img src="../assets/bilder/az-all-fenster.webp" alt="Schnitt mit oberem und unterem Fensteranschluss in der Holzfassade" width="654" height="1450" loading="lazy">
+        </a>
+        <figcaption class="caption">Fensteranschlüsse</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/az-all-sockel.webp" target="_blank" rel="noopener" aria-label="Sockelanschluss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/az-all-sockel.webp" alt="Detailschnitt am Übergang von der Fassade zum Sockel und zur Außenfläche" width="802" height="1449" loading="lazy">
+        </a>
+        <figcaption class="caption">Sockelanschluss</figcaption>
+      </figure>
+        </div>
+      </section>
     </section>
     <a class="access-link back-end" href="../projekte.html">Alle Projekte</a>
   </main>

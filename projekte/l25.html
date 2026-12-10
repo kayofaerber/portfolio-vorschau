@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
+  <script src="../konzeptgalerie.js" defer></script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -23,7 +24,7 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="project-page shell">
+  <main id="inhalt" class="project-page shell project-presentation">
     <div class="project-opening">
       <header class="project-header heading-block">
         <a class="access-link" href="../projekte.html">Projektübersicht</a>
@@ -33,7 +34,9 @@
           <a href="#bilder">Bilder</a>
           <a href="#beschreibung">Beschreibung</a>
           <a href="#konzept">Konzept</a>
+          <a href="#lageplaene">Lage</a>
           <a href="#plaene">Pläne</a>
+          <a href="#abschluss">Materialversuch</a>
         </nav>
       </header>
       <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
@@ -53,7 +56,7 @@
             <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
           </summary>
           <div class="description-extra">
-            <p>Die Untersuchung wechselt zwischen Material und Gebäude. Der Grundriss zeigt, wie das Haus zwischen Straße, Nachbarbebauung und Hof vermittelt. Im Fassadenschnitt lässt sich dieselbe Fragestellung im Detail nachvollziehen, etwa an den Übergängen zwischen Wand, Geschossdecke und Öffnung.</p>
+            <p>Im Erdgeschoss liegen Gewerbe und Gemeinschaftsräume, darüber die Wohnungen. Der Schnitt zeigt die Geschosse zwischen Straße und Hof. In der Konstruktion übernehmen der Kern aus Brettsperrholz, das Holztragwerk und die Gebäudehülle verschiedene Aufgaben. Ein Musterstück aus Hanfkalk ergänzt die gezeichneten Wanddetails.</p>
           </div>
         </details>
       </div>
@@ -66,38 +69,99 @@
     </section>
     <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
       <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
+      <section id="lageplaene" aria-labelledby="lageplaene-titel" class="concept-location">
+        <h3 id="lageplaene-titel" class="concept-subtitle">Lage &amp; Fragestellung</h3>
+        <p>Das Wohnhaus schließt eine Lücke in der Ligsalzstraße. Die Straßenfront setzt die Häuserzeile fort. Zum Hof öffnen sich das Erdgeschoss und die Balkone der Wohnungen.</p>
+      </section>
+      <h3 class="concept-subtitle concept-approach">Entwurfsansatz</h3>
       <div class="concept-steps">
-        <div><h3>Material als Ausgangspunkt</h3><p>Hanf, Holz und Lehm werden daraufhin untersucht, welche Aufgaben sie im Bau übernehmen können.</p></div>
-        <div><h3>Vom Detail zum Stadthaus</h3><p>Die Materialstudien werden an einem konkreten Wohnhaus erprobt, vom Grundriss bis zum Fassadenaufbau.</p></div>
+        <div><h4>Material als Ausgangspunkt</h4><p>Hanf, Holz und Lehm werden daraufhin untersucht, welche Aufgaben sie im Bau übernehmen können.</p></div>
+        <div><h4>Vom Detail zum Stadthaus</h4><p>Die Materialstudien werden an einem konkreten Wohnhaus erprobt, vom Grundriss bis zum Fassadenaufbau.</p></div>
+      </div>
+      <div class="concept-slider">
+        <div class="concept-slider-controls" hidden>
+          <output aria-label="Aktuelle Darstellung">1 / 2</output>
+          <button type="button" class="concept-prev" aria-label="Vorherige Darstellung" aria-controls="konzept-reihe">←</button>
+          <button type="button" class="concept-next" aria-label="Nächste Darstellung" aria-controls="konzept-reihe">→</button>
+        </div>
+        <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/l25-nutzungen.webp" target="_blank" rel="noopener" aria-label="Nutzungsverteilung im Haus vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-nutzungen.webp" alt="Drei Axonometrien markieren Wohnungen, Erschließung, Gemeinschaftsräume und Gewerbe nach Geschoss" width="1353" height="1549" loading="lazy">
+        </a>
+        <figcaption class="caption">Nutzungsverteilung im Haus</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/l25-konstruktion.webp" target="_blank" rel="noopener" aria-label="Aufbau des Tragwerks und der Hülle vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-konstruktion.webp" alt="Vier Aufbauschritte vom Keller über Kern und Holztragwerk bis zur Gebäudehülle" width="1605" height="1650" loading="lazy">
+        </a>
+        <figcaption class="caption">Aufbau des Tragwerks und der Hülle</figcaption>
+      </figure>
+        </div>
       </div>
     </section>
     <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
-      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
-      <div class="plan-gallery">
-        <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/l25-grundriss.webp" target="_blank" rel="noopener" aria-label="Erdgeschoss im Umfeld vergrößern (neuer Tab)">
-          <img src="../assets/bilder/l25-grundriss.webp" alt="Grundriss des Erdgeschosses mit angrenzender Bebauung und Hof" width="2450" height="1677" loading="lazy">
-        </a>
-        <figcaption class="caption">Erdgeschoss im Umfeld</figcaption>
+      <h2 id="plan-titel" class="section-title">Von der Straße zum Hof</h2>
+      <div class="project-pairs project-pairs-compact">
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/l25-hof.webp" alt="Begrünter Hof mit Balkonen und Sitzbereichen am Wohnhaus" width="1080" height="1440" loading="lazy">
+        <figcaption class="caption">Hofperspektive</figcaption>
       </figure>
-      <figure class="plan-figure">
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/l25-erdgeschoss.webp" target="_blank" rel="noopener" aria-label="Erdgeschoss mit Hof vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-erdgeschoss.webp" alt="Erdgeschoss mit Gemeinschaftsräumen, Ladeneinheit und Hof" width="1600" height="2120" loading="lazy">
+        </a>
+        <figcaption class="caption">Erdgeschoss mit Hof</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/l25-innen.webp" alt="Innenraum mit sichtbaren Holzbalken und einer langen Fensterseite" width="1184" height="1440" loading="lazy">
+        <figcaption class="caption">Innenperspektive</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/l25-gebaeudeschnitt.webp" target="_blank" rel="noopener" aria-label="Gebäudeschnitt zwischen Straße und Hof vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-gebaeudeschnitt.webp" alt="Gebäudeschnitt mit Wohnungen, Balkonen und Hof zwischen den Nachbarhäusern" width="2400" height="1600" loading="lazy">
+        </a>
+        <figcaption class="caption">Gebäudeschnitt zwischen Straße und Hof</figcaption>
+      </figure>
+        </div>
+      </div>
+      </div>
+      <section class="project-additional">
+        <h3 class="project-additional-title">Weitere Darstellungen</h3>
+        <div class="plan-gallery">
+          <figure class="plan-figure">
+        <a class="plan-preview plan-preview-inset" href="../assets/bilder/l25-regelgeschoss.webp" target="_blank" rel="noopener" aria-label="Regelgeschoss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-regelgeschoss.webp" alt="Zwei Wohnungen eines Regelgeschosses mit gemeinsamer Erschließung" width="1506" height="1699" loading="lazy">
+        </a>
+        <figcaption class="caption">Regelgeschoss</figcaption>
+      </figure>
+          <figure class="plan-figure">
         <a class="plan-preview" href="../assets/bilder/l25-fassadenschnitt.webp" target="_blank" rel="noopener" aria-label="Fassadenschnitt vergrößern (neuer Tab)">
           <img src="../assets/bilder/l25-fassadenschnitt.webp" alt="Vertikaler Schnitt durch die Fassade und ihre Geschossanschlüsse" width="619" height="1950" loading="lazy">
         </a>
         <figcaption class="caption">Fassadenschnitt</figcaption>
       </figure>
-      </div>
-    </section>
-    <section class="project-chapter" aria-labelledby="weitere-bilder">
-      <h2 id="weitere-bilder" class="section-title">Weitere Bilder</h2>
-      <div class="project-gallery">
-        <figure>
-        <img src="../assets/bilder/l25-hof.webp" alt="Garten mit Balkonen und Sitzbereichen am Wohnhaus" loading="lazy">
-        <figcaption class="caption">Hofperspektive</figcaption>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/l25-wandaufbau.webp" target="_blank" rel="noopener" aria-label="Schichten der Außenwand vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-wandaufbau.webp" alt="Schnitt und aufgelöste Axonometrie mit beschrifteten Schichten einer Außenwand" width="2099" height="1360" loading="lazy">
+        </a>
+        <figcaption class="caption">Schichten der Außenwand</figcaption>
       </figure>
+        </div>
+      </section>
+    </section>
+    <section class="project-chapter" id="abschluss" aria-labelledby="abschluss-titel">
+      <h2 id="abschluss-titel" class="section-title">Materialversuch</h2>
+      <div class="project-models">
         <figure>
-        <img src="../assets/bilder/l25-innen.webp" alt="Innenraum mit sichtbaren Holzbalken und einer langen Fensterseite" loading="lazy">
-        <figcaption class="caption">Innenperspektive</figcaption>
+        <img src="../assets/bilder/l25-materialversuch.webp" alt="Musterstück mit Hanfkalk und sichtbaren Holzteilen auf einem Rollwagen in der Werkstatt" width="1218" height="1349" loading="lazy">
+        <figcaption class="caption">Hanfkalk-Musterstück in der Werkstatt</figcaption>
       </figure>
       </div>
     </section>

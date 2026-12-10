@@ -1,6 +1,5 @@
 const galerie = document.querySelector('.concept-slider');
 const reihe = galerie.querySelector('.concept-slider-track');
-const bilder = [...reihe.children];
 const bedienung = galerie.querySelector('.concept-slider-controls');
 const zurueck = galerie.querySelector('.concept-prev');
 const weiter = galerie.querySelector('.concept-next');
@@ -10,13 +9,14 @@ function linksVon(bild) {
   return reihe.scrollLeft + bild.getBoundingClientRect().left - reihe.getBoundingClientRect().left;
 }
 
-function aktuellesBild() {
+function aktuellesBild(bilder) {
   const abstand = (bild) => Math.abs(linksVon(bild) - reihe.scrollLeft);
   return bilder.reduce((aktueller, bild, index) => abstand(bild) < abstand(bilder[aktueller]) ? index : aktueller, 0);
 }
 
 function bedienungAktualisieren() {
-  const index = aktuellesBild();
+  const bilder = [...reihe.children];
+  const index = aktuellesBild(bilder);
   anzeige.value = `${index + 1} / ${bilder.length}`;
   zurueck.setAttribute('aria-disabled', String(index === 0));
   weiter.setAttribute('aria-disabled', String(index === bilder.length - 1));
@@ -30,7 +30,8 @@ function groesseAktualisieren() {
 }
 
 function blättern(richtung) {
-  const bild = bilder[aktuellesBild() + richtung];
+  const bilder = [...reihe.children];
+  const bild = bilder[aktuellesBild(bilder) + richtung];
   if (bild) reihe.scrollTo({ left: linksVon(bild) });
 }
 
@@ -44,4 +45,5 @@ reihe.addEventListener('keydown', (event) => {
 });
 
 new ResizeObserver(groesseAktualisieren).observe(reihe);
+new MutationObserver(groesseAktualisieren).observe(reihe, { childList: true });
 groesseAktualisieren();

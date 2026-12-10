@@ -1,6 +1,7 @@
 {
   "titel": "Neues Projekt",
-  "gruppe": "Berufspraxis",
+  "gruppe": "Realisiert",
+  "sichtbar": false,
   "art": "Projektvorlage",
   "jahr": "",
   "ort": "",

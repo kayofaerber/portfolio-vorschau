@@ -8,7 +8,9 @@
   <title>Werk 01 · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../projektdetail.css">
+  <link rel="stylesheet" href="../assets/raster-anpassungen.css">
   <script src="../menue.js" defer></script>
+  <script src="../raster-layout.js" defer></script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -23,7 +25,7 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="project-page shell">
+  <main id="inhalt" class="project-page shell project-presentation project-page-grid" data-raster-projekt="werk-01">
     <div class="project-opening">
       <header class="project-header heading-block">
         <a class="access-link" href="../projekte.html">Projektübersicht</a>
@@ -34,13 +36,14 @@
           <a href="#beschreibung">Beschreibung</a>
           <a href="#konzept">Konzept</a>
           <a href="#plaene">Pläne</a>
+          <a href="#abschluss">Holztragwerk</a>
         </nav>
       </header>
       <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
         <h2 id="visualisierungen" class="visual-heading small">Bilder &amp; Visualisierungen</h2>
         <figure class="project-main-image">
-        <img src="../assets/bilder/werk-01.webp" alt="Außenperspektive des mehrgeschossigen Werkstattgebäudes in Graz" width="1600" height="1600" fetchpriority="high">
-        <figcaption class="caption">Außenperspektive</figcaption>
+        <img src="../assets/bilder/werk-01-turm.webp" alt="Perspektive von unten auf die Turmspitze mit sichtbarem Fassadenraster" width="1670" height="1346" fetchpriority="high">
+        <figcaption class="caption">Blick auf die Turmspitze</figcaption>
       </figure>
       </section>
     </div>
@@ -53,7 +56,7 @@
             <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
           </summary>
           <div class="description-extra">
-            <p>In der Halle sind unter anderem Holz- und Metallwerkstätten vorgesehen. Der Turm ergänzt kleinere Einheiten und gemeinschaftliche Angebote. In Grundriss und Schnitt wird deutlich, wie die verschiedenen Raumgrößen und Geschosshöhen zusammenwirken.</p>
+            <p>In der Halle sind unter anderem Holz- und Metallwerkstätten vorgesehen. Der Turm ergänzt kleinere Einheiten und gemeinschaftliche Angebote. Der Gebäudeschnitt zeigt den Übergang zwischen beiden. Die Konstruktionszeichnungen erklären das modulare Holztragwerk mit Brettsperrholzdecken und einem Kern aus Stahlbeton.</p>
           </div>
         </details>
       </div>
@@ -71,15 +74,69 @@
         <div><h3>Produktion braucht verschiedene Maßstäbe</h3><p>Große Werkstätten und kleinere Betriebe stellen unterschiedliche Anforderungen an Fläche, Höhe und Zugang.</p></div>
         <div><h3>Halle und Turm verbinden</h3><p>Ein gemeinsamer Kern ordnet die Erschließung und verbindet die beiden Gebäudeteile.</p></div>
       </div>
+      <div class="concept-grid">
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/werk-01-nutzungen.webp" target="_blank" rel="noopener" aria-label="Nutzungen in Halle und Turm vergrößern (neuer Tab)">
+          <img src="../assets/bilder/werk-01-nutzungen.webp" alt="Axonometrie mit industriellem Gewerbe in der Halle, kleinen Betrieben im Turm und gemeinsamer Erschließung" width="1549" height="954" loading="lazy">
+        </a>
+        <figcaption class="caption">Nutzungen in Halle und Turm</figcaption>
+      </figure>
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/werk-01-lageplan.webp" target="_blank" rel="noopener" aria-label="Lageplan in Graz vergrößern (neuer Tab)">
+          <img src="../assets/bilder/werk-01-lageplan.webp" alt="Lageplan mit Halle und Turm an der Grazer Straße" width="2000" height="951" loading="lazy">
+        </a>
+        <figcaption class="caption">Lageplan in Graz</figcaption>
+      </figure>
+      </div>
     </section>
     <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
-      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
-      <div class="plan-gallery">
-        <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/werk-01-plaene.webp" target="_blank" rel="noopener" aria-label="Grundrisse und Gebäudeschnitt vergrößern (neuer Tab)">
-          <img src="../assets/bilder/werk-01-plaene.webp" alt="Zwei Grundrisse und ein Schnitt durch Werkhalle und Turm" width="1020" height="1468" loading="lazy">
+      <h2 id="plan-titel" class="section-title">Halle und Turm</h2>
+      <div class="project-pairs">
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/werk-01-strassenblick.webp" alt="Blick von der Straße auf den Turm mit sichtbarem Fassadenraster zwischen Bestandsgebäuden" width="1325" height="1450" loading="lazy">
+        <figcaption class="caption">Blick von der Straße</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/werk-01-erdgeschoss.webp" target="_blank" rel="noopener" aria-label="Erdgeschoss im Umfeld vergrößern (neuer Tab)">
+          <img src="../assets/bilder/werk-01-erdgeschoss.webp" alt="Erdgeschoss mit Werkstattflächen, Anlieferung und Straßenanschluss" width="2249" height="996" loading="lazy">
         </a>
-        <figcaption class="caption">Grundrisse und Gebäudeschnitt</figcaption>
+        <figcaption class="caption">Erdgeschoss im Umfeld</figcaption>
+      </figure>
+        </div>
+      </div>
+        <div class="project-wide-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview plan-preview-headroom" href="../assets/bilder/werk-01-schnitt.webp" target="_blank" rel="noopener" aria-label="Schnitt durch Halle und Turm vergrößern (neuer Tab)">
+          <img src="../assets/bilder/werk-01-schnitt.webp" alt="Gebäudeschnitt durch die niedrige Halle, den Zwischenraum und den Turm" width="2249" height="1138" loading="lazy">
+        </a>
+        <figcaption class="caption">Schnitt durch Halle und Turm</figcaption>
+      </figure>
+        </div>
+      </div>
+      <section class="project-additional">
+        <h3 class="project-additional-title">Weitere Darstellungen</h3>
+        <div class="plan-gallery">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/werk-01-obergeschoss.webp" target="_blank" rel="noopener" aria-label="Zweites Obergeschoss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/werk-01-obergeschoss.webp" alt="Zweites Obergeschoss mit Werkstatt und verbindendem Übergang zum Turm" width="1950" height="605" loading="lazy">
+        </a>
+        <figcaption class="caption">Zweites Obergeschoss</figcaption>
+      </figure>
+        </div>
+      </section>
+    </section>
+    <section class="project-chapter" id="abschluss" aria-labelledby="abschluss-titel">
+      <h2 id="abschluss-titel" class="section-title">Holztragwerk</h2>
+      <div class="project-models">
+        <figure>
+        <img src="../assets/bilder/werk-01-tragwerk.webp" alt="Aufgelöste Isometrie der übereinanderliegenden Geschosse und Holzstützen" width="642" height="1700" loading="lazy">
+        <figcaption class="caption">Geschossweiser Aufbau des Tragwerks</figcaption>
+      </figure>
+        <figure>
+        <img src="../assets/bilder/werk-01-holzverbindung.webp" alt="Aufgelöster Knoten mit Holzstützen, Träger und Stahlverbinder" width="605" height="1450" loading="lazy">
+        <figcaption class="caption">Anschluss zwischen Stütze und Träger</figcaption>
       </figure>
       </div>
     </section>

@@ -8,7 +8,9 @@
   <title>Pinakothek des 21. Jahrhunderts · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../projektdetail.css">
+  <link rel="stylesheet" href="../assets/raster-anpassungen.css">
   <script src="../menue.js" defer></script>
+  <script src="../raster-layout.js" defer></script>
   <script src="../konzeptgalerie.js" defer></script>
 </head>
 <body id="anfang">
@@ -24,7 +26,7 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="project-page shell project-presentation">
+  <main id="inhalt" class="project-page shell project-presentation project-page-grid pinakothek-project" data-raster-projekt="pinakothek">
     <div class="project-opening">
       <header class="project-header heading-block">
         <a class="access-link" href="../projekte.html">Projektübersicht</a>
@@ -87,7 +89,7 @@
         </div>
         <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
           <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/pinakothek-konzept.webp" target="_blank" rel="noopener" aria-label="Bestand, Rückbau und Endzustand vergrößern (neuer Tab)">
+        <a class="plan-preview plan-preview-inset" href="../assets/bilder/pinakothek-konzept.webp" target="_blank" rel="noopener" aria-label="Bestand, Rückbau und Endzustand vergrößern (neuer Tab)">
           <img src="../assets/bilder/pinakothek-konzept.webp" alt="Drei Axonometrien zeigen den Bestand, den Rückbau zur Maxvorstadt und den Endzustand des Museums" width="1731" height="1900" loading="lazy">
         </a>
         <figcaption class="caption">Bestand, Rückbau und Endzustand</figcaption>
@@ -116,9 +118,9 @@
         <figcaption class="caption">Ansicht aus dem Stadtraum</figcaption>
       </figure>
         <div class="project-pair-plans">
-          <figure class="plan-figure">
+          <figure class="plan-figure plan-figure-massstab">
         <a class="plan-preview" href="../assets/bilder/pinakothek-eg-stadtraum.webp" target="_blank" rel="noopener" aria-label="Erdgeschoss im Stadtraum vergrößern (neuer Tab)">
-          <img src="../assets/bilder/pinakothek-eg-stadtraum.webp" alt="Erdgeschoss und Außenanlagen der Pinakothek mit angrenzenden Straßen und Nachbargebäuden" width="2400" height="1683" loading="lazy">
+          <img src="../assets/bilder/pinakothek-eg-stadtraum.webp" alt="Erdgeschoss der Pinakothek mit den Wegen und Freiflächen rund um das Museum" width="2700" height="1323" loading="lazy">
         </a>
         <figcaption class="caption">Erdgeschoss im Stadtraum</figcaption>
       </figure>
@@ -130,15 +132,15 @@
         <figcaption class="caption">Zentrale Halle</figcaption>
       </figure>
         <div class="project-pair-plans">
-          <figure class="plan-figure">
+          <figure class="plan-figure plan-figure-massstab">
         <a class="plan-preview" href="../assets/bilder/pinakothek-ostansicht.webp" target="_blank" rel="noopener" aria-label="Ansicht Ost vergrößern (neuer Tab)">
-          <img src="../assets/bilder/pinakothek-ostansicht.webp" alt="Ostansicht des Museums mit den angrenzenden Gebäuden und Bäumen" width="2400" height="442" loading="lazy">
+          <img src="../assets/bilder/pinakothek-ostansicht.webp" alt="Ostansicht des Museums mit den angrenzenden Gebäuden und Bäumen" width="2700" height="597" loading="lazy">
         </a>
         <figcaption class="caption">Ansicht Ost</figcaption>
       </figure>
-          <figure class="plan-figure">
+          <figure class="plan-figure plan-figure-massstab">
         <a class="plan-preview" href="../assets/bilder/pinakothek-laengsschnitt.webp" target="_blank" rel="noopener" aria-label="Längsschnitt durch die zentrale Halle vergrößern (neuer Tab)">
-          <img src="../assets/bilder/pinakothek-laengsschnitt.webp" alt="Längsschnitt durch das Museum mit der hohen Halle in der Mitte" width="2400" height="476" loading="lazy">
+          <img src="../assets/bilder/pinakothek-laengsschnitt.webp" alt="Längsschnitt durch das Museum mit der hohen Halle in der Mitte" width="2700" height="666" loading="lazy">
         </a>
         <figcaption class="caption">Längsschnitt durch die zentrale Halle</figcaption>
       </figure>
@@ -150,9 +152,9 @@
         <figcaption class="caption">Innenraum mit Blick zur Stadt</figcaption>
       </figure>
         <div class="project-pair-plans">
-          <figure class="plan-figure">
-        <a class="plan-preview plan-preview-inset" href="../assets/bilder/pinakothek-regelgeschoss.webp" target="_blank" rel="noopener" aria-label="Regelgeschoss vergrößern (neuer Tab)">
-          <img src="../assets/bilder/pinakothek-regelgeschoss.webp" alt="Grundriss des Regelgeschosses mit Ausstellungsräumen rund um die zentrale Halle" width="2400" height="1779" loading="lazy">
+          <figure class="plan-figure plan-figure-massstab">
+        <a class="plan-preview" href="../assets/bilder/pinakothek-regelgeschoss.webp" target="_blank" rel="noopener" aria-label="Regelgeschoss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/pinakothek-regelgeschoss.webp" alt="Grundriss des Regelgeschosses mit Ausstellungsräumen rund um die zentrale Halle" width="2700" height="1323" loading="lazy">
         </a>
         <figcaption class="caption">Regelgeschoss</figcaption>
       </figure>
@@ -163,22 +165,16 @@
         <summary>Weitere Darstellungen</summary>
         <div class="plan-gallery">
           <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/pinakothek-grundriss.webp" target="_blank" rel="noopener" aria-label="Erdgeschoss und Freiraum vergrößern (neuer Tab)">
-          <img src="../assets/bilder/pinakothek-grundriss.webp" alt="Erdgeschossgrundriss der Pinakothek mit dem umgebenden Freiraum" width="2443" height="1707" loading="lazy">
-        </a>
-        <figcaption class="caption">Erdgeschoss und Freiraum</figcaption>
-      </figure>
-          <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/pinakothek-dachgeschoss.webp" target="_blank" rel="noopener" aria-label="Dachgeschoss vergrößern (neuer Tab)">
-          <img src="../assets/bilder/pinakothek-dachgeschoss.webp" alt="Grundriss des Dachgeschosses mit zentralem Luftraum" width="2400" height="1779" loading="lazy">
-        </a>
-        <figcaption class="caption">Dachgeschoss</figcaption>
-      </figure>
-          <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/pinakothek-fassadendetail.webp" target="_blank" rel="noopener" aria-label="Fassade in Ansicht und Detailschnitt vergrößern (neuer Tab)">
+        <a class="plan-preview plan-preview-headroom" href="../assets/bilder/pinakothek-fassadendetail.webp" target="_blank" rel="noopener" aria-label="Fassade in Ansicht und Detailschnitt vergrößern (neuer Tab)">
           <img src="../assets/bilder/pinakothek-fassadendetail.webp" alt="Detailansicht und Detailschnitt der Fassade bis zum gewölbten Dach" width="2338" height="1900" loading="lazy">
         </a>
         <figcaption class="caption">Fassade in Ansicht und Detailschnitt</figcaption>
+      </figure>
+          <figure class="plan-figure plan-figure-massstab">
+        <a class="plan-preview" href="../assets/bilder/pinakothek-dachgeschoss.webp" target="_blank" rel="noopener" aria-label="Dachgeschoss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/pinakothek-dachgeschoss.webp" alt="Grundriss des Dachgeschosses mit zentralem Luftraum" width="2700" height="1323" loading="lazy">
+        </a>
+        <figcaption class="caption">Dachgeschoss</figcaption>
       </figure>
         </div>
       </details>

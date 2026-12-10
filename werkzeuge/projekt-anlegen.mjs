@@ -1,14 +1,14 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { projekte } from './projekte.mjs';
+import { projektgruppe } from './projektgruppen.mjs';
 
-const [projektname, gruppenname = 'Berufspraxis', eigeneId] = process.argv.slice(2);
+const [projektname, gruppenname = 'Realisiert', eigeneId] = process.argv.slice(2);
 const titel = projektname?.trim();
-const gruppen = ['Berufspraxis', 'Studium'];
-const gruppe = gruppen.find((name) => name.toLowerCase() === gruppenname.trim().toLowerCase());
+const gruppe = projektgruppe(gruppenname)?.titel;
 
 if (!titel || !gruppe) {
-  console.error('Verwendung: node werkzeuge/projekt-anlegen.mjs "Projekttitel" Berufspraxis');
-  console.error('Gruppen: Berufspraxis oder Studium');
+  console.error('Verwendung: node werkzeuge/projekt-anlegen.mjs "Projekttitel" Realisiert');
+  console.error('Gruppen: Realisiert oder Entwurfsstudien');
   process.exit(1);
 }
 
@@ -39,4 +39,4 @@ try {
 
 await import('./erstellen.mjs');
 console.log(`Bearbeiten: werkzeuge/eigene-projekte/${id}.json`);
-console.log(`Vorschau:   projekte/${id}.html`);
+console.log(`Vorschau:   ${vorlage.sichtbar === false ? 'entwuerfe' : 'projekte'}/${id}.html`);

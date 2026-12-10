@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Die Faltung und Überlagerung transparenter Papierschichten verändert, wie das Licht durch das Modell fällt. Die Materialstudie untersucht diesen Effekt an zwei Varianten eines Papiersterns.">
+  <meta name="description" content="Die Materialstudie untersucht, wie gefaltete und überlagerte Schichten aus transparentem Papier das Licht verändern.">
   <meta name="theme-color" content="#ffffff">
   <title>Faltstern · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
+  <script src="../konzeptgalerie.js" defer></script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -33,7 +34,7 @@
           <a href="#bilder">Bilder</a>
           <a href="#beschreibung">Beschreibung</a>
           <a href="#konzept">Konzept</a>
-          <a href="#plaene">Pläne</a>
+          <a href="#galerie">Faltstern im Licht</a>
         </nav>
       </header>
       <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
@@ -49,11 +50,11 @@
         <h2 id="zum-projekt" class="section-title">Projektbeschreibung</h2>
         <details class="project-description">
           <summary>
-            <span class="description-lead">Die Faltung und Überlagerung transparenter Papierschichten verändert, wie das Licht durch das Modell fällt. Die Materialstudie untersucht diesen Effekt an zwei Varianten eines Papiersterns.</span>
+            <span class="description-lead">Die Materialstudie untersucht, wie gefaltete und überlagerte Schichten aus transparentem Papier das Licht verändern.</span>
             <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
           </summary>
           <div class="description-extra">
-            <p>Die Studienbilder zeigen einzelne Faltungen und Schlaufen. An Knicken und Überlagerungen wird das Papier unterschiedlich hell. Die beiden Sternmodelle zeigen, wie sich dieser Effekt über mehrere gefaltete Teile zu einer räumlichen Figur zusammensetzt.</p>
+            <p>Aus dem Papierband wird erst eine Schlaufe, dann ein Knoten und schließlich ein flaches Fünfeck. Sechzehn gefaltete Elemente bilden den räumlichen Stern. Wo sich die Teile überlagern, zeichnen sich die Schichten im Licht unterschiedlich deutlich ab.</p>
           </div>
         </details>
       </div>
@@ -67,18 +68,43 @@
     <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
       <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
       <div class="concept-steps">
-        <div><h3>Mit dem Material beginnen</h3><p>Einzelne Streifen und Flächen aus transparentem Papier werden gebogen, gefaltet und überlagert.</p></div>
-        <div><h3>Lichtwirkung im Modell vergleichen</h3><p>Die Sternvarianten zeigen, wie die Faltung das Licht verteilt und Schatten entstehen lässt.</p></div>
+        <div><h3>Das Papierband falten</h3><p>Die Materialfotos zeigen drei Schritte vom gebogenen Streifen bis zum flachen Fünfeck.</p></div>
+        <div><h3>Die Elemente zusammenfügen</h3><p>Beim Zusammenfügen entsteht eine räumliche Figur mit Öffnungen und überlagerten Papierflächen.</p></div>
+      </div>
+      <div class="concept-slider">
+        <div class="concept-slider-controls" hidden>
+          <output aria-label="Aktuelle Darstellung">1 / 3</output>
+          <button type="button" class="concept-prev" aria-label="Vorherige Darstellung" aria-controls="konzept-reihe">←</button>
+          <button type="button" class="concept-next" aria-label="Nächste Darstellung" aria-controls="konzept-reihe">→</button>
+        </div>
+        <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/faltstern-schlaufe.webp" target="_blank" rel="noopener" aria-label="Schlaufe vergrößern (neuer Tab)">
+          <img src="../assets/bilder/faltstern-schlaufe.webp" alt="Gebogener Papierstreifen als offene Schlaufe" width="790" height="763" loading="lazy">
+        </a>
+        <figcaption class="caption">Schlaufe</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/faltstern-knoten.webp" target="_blank" rel="noopener" aria-label="Knoten vergrößern (neuer Tab)">
+          <img src="../assets/bilder/faltstern-knoten.webp" alt="Papierstreifen mit lockerem Knoten und sichtbarer Überlagerung" width="789" height="766" loading="lazy">
+        </a>
+        <figcaption class="caption">Knoten</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/faltstern-fuenfeck.webp" target="_blank" rel="noopener" aria-label="Flaches Fünfeck vergrößern (neuer Tab)">
+          <img src="../assets/bilder/faltstern-fuenfeck.webp" alt="Flach gefalteter Papierknoten in der Form eines Fünfecks" width="789" height="763" loading="lazy">
+        </a>
+        <figcaption class="caption">Flaches Fünfeck</figcaption>
+      </figure>
+        </div>
       </div>
     </section>
-    <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
-      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
-      <div class="plan-gallery">
-        <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/faltstern-studien.webp" target="_blank" rel="noopener" aria-label="Faltstudien und Materialproben vergrößern (neuer Tab)">
-          <img src="../assets/bilder/faltstern-studien.webp" alt="Vier kleine Materialaufnahmen mit Knicken, Schlaufen und Überlagerungen im Papier" width="998" height="909" loading="lazy">
-        </a>
-        <figcaption class="caption">Faltstudien und Materialproben</figcaption>
+    <section class="project-chapter" id="galerie" aria-labelledby="weitere-bilder">
+      <h2 id="weitere-bilder" class="section-title">Faltstern im Licht</h2>
+      <div class="project-models">
+        <figure>
+        <img src="../assets/bilder/faltstern-licht.webp" alt="Detailaufnahme mit hellen Papierflächen, dunklen Zwischenräumen und Schatten an den Faltkanten" width="1100" height="782" loading="lazy">
+        <figcaption class="caption">Überlagerungen und Faltkanten am Modell</figcaption>
       </figure>
       </div>
     </section>

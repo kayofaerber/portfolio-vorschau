@@ -8,7 +8,9 @@
   <title>Kulturgarage · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../projektdetail.css">
+  <link rel="stylesheet" href="../assets/raster-anpassungen.css">
   <script src="../menue.js" defer></script>
+  <script src="../raster-layout.js" defer></script>
   <script src="../konzeptgalerie.js" defer></script>
   <script src="../nutzungsvergleich.js" defer></script>
 </head>
@@ -25,7 +27,7 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="project-page shell project-presentation">
+  <main id="inhalt" class="project-page shell project-presentation project-page-grid" data-raster-projekt="kulturgarage">
     <div class="project-opening">
       <header class="project-header heading-block">
         <a class="access-link" href="../projekte.html">Projektübersicht</a>
@@ -88,7 +90,7 @@
         </div>
         <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
           <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/kulturgarage-nutzungskonzept.webp" target="_blank" rel="noopener" aria-label="Nutzungskonzept vergrößern (neuer Tab)">
+        <a class="plan-preview plan-preview-inset" href="../assets/bilder/kulturgarage-nutzungskonzept.webp" target="_blank" rel="noopener" aria-label="Nutzungskonzept vergrößern (neuer Tab)">
           <img src="../assets/bilder/kulturgarage-nutzungskonzept.webp" alt="Farbiges Volumendiagramm mit der unterirdischen Halle unter dem Wohnblock" width="1500" height="1134" loading="lazy">
         </a>
         <figcaption class="caption">Nutzungskonzept</figcaption>

@@ -1,5 +1,6 @@
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { kontakt, projekte as vorhandeneProjekte, startseite } from './projekte.mjs';
+import { projektgruppe, projektgruppen } from './projektgruppen.mjs';
 
 const website = new URL('../', import.meta.url);
 const projektordner = new URL('eigene-projekte/', import.meta.url);
@@ -15,7 +16,17 @@ const eigeneProjekte = await Promise.all(projektdateien.filter((datei) => datei.
   }
   return { ...projekt, id: datei.slice(0, -5) };
 }));
-const projekte = [...vorhandeneProjekte, ...eigeneProjekte];
+const projekte = [...vorhandeneProjekte, ...eigeneProjekte].map((projekt) => ({
+  ...projekt,
+  gruppe: projektgruppe(projekt.gruppe)?.titel ?? projekt.gruppe,
+}));
+for (const projekt of projekte) {
+  if (Object.hasOwn(projekt, 'sichtbar') && typeof projekt.sichtbar !== 'boolean') {
+    throw new Error(`Bei „${projekt.titel}“ muss sichtbar entweder true oder false sein.`);
+  }
+}
+const sichtbareProjekte = projekte.filter(istSichtbar);
+const entwuerfe = projekte.filter((projekt) => !istSichtbar(projekt));
 const name = 'Kayo A. Färber';
 const seiten = [
   { titel: 'Home', datei: 'index.html' },
@@ -76,13 +87,17 @@ function bild(motiv, { pfad = './', klasse = '', vorrang = false, dekorativ = fa
   return `<img${stil} src="${pfad}assets/bilder/${html(motiv.datei)}" alt="${dekorativ ? '' : html(motiv.alt)}"${masse} ${laden}>`;
 }
 
-function projektlink(projekt) {
-  return `./projekte/${projekt.id}.html`;
+function istSichtbar(projekt) {
+  return projekt.sichtbar !== false;
+}
+
+function projektdatei(projekt, sichtbar = istSichtbar(projekt)) {
+  return `${sichtbar ? 'projekte' : 'entwuerfe'}/${projekt.id}.html`;
 }
 
 function bildkarte(projekt, hero = false) {
   const motiv = projekt.vorschau ?? projekt.bild;
-  return `<a class="image-link${hero ? ' hero' : ''}" href="${projektlink(projekt)}">
+  return `<a class="image-link${hero ? ' hero' : ''}" href="./${projektdatei(projekt)}">
         <figure>
           ${bild(motiv, { vorrang: hero })}
           <figcaption class="card-caption">
@@ -100,7 +115,7 @@ function archivreihen(gruppe) {
       ? bild(motiv, { klasse: 'archive-thumbnail', dekorativ: true })
       : projekt.vorlage ? '<span class="archive-thumbnail archive-placeholder" aria-hidden="true"></span>' : '';
     return `<li>
-          <a class="archive-row" href="${projektlink(projekt)}">
+          <a class="archive-row" href="./${projektdatei(projekt)}">
             <span class="archive-title">${html(projekt.titel)}</span>
             <span class="archive-type small">${html(projekt.art)}</span>
             <span class="archive-year small">${html(projekt.jahr ?? '')}</span>
@@ -110,22 +125,36 @@ function archivreihen(gruppe) {
   }).join('\n        ');
 }
 
-function archivliste() {
-  const gruppen = [...new Set(projekte.map((projekt) => projekt.gruppe))].map((titel) => ({
+function archivliste(liste) {
+  const titelDerGruppen = new Set(projektgruppen.map(({ titel }) => titel));
+  for (const projekt of liste) titelDerGruppen.add(projekt.gruppe);
+  const gruppen = [...titelDerGruppen].map((titel) => ({
     titel,
-    id: titel.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    id: projektgruppe(titel)?.id ?? titel.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    eintraege: liste.filter((projekt) => projekt.gruppe === titel),
   }));
   const spruenge = gruppen.map(({ id, titel }) => `<a href="#${id}">${html(titel)}</a>`).join('\n      ');
-  const abschnitte = gruppen.map(({ id, titel }) => `<section class="archive-group" id="${id}" aria-labelledby="gruppe-${id}">
-      <h2 class="group-title" id="gruppe-${id}">${html(titel)}</h2>
+  const abschnitte = gruppen.map(({ id, titel, eintraege }) => `<section class="archive-group" id="${id}" aria-labelledby="gruppe-${id}">
+      <h2 class="group-title" id="gruppe-${id}">${html(titel)}</h2>${eintraege.length ? `
       <ul class="archive">
-        ${archivreihen(projekte.filter((projekt) => projekt.gruppe === titel))}
-      </ul>
+        ${archivreihen(eintraege)}
+      </ul>` : `
+      <p class="archive-empty small">${titel === 'Realisiert' ? 'Hier folgen realisierte Projekte.' : 'Hier folgen Entwurfsstudien.'}</p>`}
     </section>`).join('\n    ');
   return `<nav class="archive-nav" aria-label="Projektbereiche">
       ${spruenge}
     </nav>
     ${abschnitte}`;
+}
+
+function sichtbarkeitsliste(id, titel, liste, leertext) {
+  return `<section aria-labelledby="${id}">
+        <h2 class="section-title" id="${id}">${titel} <span class="small">(${liste.length})</span></h2>${liste.length ? `
+        <ul class="visibility-list">
+          ${liste.map((projekt) => `<li><a href="../${projektdatei(projekt)}"><span>${html(projekt.titel)}</span><span class="small">${html(projekt.gruppe)}</span></a></li>`).join('\n          ')}
+        </ul>` : `
+        <p class="archive-empty small">${leertext}</p>`}
+      </section>`;
 }
 
 function abbildung(motiv, hauptbild = false) {
@@ -138,8 +167,9 @@ function abbildung(motiv, hauptbild = false) {
 
 function planabbildung(motiv) {
   const titel = motiv.beschriftung || 'Plan oder Zeichnung';
-  const klasse = motiv.einzug ? 'plan-preview plan-preview-inset' : 'plan-preview';
-  return `<figure class="plan-figure">
+  const klasse = ['plan-preview', motiv.einzug && 'plan-preview-inset', motiv.kopfraum && 'plan-preview-headroom'].filter(Boolean).join(' ');
+  const figur = ['plan-figure', motiv.breit && 'plan-figure-wide', motiv.massstab && 'plan-figure-massstab'].filter(Boolean).join(' ');
+  return `<figure class="${figur}">
         <a class="${klasse}" href="../assets/bilder/${html(motiv.datei)}" target="_blank" rel="noopener" aria-label="${html(titel)} vergrößern (neuer Tab)">
           ${bild(motiv, { pfad: '../' })}
         </a>
@@ -162,7 +192,7 @@ function konzeptgalerie(motive) {
       </div>`;
 }
 
-function vergleichsbereich({ titel = 'Bilder & Pläne', paare, umschaltbar, weiterePlaene, weiterePlaeneOffen, modellfotos }) {
+function vergleichsbereich({ titel = 'Bilder & Pläne', paare, umschaltbar, kompakt, leitplaene, weiterePlaene, weiterePlaeneOffen }, abschluss) {
   const auswahl = umschaltbar ? `
       <fieldset class="project-pair-controls" aria-label="Nutzungszustand" hidden>
         ${paare.map(({ zustand }, index) => `<label><input type="radio" name="nutzung" aria-controls="nutzung-${index + 1}"${index === 0 ? ' checked' : ''}><span>${html(zustand)}</span></label>`).join('\n        ')}
@@ -175,10 +205,14 @@ function vergleichsbereich({ titel = 'Bilder & Pläne', paare, umschaltbar, weit
       </div>`).join('\n      ');
   const zusatzTag = weiterePlaeneOffen ? 'section' : 'details';
   const zusatzTitel = weiterePlaeneOffen ? '<h3 class="project-additional-title">Weitere Darstellungen</h3>' : '<summary>Weitere Darstellungen</summary>';
+  const breitePlaene = leitplaene?.length ? `
+        <div class="project-wide-plans">
+          ${leitplaene.map(planabbildung).join('\n          ')}
+        </div>` : '';
   return `<section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
       <h2 id="plan-titel" class="section-title">${html(titel)}</h2>${auswahl}
-      <div class="project-pairs${umschaltbar ? ' project-pairs-switchable' : ''}">
-      ${vergleiche}
+      <div class="project-pairs${umschaltbar ? ' project-pairs-switchable' : ''}${kompakt ? ' project-pairs-compact' : ''}">
+      ${vergleiche}${breitePlaene}
       </div>${weiterePlaene?.length ? `
       <${zusatzTag} class="project-additional">
         ${zusatzTitel}
@@ -186,17 +220,17 @@ function vergleichsbereich({ titel = 'Bilder & Pläne', paare, umschaltbar, weit
           ${weiterePlaene.map(planabbildung).join('\n          ')}
         </div>
       </${zusatzTag}>` : ''}
-    </section>
-    <section class="project-chapter" id="modellfotos" aria-labelledby="modellfotos-titel">
-      <h2 id="modellfotos-titel" class="section-title">Modellfotos</h2>
+    </section>${abschluss ? `
+    <section class="project-chapter" id="${abschluss.id}" aria-labelledby="${abschluss.id}-titel">
+      <h2 id="${abschluss.id}-titel" class="section-title">${html(abschluss.titel)}</h2>
       <div class="project-models">
-        ${modellfotos.map((motiv) => abbildung(motiv)).join('\n        ')}
+        ${abschluss.bilder.map((motiv) => abbildung(motiv)).join('\n        ')}
       </div>
-    </section>`;
+    </section>` : ''}`;
 }
 
-function medienbereich(projekt) {
-  if (projekt.praesentation) return vergleichsbereich(projekt.praesentation);
+function medienbereich(projekt, zeigtPlaene, abschluss) {
+  if (projekt.praesentation) return vergleichsbereich(projekt.praesentation, abschluss);
 
   const plaene = projekt.plaene?.length
     ? projekt.plaene.map(planabbildung).join('\n      ')
@@ -204,22 +238,24 @@ function medienbereich(projekt) {
   const galeriebilder = projekt.galerie?.length
     ? projekt.galerie.map((motiv) => abbildung(motiv)).join('\n        ')
     : projekt.vorlage ? '<p class="image-slot small">Platz für ein weiteres Projektbild</p>' : '';
-  const galerie = galeriebilder ? `
-    <section class="project-chapter" aria-labelledby="weitere-bilder">
-      <h2 id="weitere-bilder" class="section-title">Weitere Bilder</h2>
-      <div class="project-gallery">
+  const galerie = galeriebilder ? `${zeigtPlaene ? '\n    ' : ''}<section class="project-chapter"${zeigtPlaene ? '' : ' id="galerie"'} aria-labelledby="weitere-bilder">
+      <h2 id="weitere-bilder" class="section-title">${html(projekt.galerietitel || 'Weitere Bilder')}</h2>
+      <div class="${zeigtPlaene ? 'project-gallery' : 'project-models'}">
         ${galeriebilder}
       </div>
     </section>` : '';
-  return `<section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
-      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
+  return zeigtPlaene ? `<section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
+      <h2 id="plan-titel" class="section-title">${html(projekt.plantitel || 'Pläne & Zeichnungen')}</h2>
       <div class="plan-gallery">
         ${plaene}
       </div>
-    </section>${galerie}`;
+    </section>${galerie}` : galerie;
 }
 
 function projektseite(projekt) {
+  const uebersicht = istSichtbar(projekt)
+    ? { pfad: '../projekte.html', titel: 'Projektübersicht', zurueck: 'Alle Projekte' }
+    : { pfad: './_uebersicht.html', titel: 'Projektsichtbarkeit', zurueck: 'Zur Statusübersicht' };
   const merkmale = [
     ['Art', projekt.art], ['Jahr', projekt.jahr], ['Ort', projekt.ort],
     ['Hochschule', projekt.hochschule], ['Büro', projekt.buero],
@@ -234,8 +270,17 @@ function projektseite(projekt) {
     { titel: 'Ausgangspunkt', text: 'Platz für den Ort, die Aufgabe und die zentrale Fragestellung.' },
     { titel: 'Entwurfsidee', text: 'Platz für die wichtigste Entscheidung und ihre räumliche Umsetzung.' },
   ];
-  const konzeptbilder = projekt.konzeptbilder?.length ? `\n      ${konzeptgalerie(projekt.konzeptbilder)}` : '';
+  const motive = projekt.konzeptbilder;
+  const konzeptImRaster = projekt.spaltenraster && !projekt.konzeptkarussell;
+  const galerie = konzeptImRaster && motive?.length ? `<div class="concept-grid">
+        ${motive.map(planabbildung).join('\n        ')}
+      </div>` : motive?.length ? konzeptgalerie(motive) : '';
+  const konzeptbilder = galerie ? `\n      ${galerie}` : '';
   const lage = projekt.praesentation?.lage;
+  const zeigtPlaene = Boolean(projekt.praesentation || projekt.plaene?.length || projekt.vorlage || !projekt.galerie?.length);
+  const abschluss = projekt.praesentation?.modellfotos?.length
+    ? { id: 'modellfotos', titel: 'Modellfotos', bilder: projekt.praesentation.modellfotos }
+    : projekt.praesentation?.abschluss?.bilder?.length ? { ...projekt.praesentation.abschluss, id: 'abschluss' } : null;
   const konzeptEinstieg = lage ? `
       <section id="lageplaene" aria-labelledby="lageplaene-titel" class="concept-location">
         <h3 id="lageplaene-titel" class="concept-subtitle">Lage &amp; Fragestellung</h3>
@@ -249,20 +294,30 @@ function projektseite(projekt) {
           <p>${html(projekt.beitrag || 'Meine Aufgaben und mein Anteil am Projekt werden hier ergänzt.')}</p>
         </section>` : '';
 
-  const projektklasse = projekt.praesentation ? 'project-page shell project-presentation' : 'project-page shell';
+  const projektklasse = [
+    'project-page shell',
+    projekt.praesentation && 'project-presentation',
+    projekt.spaltenraster && 'project-page-grid',
+    projekt.id === 'pinakothek' && 'pinakothek-project',
+    projekt.id === 'stadl-manufakturen' && 'stadl-project',
+    projekt.id === 'literaturhochhaus' && 'literaturhochhaus-project',
+  ].filter(Boolean).join(' ');
   const scripts = [];
-  if (projekt.konzeptbilder?.length > 1) scripts.push('konzeptgalerie.js');
+  if (projekt.spaltenraster) scripts.push('raster-layout.js');
+  if (!konzeptImRaster && motive?.length > 1) scripts.push('konzeptgalerie.js');
   if (projekt.praesentation?.umschaltbar) scripts.push('nutzungsvergleich.js');
-  return layout({ titel: projekt.titel, beschreibung: projekt.text || projekt.titel, pfad: '../', styles: ['projektdetail.css'], scripts, themeColor: '#ffffff', inhalt: `  <main id="inhalt" class="${projektklasse}">
+  const styles = projekt.spaltenraster ? ['projektdetail.css', 'assets/raster-anpassungen.css'] : ['projektdetail.css'];
+  const rasterProjekt = projekt.spaltenraster ? ` data-raster-projekt="${html(projekt.id)}"` : '';
+  return layout({ titel: projekt.titel, beschreibung: projekt.text || projekt.titel, pfad: '../', styles, scripts, themeColor: '#ffffff', inhalt: `  <main id="inhalt" class="${projektklasse}"${rasterProjekt}>
     <div class="project-opening">
       <header class="project-header heading-block">
-        <a class="access-link" href="../projekte.html">Projektübersicht</a>
+        <a class="access-link" href="${uebersicht.pfad}">${uebersicht.titel}</a>
         <h1 class="display-title">${html(projekt.titel)}</h1>${projekt.untertitel ? `\n        <p class="project-subtitle">${html(projekt.untertitel)}</p>` : ''}
         <nav class="project-jumps" aria-label="Auf dieser Projektseite">
           <a href="#bilder">Bilder</a>
           <a href="#beschreibung">Beschreibung</a>
           <a href="#konzept">Konzept</a>
-          ${lage ? '<a href="#lageplaene">Lage</a>\n          ' : ''}<a href="#plaene">Pläne</a>${projekt.praesentation ? '\n          <a href="#modellfotos">Modellfotos</a>' : ''}
+          ${lage ? '<a href="#lageplaene">Lage</a>\n          ' : ''}${zeigtPlaene ? `<a href="#plaene">${projekt.plantitel ? 'Zeichnungen' : 'Pläne'}</a>` : `<a href="#galerie">${html(projekt.galerietitel || 'Weitere Bilder')}</a>`}${abschluss ? `\n          <a href="#${abschluss.id}">${html(abschluss.titel)}</a>` : ''}
         </nav>
       </header>
       <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
@@ -293,8 +348,8 @@ function projektseite(projekt) {
         ${schritte.map(({ titel, text }) => `<div><${schrittUeberschrift}>${html(titel)}</${schrittUeberschrift}><p>${html(text)}</p></div>`).join('\n        ')}
       </div>${konzeptbilder}
     </section>
-    ${medienbereich(projekt)}
-    <a class="access-link back-end" href="../projekte.html">Alle Projekte</a>
+    ${medienbereich(projekt, zeigtPlaene, abschluss)}
+    <a class="access-link back-end" href="${uebersicht.pfad}">${uebersicht.zurueck}</a>
   </main>` });
 }
 
@@ -302,11 +357,12 @@ const projekteNachId = new Map(projekte.map((projekt) => [projekt.id, projekt]))
 if (projekteNachId.size !== projekte.length || projekte.some(({ id }) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))) {
   throw new Error('Jede Projekt-ID muss eindeutig sein und darf nur Kleinbuchstaben, Zahlen und Bindestriche enthalten.');
 }
-const [hero, ...auswahl] = [startseite.titelbild, ...startseite.auswahl].map((id) => {
+const ausgewaehlteProjekte = [startseite.titelbild, ...startseite.auswahl].map((id) => {
   const projekt = projekteNachId.get(id);
-  if (!projekt || !(projekt.vorschau ?? projekt.bild)) throw new Error(`Startseitenprojekt ohne Bild: ${id}`);
+  if (!projekt || (istSichtbar(projekt) && !(projekt.vorschau ?? projekt.bild))) throw new Error(`Startseitenprojekt ohne Bild: ${id}`);
   return projekt;
-});
+}).filter(istSichtbar);
+const [hero = sichtbareProjekte.find((projekt) => projekt.vorschau ?? projekt.bild), ...auswahl] = ausgewaehlteProjekte;
 
 const home = layout({ titel: 'Architekturportfolio', beschreibung: `Ausgewählte Architektur- und Studienprojekte von ${name}.`, aktiv: 'index.html', inhalt: `  <main id="inhalt" class="shell">
     <div class="intro">
@@ -316,7 +372,7 @@ const home = layout({ titel: 'Architekturportfolio', beschreibung: `Ausgewählte
         <span class="small">Ausgewählte Arbeiten</span>
       </div>
     </div>
-    ${bildkarte(hero, true)}
+    ${hero ? bildkarte(hero, true) : ''}${auswahl.length ? `
     <section class="work-section" aria-labelledby="auswahl">
       <div class="section-bar">
         <h2 id="auswahl" class="section-title">Ausgewählte Projekte</h2>
@@ -325,14 +381,25 @@ const home = layout({ titel: 'Architekturportfolio', beschreibung: `Ausgewählte
       <div class="feature-grid">
       ${auswahl.map((projekt) => bildkarte(projekt)).join('\n      ')}
       </div>
-    </section>
+    </section>` : ''}
   </main>` });
 
 const archiv = layout({ titel: 'Projektübersicht', beschreibung: `Projektübersicht im Architekturportfolio von ${name}.`, aktiv: 'projekte.html', styles: ['berufspraxis.css'], inhalt: `  <main id="inhalt" class="shell">
     <header class="heading-block">
       <h1 class="display-title">Projekte</h1>
     </header>
-    ${archivliste()}
+    ${archivliste(sichtbareProjekte)}
+  </main>` });
+
+const sichtbarkeitsuebersicht = layout({ titel: 'Projektsichtbarkeit', beschreibung: 'Status der sichtbaren Projekte und lokalen Entwürfe', pfad: '../', styles: ['berufspraxis.css'], inhalt: `  <main id="inhalt" class="shell">
+    <header class="heading-block visibility-heading">
+      <h1 class="display-title">Projektsichtbarkeit</h1>
+      <p>Der Status gilt für Projektübersicht, Startseite und Detailseite. Klicke auf einen Projektnamen, um die jeweilige Seite zu öffnen.</p>
+    </header>
+    <div class="visibility-grid">
+      ${sichtbarkeitsliste('sichtbar', 'Sichtbar', sichtbareProjekte, 'Keine sichtbaren Projekte.')}
+      ${sichtbarkeitsliste('ausgeblendet', 'Ausgeblendet', entwuerfe, 'Keine ausgeblendeten Projekte.')}
+    </div>
   </main>` });
 
 const lebenslauf = kontakt.lebenslauf
@@ -351,9 +418,17 @@ const kontaktseite = layout({ titel: 'Kontakt', beschreibung: `Kontaktseite und 
     </section>
   </main>` });
 
-await mkdir(new URL('projekte/', website), { recursive: true });
-await Promise.all([
+const dateien = [
   ['index.html', home], ['projekte.html', archiv], ['kontakt.html', kontaktseite],
-  ...projekte.map((projekt) => [`projekte/${projekt.id}.html`, projektseite(projekt)]),
-].map(([datei, inhalt]) => writeFile(new URL(datei, website), inhalt, 'utf8')));
-console.log(`Startseite, Kontakt, Übersicht und ${projekte.length} Projektseiten erstellt.`);
+  ['entwuerfe/_uebersicht.html', sichtbarkeitsuebersicht],
+  ...projekte.map((projekt) => [projektdatei(projekt), projektseite(projekt)]),
+];
+await Promise.all(['projekte/', 'entwuerfe/'].map((ordner) => mkdir(new URL(ordner, website), { recursive: true })));
+await Promise.all(projekte.map((projekt) => {
+  return unlink(new URL(projektdatei(projekt, !istSichtbar(projekt)), website)).catch((fehler) => {
+    if (fehler.code !== 'ENOENT') throw fehler;
+  });
+}));
+await Promise.all(dateien.map(([datei, inhalt]) => writeFile(new URL(datei, website), inhalt, 'utf8')));
+console.log(`${sichtbareProjekte.length} sichtbare Projektseiten und ${entwuerfe.length} lokale Entwürfe erstellt.`);
+console.log('Statusübersicht: entwuerfe/_uebersicht.html');

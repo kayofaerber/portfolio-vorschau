@@ -1,3 +1,16 @@
 .archive-placeholder { background: var(--tint); border: 1px solid var(--rule); }
 .archive-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.45rem; margin-bottom: 1.75rem; font-size: .925rem; }
 .archive-group { scroll-margin-block-start: 1.25rem; }
+.archive-empty { border-top: 1px solid var(--rule); padding-block: .9rem; }
+.visibility-heading .display-title { font-size: clamp(2rem, 7.4vw, 6.6rem); overflow-wrap: anywhere; }
+.visibility-heading p { max-width: 62ch; }
+.visibility-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); }
+.visibility-grid h2 { margin-bottom: .85rem; }
+.visibility-grid h2 .small { font-weight: 400; letter-spacing: normal; }
+.visibility-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.visibility-list a { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .15rem 1rem; padding-block: .7rem; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.visibility-list a:hover span:first-child { text-decoration: underline; }
+
+@media (max-width: 43rem) {
+  .visibility-grid { grid-template-columns: 1fr; }
+}

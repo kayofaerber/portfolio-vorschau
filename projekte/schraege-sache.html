@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
+  <script src="../konzeptgalerie.js" defer></script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -23,7 +24,7 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="project-page shell">
+  <main id="inhalt" class="project-page shell project-presentation">
     <div class="project-opening">
       <header class="project-header heading-block">
         <a class="access-link" href="../projekte.html">Projektübersicht</a>
@@ -33,7 +34,9 @@
           <a href="#bilder">Bilder</a>
           <a href="#beschreibung">Beschreibung</a>
           <a href="#konzept">Konzept</a>
+          <a href="#lageplaene">Lage</a>
           <a href="#plaene">Pläne</a>
+          <a href="#modellfotos">Modellfotos</a>
         </nav>
       </header>
       <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
@@ -67,19 +70,68 @@
     </section>
     <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
       <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
+      <section id="lageplaene" aria-labelledby="lageplaene-titel" class="concept-location">
+        <h3 id="lageplaene-titel" class="concept-subtitle">Lage &amp; Fragestellung</h3>
+        <p>Das Gebiet liegt zwischen Gewerbe an der S-Bahn, einer Realschule und bestehenden Wohngebieten. Die Studie untersucht, wie ein durchgehender Fuß- und Radweg diese Teile des Quartiers verbinden kann.</p>
+      </section>
+      <h3 class="concept-subtitle concept-approach">Entwurfsansatz</h3>
       <div class="concept-steps">
-        <div><h3>Ein Quartier an der Schnittstelle</h3><p>Unterschiedliche Stadtstrukturen treffen in Giesing aufeinander. Die Studie setzt an ihren Übergängen an.</p></div>
-        <div><h3>Eine Diagonale als Verbindung</h3><p>Der neue Weg bindet Höfe, Grünflächen und öffentliche Plätze an das vorhandene Wegenetz an.</p></div>
+        <div><h4>Ein Quartier an der Schnittstelle</h4><p>Unterschiedliche Stadtstrukturen treffen in Giesing aufeinander. Die Studie setzt an ihren Übergängen an.</p></div>
+        <div><h4>Eine Diagonale als Verbindung</h4><p>Der neue Weg bindet Höfe, Grünflächen und öffentliche Plätze an das vorhandene Wegenetz an.</p></div>
+      </div>
+      <div class="concept-slider">
+        <div class="concept-slider-controls" hidden>
+          <output aria-label="Aktuelle Darstellung">1 / 2</output>
+          <button type="button" class="concept-prev" aria-label="Vorherige Darstellung" aria-controls="konzept-reihe">←</button>
+          <button type="button" class="concept-next" aria-label="Nächste Darstellung" aria-controls="konzept-reihe">→</button>
+        </div>
+        <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/schraege-sache-schwarzplan.webp" target="_blank" rel="noopener" aria-label="Das Entwurfsgebiet in Giesing vergrößern (neuer Tab)">
+          <img src="../assets/bilder/schraege-sache-schwarzplan.webp" alt="Schwarzplan mit dem hervorgehobenen Entwurfsgebiet in Giesing" width="1549" height="1495" loading="lazy">
+        </a>
+        <figcaption class="caption">Das Entwurfsgebiet in Giesing</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/schraege-sache-diagonale.webp" target="_blank" rel="noopener" aria-label="Die diagonale Fuß- und Radverbindung vergrößern (neuer Tab)">
+          <img src="../assets/bilder/schraege-sache-diagonale.webp" alt="Rote Weglinie zwischen zwei Anschlusspunkten quer über das Entwurfsgebiet" width="1100" height="777" loading="lazy">
+        </a>
+        <figcaption class="caption">Die diagonale Fuß- und Radverbindung</figcaption>
+      </figure>
+        </div>
       </div>
     </section>
     <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
-      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
-      <div class="plan-gallery">
-        <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/schraege-sache-lageplan.webp" target="_blank" rel="noopener" aria-label="Lageplan und diagonaler Weg vergrößern (neuer Tab)">
-          <img src="../assets/bilder/schraege-sache-lageplan.webp" alt="Lageplan mit einer diagonalen Verbindung zwischen Höfen und Grünflächen" width="1230" height="1141" loading="lazy">
+      <h2 id="plan-titel" class="section-title">Park, Quartiersplatz und Höfe</h2>
+      <div class="project-pairs project-pairs-compact">
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/schraege-sache-axo.webp" alt="Vogelperspektive auf Neubauten, Quartierspark und die angrenzende Bebauung" width="776" height="422" loading="lazy">
+        <figcaption class="caption">Blick über das Quartier</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/schraege-sache-erdgeschoss.webp" target="_blank" rel="noopener" aria-label="Lageplan mit Erdgeschossen vergrößern (neuer Tab)">
+          <img src="../assets/bilder/schraege-sache-erdgeschoss.webp" alt="Erdgeschoss im Quartier mit Park, öffentlichem Platz, Höfen und diagonaler Passage" width="2349" height="1615" loading="lazy">
         </a>
-        <figcaption class="caption">Lageplan und diagonaler Weg</figcaption>
+        <figcaption class="caption">Lageplan mit Erdgeschossen</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/schraege-sache-schnitt.webp" target="_blank" rel="noopener" aria-label="Schnitt Nord–Süd vergrößern (neuer Tab)">
+          <img src="../assets/bilder/schraege-sache-schnitt.webp" alt="Schnitt vom bestehenden Wohngebiet über den Park bis zu den Neubauten an der Ständlerstraße" width="2150" height="452" loading="lazy">
+        </a>
+        <figcaption class="caption">Schnitt Nord–Süd</figcaption>
+      </figure>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section class="project-chapter" id="modellfotos" aria-labelledby="modellfotos-titel">
+      <h2 id="modellfotos-titel" class="section-title">Modellfotos</h2>
+      <div class="project-models">
+        <figure>
+        <img src="../assets/bilder/schraege-sache-modell.webp" alt="Modellfoto mit dunklen Neubauten, hellen Bestandsgebäuden und Baumreihen entlang der Wege" width="1649" height="1103" loading="lazy">
+        <figcaption class="caption">Das Quartier im Modell</figcaption>
       </figure>
       </div>
     </section>

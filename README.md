@@ -12,15 +12,22 @@
 
 Im Codex-Chat kannst du schreiben:
 
-> Lege „Umbau Atelier“ als neues Berufsprojekt aus der Portfolio-Vorlage an. Ergänze vorerst Platzhalter und zeige mir die lokale Vorschau.
+> Lege „Umbau Atelier“ als Projektentwurf für den Bereich Realisiert an und zeige mir die lokale Vorschau.
 
 Du kannst das Projekt auch selbst im Terminal des Website-Ordners anlegen.
 
 ```powershell
-node werkzeuge/projekt-anlegen.mjs "Umbau Atelier" Berufspraxis
+node werkzeuge/projekt-anlegen.mjs "Umbau Atelier" Realisiert
 ```
 
-Für ein Uniprojekt setze am Ende `Studium`. Der Befehl erzeugt für dieses Beispiel `werkzeuge/eigene-projekte/umbau-atelier.json` und ergänzt die lokale Projektübersicht. Die Vorschau findest du unter `projekte/umbau-atelier.html`. Du kannst die Vorlage auch von Hand kopieren. Lege [projekt-vorlage.json](werkzeuge/projekt-vorlage.json) unter `werkzeuge/eigene-projekte/` mit einem eigenen Dateinamen ab, etwa `umbau-atelier.json`, und baue die Seite neu. Der Dateiname bestimmt die Adresse des Projekts.
+Für eine Studie setze am Ende `Entwurfsstudien`. Der Befehl erzeugt für dieses Beispiel `werkzeuge/eigene-projekte/umbau-atelier.json`. Neue Projekte erscheinen zuerst in der lokalen Entwurfsübersicht `entwuerfe/_uebersicht.html`. Du kannst die Vorlage auch von Hand kopieren. Lege [projekt-vorlage.json](werkzeuge/projekt-vorlage.json) unter `werkzeuge/eigene-projekte/` mit einem eigenen Dateinamen ab, etwa `umbau-atelier.json`, und baue die Seite neu. Der Dateiname bestimmt die Adresse des Projekts.
+
+### Projekte ein- oder ausblenden
+
+- `"sichtbar": false` blendet das Projekt beim Erzeugen der Website gemeinsam aus der Projektübersicht, der Startseite und den sichtbaren Detailseiten aus. Die Seite bleibt als lokale Vorschau unter `entwuerfe/` erreichbar.
+- `"sichtbar": true` nimmt das Projekt beim nächsten Erzeugen unter **Entwurfsstudien** oder **Realisiert** auf. Bestehende Projekte ohne dieses Feld gelten als sichtbar.
+
+Die lokale Statusübersicht `entwuerfe/_uebersicht.html` zeigt beide Listen und verlinkt jedes Projekt an seiner aktuellen Adresse. Setze den Wert in der Projektdatei und führe `node werkzeuge/erstellen.mjs` aus. Du kannst Codex auch bitten, das Projekt einzublenden und die Vorschau neu zu erzeugen.
 
 ### Die Website als Ganzes bearbeiten
 
@@ -36,6 +43,10 @@ Bitte Codex um die gewünschte Änderung, zum Beispiel „Mach die Abstände auf
 | Bilder und Pläne | `assets/bilder/` |
 
 Änderungen in deinem Ordner kannst du zuerst lokal prüfen. Der öffentliche Link übernimmt sie, sobald du die geprüften Änderungen nach GitHub auf `main` überträgst. Bei einem geklonten Ordner hole vor der Arbeit am zweiten Rechner den aktuellen GitHub-Stand ab.
+
+### Raster und Bildausschnitte bearbeiten
+
+Starte im Website-Ordner `node werkzeuge/raster-editor.mjs` und öffne `http://127.0.0.1:4177/` in Edge oder Chrome. Wähle eine Projektseite und klicke auf eine Darstellung. Im Modus **Rahmen** verschiebst du das ganze Feld mit der blauen Lasche in der Mitte oder gibst seine Startspalte ein. Ziehe die Seitenkanten für die Breite und die obere oder untere Kante für die Höhe. **Einrasten** richtet die Kanten an den Rasterspalten und an benachbarten Bildhöhen aus. Über **Reihenfolge** verschiebst du Darstellungen in ihrer Gruppe oder Bild-Plan-Paare als gemeinsame Zeilen. Im Modus **Bild** änderst du die Größe des Motivs im festen Rahmen. **Strg+Z** nimmt die letzte Bearbeitung zurück. **Lokal speichern** schreibt die Einstellungen in `assets/raster-anpassungen.css`.
 
 ## Rezept für eine Projektseite
 
@@ -54,9 +65,11 @@ Jede Projektseite verwendet `bild` als Einstieg. `text` ist der kurze Erklärung
 
 Bei der Pinakothek enthält `praesentation.lage` die Fragestellung für den Konzeptteil. Setze die Abfolge der Galerie in `konzeptbilder`. In `praesentation.paare` ordnest du jeder Visualisierung die passenden Pläne zu. `weiterePlaene` erscheinen beim Aufklappen. `modellfotos` schließt das Projekt ab.
 
+Für einen anderen Abschluss kannst du wie bei L25 `praesentation.abschluss` mit `titel` und `bilder` anlegen. Grande Tour verwendet `plantitel` für die Zeichnungen. Faltstern verwendet `konzeptbilder` für die Faltfolge und `galerietitel` für das Abschlussbild in `galerie`.
+
 Die Kulturgarage zeigt eine Alternative für den direkten Vergleich. Mit `umschaltbar: true` und einem `zustand` pro Bild-Plan-Paar werden die Varianten per Umschalter an derselben Stelle angezeigt. `weiterePlaeneOffen: true` zeigt die ergänzenden Pläne dauerhaft an.
 
-Der Eintrag `berufsprojekt` in `werkzeuge/projekte.mjs` ist die Vorlage für den Bereich **Berufspraxis**. Ergänze den Titel, `art`, `jahr` und bei Bedarf `buero`, `ort` oder `team`. `beitrag` beschreibt deine eigenen Aufgaben. Entferne `vorlage: true`, wenn die zusätzlichen Platzhalter für Beitrag und ergänzende Bilder ausgeblendet werden sollen.
+Der Eintrag `berufsprojekt` in `werkzeuge/projekte.mjs` ist eine ausgeblendete Vorlage für den Bereich **Realisiert**. Ergänze den Titel, `art`, `jahr` und bei Bedarf `buero`, `ort` oder `team`. `beitrag` beschreibt deine eigenen Aufgaben. Entferne `vorlage: true`, wenn die zusätzlichen Platzhalter für Beitrag und ergänzende Bilder ausgeblendet werden sollen.
 
 Für neue Einträge aus der JSON-Vorlage gilt der Dateiname als Projekt-ID. Wenn ein Projekt bereits online war, behalte seine ID bei, damit bestehende Links weiter funktionieren.
 
@@ -70,4 +83,4 @@ node werkzeuge/erstellen.mjs
 
 ## Für GitHub Pages
 
-Der Ordner `Website` enthält die statischen Dateien. Für eine Veröffentlichung übernimmst du dessen Inhalt ins GitHub-Repository. Prüfe bei Teamarbeiten, welche Texte, Bilder und Namensnennungen öffentlich gezeigt werden dürfen. Die Quelldateien im Ordner `Grundlagen Projekte` liegen außerhalb der Website.
+Übernimm für GitHub Pages die erzeugten Seiten der sichtbaren Projekte und ihre Webdateien. Der Ordner `entwuerfe/` ist in `.gitignore` eingetragen. Halte auch die JSON-Dateien und Bilder unfertiger Projekte bei der Veröffentlichung lokal, da Dateien im öffentlichen GitHub-Repository direkt abrufbar sind. Die Quelldateien im Ordner `Grundlagen Projekte` liegen außerhalb der Website.

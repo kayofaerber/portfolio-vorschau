@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Die oberen Geschosse des Frankfurter Schwesternhochhauses erhalten eine neue öffentliche Nutzung. Bibliothek, Lesesaal und Arbeitsplätze erschließen Teile des Bestands, die zuvor leer standen.">
+  <meta name="description" content="In den leerstehenden oberen Geschossen des Frankfurter Schwesternhochhauses entsteht eine öffentliche Bibliothek. Ein Lesesaal und ein Dachgarten ergänzen den Bestand und öffnen den Blick über die Stadt.">
   <meta name="theme-color" content="#ffffff">
   <title>Literaturhochhaus · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../projektdetail.css">
   <script src="../menue.js" defer></script>
+  <script src="../konzeptgalerie.js" defer></script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -23,16 +24,19 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="project-page shell">
+  <main id="inhalt" class="project-page shell project-presentation literaturhochhaus-project">
     <div class="project-opening">
       <header class="project-header heading-block">
         <a class="access-link" href="../projekte.html">Projektübersicht</a>
         <h1 class="display-title">Literaturhochhaus</h1>
+        <p class="project-subtitle">Eine öffentliche Bibliothek über Frankfurt</p>
         <nav class="project-jumps" aria-label="Auf dieser Projektseite">
           <a href="#bilder">Bilder</a>
           <a href="#beschreibung">Beschreibung</a>
           <a href="#konzept">Konzept</a>
+          <a href="#lageplaene">Lage</a>
           <a href="#plaene">Pläne</a>
+          <a href="#modellfotos">Modellfotos</a>
         </nav>
       </header>
       <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
@@ -48,11 +52,12 @@
         <h2 id="zum-projekt" class="section-title">Projektbeschreibung</h2>
         <details class="project-description">
           <summary>
-            <span class="description-lead">Die oberen Geschosse des Frankfurter Schwesternhochhauses erhalten eine neue öffentliche Nutzung. Bibliothek, Lesesaal und Arbeitsplätze erschließen Teile des Bestands, die zuvor leer standen.</span>
+            <span class="description-lead">In den leerstehenden oberen Geschossen des Frankfurter Schwesternhochhauses entsteht eine öffentliche Bibliothek. Ein Lesesaal und ein Dachgarten ergänzen den Bestand und öffnen den Blick über die Stadt.</span>
             <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
           </summary>
           <div class="description-extra">
-            <p>Die oberen Etagen standen lange leer. Der Entwurf differenziert die Bibliothek in Bereiche für Ausleihe, ruhiges Lesen und konzentriertes Arbeiten. Auf der ehemaligen Dachebene entsteht ein Lesesaal, der auch für Lesungen und Vorträge vorgesehen ist.</p>
+            <p>Die Bibliotheksgeschosse bieten Platz für Ausleihe, ruhiges Lesen und konzentriertes Arbeiten. Auf der ehemaligen Dachebene liegt ein Lesesaal, der sich auch für Lesungen und Vorträge nutzen lässt.</p>
+            <p>Über dem Lesesaal bildet der Dachgarten den Abschluss. Die bestehenden Wohngeschosse darunter behalten ihre Nutzung.</p>
           </div>
         </details>
       </div>
@@ -66,19 +71,105 @@
     </section>
     <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
       <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
+      <section id="lageplaene" aria-labelledby="lageplaene-titel" class="concept-location">
+        <h3 id="lageplaene-titel" class="concept-subtitle">Lage &amp; Fragestellung</h3>
+        <p>Das Schwesternhochhaus steht zwischen dem Hospital zum Heiligen Geist und dem Frankfurter Literaturhaus. Wie können seine obersten Geschosse zu einem öffentlichen Ort für Literatur werden?</p>
+      </section>
+      <h3 class="concept-subtitle concept-approach">Entwurfsansatz</h3>
       <div class="concept-steps">
-        <div><h3>Leerstand als Ausgangspunkt</h3><p>Die bislang ungenutzten oberen Etagen bilden den Ansatzpunkt für die Umgestaltung des Hochhauses.</p></div>
-        <div><h3>Das obere Haus öffentlich machen</h3><p>Die Bibliothek verteilt unterschiedliche Formen des Lesens und Arbeitens auf die oberen Geschosse und die Dachebene.</p></div>
+        <div><h4>Das Hochhaus weiterbauen</h4><p>Der Entwurf nutzt die lange leerstehenden oberen Etagen für die Bibliothek und ergänzt den Turm um Lesesaal und Dachgarten.</p></div>
+        <div><h4>Getrennte Wege im selben Haus</h4><p>Besucherinnen und Besucher gelangen vom öffentlichen Eingang nach oben. Die Wohngeschosse behalten ihre eigene Erschließung.</p></div>
+      </div>
+      <div class="concept-slider">
+        <div class="concept-slider-controls" hidden>
+          <output aria-label="Aktuelle Darstellung">1 / 2</output>
+          <button type="button" class="concept-prev" aria-label="Vorherige Darstellung" aria-controls="konzept-reihe">←</button>
+          <button type="button" class="concept-next" aria-label="Nächste Darstellung" aria-controls="konzept-reihe">→</button>
+        </div>
+        <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/literaturhochhaus-konzept.webp" target="_blank" rel="noopener" aria-label="Nutzungen und Erschließung vergrößern (neuer Tab)">
+          <img src="../assets/bilder/literaturhochhaus-konzept.webp" alt="Drei Axonometrien zeigen die öffentlichen Nutzungen, die bestehenden Wohngeschosse und die getrennte Erschließung" width="2200" height="957" loading="lazy">
+        </a>
+        <figcaption class="caption">Nutzungen und Erschließung</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/literaturhochhaus-lageplan.webp" target="_blank" rel="noopener" aria-label="Lage am Mainufer vergrößern (neuer Tab)">
+          <img src="../assets/bilder/literaturhochhaus-lageplan.webp" alt="Lageplan mit Schwesternhochhaus, Literaturhaus, Hospital und Mainufer" width="2100" height="993" loading="lazy">
+        </a>
+        <figcaption class="caption">Lage am Mainufer</figcaption>
+      </figure>
+        </div>
       </div>
     </section>
     <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
-      <h2 id="plan-titel" class="section-title">Pläne &amp; Zeichnungen</h2>
-      <div class="plan-gallery">
-        <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/literaturhochhaus-bibliothek.webp" target="_blank" rel="noopener" aria-label="Bibliotheksgeschoss vergrößern (neuer Tab)">
-          <img src="../assets/bilder/literaturhochhaus-bibliothek.webp" alt="Grundriss eines Bibliotheksgeschosses mit zentralem Erschließungskern" width="1395" height="994" loading="lazy">
+      <h2 id="plan-titel" class="section-title">Vom Mainufer zum Dachgarten</h2>
+      <div class="project-pairs">
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/literaturhochhaus-ufer.webp" alt="Schwarz-weiße Entwurfsperspektive vom Mainufer mit der neuen oberen Gebäudekrone" width="989" height="1799" loading="lazy">
+        <figcaption class="caption">Blick vom Mainufer auf das Literaturhochhaus</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/literaturhochhaus-treppenschnitt.webp" target="_blank" rel="noopener" aria-label="Schnitt durch die Treppenkerne vergrößern (neuer Tab)">
+          <img src="../assets/bilder/literaturhochhaus-treppenschnitt.webp" alt="Schnitt durch das Hochhaus mit den getrennten Treppenkernen für Wohnen und öffentliche Bereiche" width="1543" height="2410" loading="lazy">
+        </a>
+        <figcaption class="caption">Schnitt durch die Treppenkerne</figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="project-pair">
+        <figure>
+        <img src="../assets/bilder/literaturhochhaus-dachgarten-perspektive.webp" alt="Blick vom begrünten Dachgarten über Frankfurt mit Sitzgelegenheiten und gerahmter Skyline" width="1950" height="1529" loading="lazy">
+        <figcaption class="caption">Blick aus dem Dachgarten</figcaption>
+      </figure>
+        <div class="project-pair-plans">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/literaturhochhaus-perspektivschnitt.webp" target="_blank" rel="noopener" aria-label="Perspektivschnitt der oberen Geschosse vergrößern (neuer Tab)">
+          <img src="../assets/bilder/literaturhochhaus-perspektivschnitt.webp" alt="Perspektivschnitt durch den Dachgarten, den Lesesaal und die Bibliothek über den bestehenden Wohngeschossen" width="2399" height="2097" loading="lazy">
+        </a>
+        <figcaption class="caption">Perspektivschnitt der oberen Geschosse</figcaption>
+      </figure>
+        </div>
+      </div>
+      </div>
+      <section class="project-additional">
+        <h3 class="project-additional-title">Weitere Darstellungen</h3>
+        <div class="plan-gallery">
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/literaturhochhaus-erdgeschoss.webp" target="_blank" rel="noopener" aria-label="Erdgeschoss und Eingang vergrößern (neuer Tab)">
+          <img src="../assets/bilder/literaturhochhaus-erdgeschoss.webp" alt="Erdgeschossgrundriss mit den Erschließungskernen und dem öffentlichen Eingang" width="1700" height="1180" loading="lazy">
+        </a>
+        <figcaption class="caption">Erdgeschoss und Eingang</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/literaturhochhaus-regelgeschoss.webp" target="_blank" rel="noopener" aria-label="Regelgeschoss Wohnen vergrößern (neuer Tab)">
+          <img src="../assets/bilder/literaturhochhaus-regelgeschoss.webp" alt="Grundriss des dritten Obergeschosses mit Wohnungen und zwei Treppenkernen" width="1850" height="1175" loading="lazy">
+        </a>
+        <figcaption class="caption">Regelgeschoss Wohnen</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/literaturhochhaus-bibliothek-final.webp" target="_blank" rel="noopener" aria-label="Bibliotheksgeschoss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/literaturhochhaus-bibliothek-final.webp" alt="Grundriss eines Bibliotheksgeschosses mit Regalen, Leseplätzen und runder Treppe" width="1749" height="1190" loading="lazy">
         </a>
         <figcaption class="caption">Bibliotheksgeschoss</figcaption>
+      </figure>
+          <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/literaturhochhaus-dachgarten.webp" target="_blank" rel="noopener" aria-label="Dachgarten vergrößern (neuer Tab)">
+          <img src="../assets/bilder/literaturhochhaus-dachgarten.webp" alt="Grundriss des Dachgartens mit Bepflanzung, Sitzplätzen und den beiden Treppenkernen" width="1749" height="1190" loading="lazy">
+        </a>
+        <figcaption class="caption">Dachgarten</figcaption>
+      </figure>
+        </div>
+      </section>
+    </section>
+    <section class="project-chapter" id="modellfotos" aria-labelledby="modellfotos-titel">
+      <h2 id="modellfotos-titel" class="section-title">Modellfotos</h2>
+      <div class="project-models">
+        <figure>
+        <img src="../assets/bilder/literaturhochhaus-modell.webp" alt="Modellfoto der geöffneten oberen Geschosse und des Dachgartens über dem bestehenden Wohnturm" width="1599" height="1410" loading="lazy">
+        <figcaption class="caption">Modell der oberen Geschosse</figcaption>
       </figure>
       </div>
     </section>

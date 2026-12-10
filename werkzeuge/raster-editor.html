@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raster und Bildausschnitt · Portfolio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/editor.js"></script>
+  <style>
+    body { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 100dvh; }
+    .editor-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; padding: 1.15rem clamp(1rem, 3vw, 2rem); border-bottom: 1px solid var(--rule); }
+    .editor-header h1 { font-size: clamp(1.45rem, 3vw, 2.15rem); font-weight: 600; letter-spacing: -.04em; }
+    .editor { display: grid; grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr); height: calc(100dvh - 5rem); }
+    .werkzeuge { overflow: auto; padding: 1.25rem clamp(1rem, 2.3vw, 1.8rem); border-right: 1px solid var(--rule); }
+    .werkzeuge label { display: block; }
+    .werkzeuge [hidden] { display: none !important; }
+    .werkzeuge :is(select, input[type="number"]) { display: block; width: 100%; margin-top: .3rem; padding: .48rem .55rem; background: #fff; }
+    .werkzeuge > * + * { margin-top: 1.25rem; }
+    .werkzeuge fieldset { display: grid; gap: .75rem; min-width: 0; margin-inline: 0; padding: .85rem 0 0; border: 0; border-top: 1px solid var(--rule); }
+    .werkzeuge legend { margin-bottom: .15rem; padding: 0 .45rem 0 0; font-weight: 600; }
+    .wert { display: flex; justify-content: space-between; gap: .75rem; }
+    .massfelder, .schalter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+    .moduswahl { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .moduswahl button { flex: 1 1 5rem; }
+    .moduswahl [aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .schalter { align-items: start; font-size: .9rem; }
+    .schalter label { min-height: 1.65rem; }
+    input[type="range"] { display: block; width: 100%; margin: .25rem 0 0; accent-color: var(--accent); }
+    input[type="checkbox"] { accent-color: var(--accent); }
+    button, select, input[type="number"] { font: inherit; color: inherit; border: 1px solid var(--rule); }
+    button { min-height: 2.75rem; padding-inline: .75rem; background: #fff; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    [type="submit"] { background: var(--ink); color: #fff; }
+    .aktionen { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .vorschau { display: flex; min-width: 0; min-height: 0; overflow: auto; background: var(--tint); }
+    iframe { display: block; width: 100%; height: 100%; margin-inline: auto; border: 0; background: #fff; }
+    iframe:not(.handysicht) { min-width: 784px; }
+    iframe.handysicht { max-width: 390px; box-shadow: 0 0 0 1px var(--rule); }
+    [role="status"] { min-height: 2.8rem; }
+    @media (max-width: 55rem) {
+      .editor { grid-template-columns: 1fr; height: auto; }
+      .werkzeuge { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .vorschau { height: 80dvh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="editor-header">
+    <h1>Raster und Bildausschnitt</h1>
+    <a id="projektseite" class="access-link" href="/projekte/kulturgarage.html" target="_blank" rel="noopener">Projektseite öffnen ↗</a>
+  </header>
+  <main class="editor">
+    <form class="werkzeuge" id="einstellen">
+      <label>Projekt<select name="projekt" id="projektwahl"></select></label>
+      <div class="schalter">
+        <label><input id="raster" type="checkbox" checked> Rasterlinien</label>
+        <label><input id="einrasten" type="checkbox" checked> Einrasten</label>
+        <label><input id="handy" type="checkbox"> Handyansicht</label>
+      </div>
+      <label>Darstellung<select name="darstellung" id="bildwahl"></select></label>
+      <div class="moduswahl" id="moduswahl" role="group" aria-label="In der Vorschau bearbeiten">
+        <button type="button" data-modus="rahmen" aria-pressed="true">Rahmen</button>
+        <button type="button" data-modus="bild" aria-pressed="false">Bild</button>
+      </div>
+      <fieldset id="position" disabled>
+        <legend>Position und Reihenfolge</legend>
+        <div class="massfelder">
+          <label>Startspalte<input id="startspalte" type="number" min="1" max="12" step="1"></label>
+          <label>Spaltenbreite<input id="spaltenbreite" type="number" min="1" max="12" step="1"></label>
+        </div>
+        <button id="position-zuruecksetzen" type="button" disabled>Automatische Position</button>
+        <label><span id="folge-label">Reihenfolge</span><select id="reihenfolge"></select></label>
+        <label id="paarfolge-zeile" hidden>Reihenfolge im Paar<select id="paarreihenfolge"></select></label>
+        <p id="positionshilfe" class="small">Ziehe die blaue Lasche oben, um das Feld im Raster zu versetzen.</p>
+      </fieldset>
+      <fieldset id="rahmen" disabled>
+        <legend>Bildrahmen</legend>
+        <div class="massfelder">
+          <label>Breite (px)<input id="rahmen-breite" type="number" step="1" min="1"></label>
+          <label>Höhe (px)<input id="rahmen-hoehe" type="number" step="1" min="1"></label>
+        </div>
+        <label><input id="auto-hoehe" type="checkbox" checked> Automatische Höhe</label>
+        <p class="small" id="rahmen-hilfe">Ziehe links oder rechts für die Breite und oben oder unten für die Höhe. Die blaue Lasche in der Mitte verschiebt das Feld.</p>
+      </fieldset>
+      <fieldset id="ausschnitt" disabled hidden>
+        <legend>Bild im Rahmen</legend>
+        <label>Bildgröße (%)<input id="bildGroesse" type="number" min="25" max="300" step="1" value="100"></label>
+        <div class="massfelder">
+          <label>Versatz X (%)<input id="bildX" type="number" min="-50" max="50" step="1" value="0"></label>
+          <label>Versatz Y (%)<input id="bildY" type="number" min="-50" max="50" step="1" value="0"></label>
+        </div>
+        <div class="massfelder">
+          <label>Ausschnittbreite (%)<input id="ausschnittBreite" type="number" min="10" max="100" step="1" value="100"></label>
+          <label>Ausschnitthöhe (%)<input id="ausschnittHoehe" type="number" min="10" max="100" step="1" value="100"></label>
+        </div>
+        <label><span class="wert">Ausschnitt horizontal <span data-wert aria-hidden="true">50 %</span></span><input id="horizontal" type="range" min="0" max="100" value="50"></label>
+        <label><span class="wert">Ausschnitt vertikal <span data-wert aria-hidden="true">50 %</span></span><input id="vertikal" type="range" min="0" max="100" value="50"></label>
+        <p class="small" id="bild-hilfe" hidden>Die orangefarbene Ecke ändert die Bildgröße. Durch Ziehen am Motiv verschiebst du es im festen Rahmen.</p>
+      </fieldset>
+      <div class="aktionen">
+        <button id="speichern" type="submit" disabled>Lokal speichern</button>
+        <button id="rueckgaengig" type="button" aria-keyshortcuts="Control+Z Meta+Z" title="Strg+Z" disabled>Rückgängig</button>
+        <button id="zuruecksetzen" type="button" disabled>Rahmen zurücksetzen</button>
+      </div>
+      <p class="small" role="status" id="meldung">Wähle eine Darstellung in der Liste oder direkt in der Vorschau.</p>
+    </form>
+    <div class="vorschau"><iframe id="vorschau" title="Lokale Projektvorschau"></iframe></div>
+  </main>
+</body>
+</html>
