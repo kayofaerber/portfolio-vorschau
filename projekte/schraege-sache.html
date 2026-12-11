@@ -8,8 +8,9 @@
   <title>Schräge Sache · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../projektdetail.css">
+  <link rel="stylesheet" href="../assets/raster-anpassungen.css">
   <script src="../menue.js" defer></script>
-  <script src="../konzeptgalerie.js" defer></script>
+  <script src="../raster-layout.js" defer></script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -24,7 +25,7 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="project-page shell project-presentation">
+  <main id="inhalt" class="project-page shell project-presentation project-page-grid project-original-media" data-raster-projekt="schraege-sache">
     <div class="project-opening">
       <header class="project-header heading-block">
         <a class="access-link" href="../projekte.html">Projektübersicht</a>
@@ -79,26 +80,19 @@
         <div><h4>Ein Quartier an der Schnittstelle</h4><p>Unterschiedliche Stadtstrukturen treffen in Giesing aufeinander. Die Studie setzt an ihren Übergängen an.</p></div>
         <div><h4>Eine Diagonale als Verbindung</h4><p>Der neue Weg bindet Höfe, Grünflächen und öffentliche Plätze an das vorhandene Wegenetz an.</p></div>
       </div>
-      <div class="concept-slider">
-        <div class="concept-slider-controls" hidden>
-          <output aria-label="Aktuelle Darstellung">1 / 2</output>
-          <button type="button" class="concept-prev" aria-label="Vorherige Darstellung" aria-controls="konzept-reihe">←</button>
-          <button type="button" class="concept-next" aria-label="Nächste Darstellung" aria-controls="konzept-reihe">→</button>
-        </div>
-        <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
-          <figure class="plan-figure">
+      <div class="concept-grid">
+        <figure class="plan-figure">
         <a class="plan-preview" href="../assets/bilder/schraege-sache-schwarzplan.webp" target="_blank" rel="noopener" aria-label="Das Entwurfsgebiet in Giesing vergrößern (neuer Tab)">
           <img src="../assets/bilder/schraege-sache-schwarzplan.webp" alt="Schwarzplan mit dem hervorgehobenen Entwurfsgebiet in Giesing" width="1549" height="1495" loading="lazy">
         </a>
         <figcaption class="caption">Das Entwurfsgebiet in Giesing</figcaption>
       </figure>
-          <figure class="plan-figure">
+        <figure class="plan-figure">
         <a class="plan-preview" href="../assets/bilder/schraege-sache-diagonale.webp" target="_blank" rel="noopener" aria-label="Die diagonale Fuß- und Radverbindung vergrößern (neuer Tab)">
           <img src="../assets/bilder/schraege-sache-diagonale.webp" alt="Rote Weglinie zwischen zwei Anschlusspunkten quer über das Entwurfsgebiet" width="1100" height="777" loading="lazy">
         </a>
         <figcaption class="caption">Die diagonale Fuß- und Radverbindung</figcaption>
       </figure>
-        </div>
       </div>
     </section>
     <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
@@ -116,14 +110,16 @@
         </a>
         <figcaption class="caption">Lageplan mit Erdgeschossen</figcaption>
       </figure>
+        </div>
+      </div>
+        <div class="project-wide-plans">
           <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/schraege-sache-schnitt.webp" target="_blank" rel="noopener" aria-label="Schnitt Nord–Süd vergrößern (neuer Tab)">
+        <a class="plan-preview plan-preview-headroom" href="../assets/bilder/schraege-sache-schnitt.webp" target="_blank" rel="noopener" aria-label="Schnitt Nord–Süd vergrößern (neuer Tab)">
           <img src="../assets/bilder/schraege-sache-schnitt.webp" alt="Schnitt vom bestehenden Wohngebiet über den Park bis zu den Neubauten an der Ständlerstraße" width="2150" height="452" loading="lazy">
         </a>
         <figcaption class="caption">Schnitt Nord–Süd</figcaption>
       </figure>
         </div>
-      </div>
       </div>
     </section>
     <section class="project-chapter" id="modellfotos" aria-labelledby="modellfotos-titel">

@@ -13,6 +13,8 @@ const sendlingerNutzungspaar = { datei: 'sendlinger-visualisierung.webp', breite
 export const projekte = [
   {
     id: 'l25',
+    spaltenraster: true,
+    originalformate: true,
     titel: 'L25',
     untertitel: 'Bauen mit Hanf, Holz und Lehm',
     art: 'Masterthesis',
@@ -91,17 +93,17 @@ export const projekte = [
         {
           zustand: 'Struktur',
           bild: { datei: 'kulturgarage-struktur.webp', breite: 1600, hoehe: 941, alt: 'Innenperspektive der unmöblierten Halle mit ovaler Mitte, Stützen und gestaffelten Ebenen', beschriftung: 'Gemeinsame Raumstruktur' },
-          plaene: [{ datei: 'kulturgarage-ug-struktur.webp', breite: 2400, hoehe: 1291, alt: 'Untergeschoss ohne Nutzungseinbauten mit Tragwerksraster und ovaler Hallenmitte', beschriftung: 'Untergeschoss · Struktur' }],
+          plaene: [{ datei: 'kulturgarage-ug-struktur.webp', breite: 2550, hoehe: 1500, alt: 'Untergeschoss ohne Nutzungseinbauten mit Tragwerksraster und ovaler Hallenmitte', beschriftung: 'Untergeschoss · Struktur', massstab: true }],
         },
         {
           zustand: 'Garage',
           bild: { datei: 'kulturgarage-garage.webp', breite: 1440, hoehe: 847, alt: 'Innenperspektive der Parkgarage mit Fahrzeugen auf roten Stahlplattformen', beschriftung: 'Nutzung als Parkgarage' },
-          plaene: [{ datei: 'kulturgarage-ug-garage.webp', breite: 2400, hoehe: 1291, alt: 'Untergeschoss als Parkgarage mit Fahrspur und Stellplätzen in der ovalen Halle', beschriftung: 'Untergeschoss · Parkgarage' }],
+          plaene: [{ datei: 'kulturgarage-ug-garage.webp', breite: 2550, hoehe: 1500, alt: 'Untergeschoss als Parkgarage mit Fahrspur und Stellplätzen in der ovalen Halle', beschriftung: 'Untergeschoss · Parkgarage', massstab: true }],
         },
         {
           zustand: 'Konzerthalle',
           bild: { datei: 'kulturgarage.webp', breite: 1650, hoehe: 971, alt: 'Innenperspektive der Konzerthalle mit Bühne, Flügel und umlaufenden roten Rängen', beschriftung: 'Nutzung als Konzerthalle' },
-          plaene: [{ datei: 'kulturgarage-ug-konzert.webp', breite: 2400, hoehe: 1291, alt: 'Untergeschoss als Konzerthalle mit Bühne und Sitzreihen in der ovalen Halle', beschriftung: 'Untergeschoss · Konzerthalle' }],
+          plaene: [{ datei: 'kulturgarage-ug-konzert.webp', breite: 2550, hoehe: 1500, alt: 'Untergeschoss als Konzerthalle mit Bühne und Sitzreihen in der ovalen Halle', beschriftung: 'Untergeschoss · Konzerthalle', massstab: true }],
         },
       ],
       weiterePlaeneOffen: true,
@@ -118,6 +120,8 @@ export const projekte = [
   },
   {
     id: 'sendlinger-blocks',
+    spaltenraster: true,
+    originalformate: true,
     titel: 'Sendlinger Blocks',
     untertitel: 'Städtebauliche Studie aus Transformative Stadt',
     art: 'Städtebau',
@@ -146,9 +150,11 @@ export const projekte = [
         bild: sendlingerNutzungspaar,
         plaene: [
           { datei: 'sendlinger-erdgeschoss.webp', breite: 1700, hoehe: 922, alt: 'Erdgeschoss mit Hockeyfeld und gelb hervorgehobenen Nutzungsflächen', beschriftung: 'Erdgeschoss der beiden Blöcke' },
-          { datei: 'sendlinger-schnitt.webp', breite: 1950, hoehe: 377, alt: 'Schnitt durch die Blöcke mit gelb markierter Halle und Wohnungen darüber', beschriftung: 'Schnitt durch beide Blöcke' },
         ],
       }],
+      leitplaene: [
+        { datei: 'sendlinger-schnitt.webp', breite: 1950, hoehe: 377, alt: 'Schnitt durch die Blöcke mit gelb markierter Halle und Wohnungen darüber', beschriftung: 'Schnitt durch beide Blöcke', kopfraum: true },
+      ],
       weiterePlaeneOffen: true,
       weiterePlaene: [{ datei: 'sendlinger-regelgeschoss.webp', breite: 1550, hoehe: 769, alt: 'Regelgeschoss mit Wohnungen und Erschließung um die Innenhöfe', beschriftung: 'Regelgeschoss' }],
     },
@@ -215,6 +221,8 @@ export const projekte = [
     hochschule: 'Technische Universität München',
     gruppe: 'Entwurfsstudien',
     team: 'mit Jannes Scherzer',
+    spaltenraster: true,
+    konzeptkarussell: true,
     text: 'Auf dem ehemaligen Brauereiareal in Fridolfing verbinden gereihte Parzellen Wohnen und handwerkliches Arbeiten. Die Silostraße führt zu den Werkstätten. Eine Gemeinschaftshalle neben dem alten Bräustadl öffnet das Areal zum Dorf.',
     vertiefung: [
       'Die Werkstatt wird von der Silostraße beliefert und lässt sich im Sommer nach draußen erweitern. Auf der Gartenseite bündelt ein Einbau Küche und Bad. Darüber liegt die Schlafgalerie.',
@@ -262,6 +270,8 @@ export const projekte = [
   },
   {
     id: 'literaturhochhaus',
+    spaltenraster: true,
+    originalformate: true,
     titel: 'Literaturhochhaus',
     untertitel: 'Eine öffentliche Bibliothek über Frankfurt',
     art: 'Entwurf im Bestand',
@@ -356,6 +366,8 @@ export const projekte = [
   },
   {
     id: 'az-all',
+    spaltenraster: true,
+    originalformate: true,
     titel: 'A.Z. ALL',
     untertitel: 'Architekturzeichensaal für alle',
     art: 'Ausführungsplanung',
@@ -392,6 +404,8 @@ export const projekte = [
   },
   {
     id: 'schraege-sache',
+    spaltenraster: true,
+    originalformate: true,
     titel: 'Schräge Sache',
     untertitel: 'Cut up City',
     art: 'Städtebau',
@@ -419,14 +433,18 @@ export const projekte = [
         bild: { datei: 'schraege-sache-axo.webp', breite: 776, hoehe: 422, alt: 'Vogelperspektive auf Neubauten, Quartierspark und die angrenzende Bebauung', beschriftung: 'Blick über das Quartier' },
         plaene: [
           { datei: 'schraege-sache-erdgeschoss.webp', breite: 2349, hoehe: 1615, alt: 'Erdgeschoss im Quartier mit Park, öffentlichem Platz, Höfen und diagonaler Passage', beschriftung: 'Lageplan mit Erdgeschossen' },
-          { datei: 'schraege-sache-schnitt.webp', breite: 2150, hoehe: 452, alt: 'Schnitt vom bestehenden Wohngebiet über den Park bis zu den Neubauten an der Ständlerstraße', beschriftung: 'Schnitt Nord–Süd' },
         ],
       }],
+      leitplaene: [
+        { datei: 'schraege-sache-schnitt.webp', breite: 2150, hoehe: 452, alt: 'Schnitt vom bestehenden Wohngebiet über den Park bis zu den Neubauten an der Ständlerstraße', beschriftung: 'Schnitt Nord–Süd', kopfraum: true },
+      ],
       modellfotos: [{ datei: 'schraege-sache-modell.webp', breite: 1649, hoehe: 1103, alt: 'Modellfoto mit dunklen Neubauten, hellen Bestandsgebäuden und Baumreihen entlang der Wege', beschriftung: 'Das Quartier im Modell' }],
     },
   },
   {
     id: 'grande-tour',
+    spaltenraster: true,
+    originalformate: true,
     titel: 'Grande Tour',
     untertitel: 'Zeichenreise in Umbrien',
     art: 'Zeichenstudie',
@@ -450,6 +468,9 @@ export const projekte = [
   },
   {
     id: 'faltstern',
+    spaltenraster: true,
+    originalformate: true,
+    konzeptkarussell: true,
     titel: 'Faltstern',
     untertitel: 'Materialstudie mit transparentem Papier',
     art: 'Materialstudie',

@@ -21,6 +21,8 @@ on:
           - schraege-sache
           - grande-tour
           - faltstern
+          - mehrfamilienhaus-hoefa
+          - neuherbergstrasse
       sichtbarkeit:
         description: Sichtbarkeit auf der Website
         type: choice

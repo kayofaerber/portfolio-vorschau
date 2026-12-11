@@ -8,8 +8,9 @@
   <title>Literaturhochhaus · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../projektdetail.css">
+  <link rel="stylesheet" href="../assets/raster-anpassungen.css">
   <script src="../menue.js" defer></script>
-  <script src="../konzeptgalerie.js" defer></script>
+  <script src="../raster-layout.js" defer></script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -24,7 +25,7 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="project-page shell project-presentation literaturhochhaus-project">
+  <main id="inhalt" class="project-page shell project-presentation project-page-grid project-original-media literaturhochhaus-project" data-raster-projekt="literaturhochhaus">
     <div class="project-opening">
       <header class="project-header heading-block">
         <a class="access-link" href="../projekte.html">Projektübersicht</a>
@@ -80,26 +81,19 @@
         <div><h4>Das Hochhaus weiterbauen</h4><p>Der Entwurf nutzt die lange leerstehenden oberen Etagen für die Bibliothek und ergänzt den Turm um Lesesaal und Dachgarten.</p></div>
         <div><h4>Getrennte Wege im selben Haus</h4><p>Besucherinnen und Besucher gelangen vom öffentlichen Eingang nach oben. Die Wohngeschosse behalten ihre eigene Erschließung.</p></div>
       </div>
-      <div class="concept-slider">
-        <div class="concept-slider-controls" hidden>
-          <output aria-label="Aktuelle Darstellung">1 / 2</output>
-          <button type="button" class="concept-prev" aria-label="Vorherige Darstellung" aria-controls="konzept-reihe">←</button>
-          <button type="button" class="concept-next" aria-label="Nächste Darstellung" aria-controls="konzept-reihe">→</button>
-        </div>
-        <div id="konzept-reihe" class="concept-slider-track" role="region" aria-label="Konzeptzeichnungen" tabindex="0">
-          <figure class="plan-figure">
+      <div class="concept-grid">
+        <figure class="plan-figure">
         <a class="plan-preview" href="../assets/bilder/literaturhochhaus-konzept.webp" target="_blank" rel="noopener" aria-label="Nutzungen und Erschließung vergrößern (neuer Tab)">
           <img src="../assets/bilder/literaturhochhaus-konzept.webp" alt="Drei Axonometrien zeigen die öffentlichen Nutzungen, die bestehenden Wohngeschosse und die getrennte Erschließung" width="2200" height="957" loading="lazy">
         </a>
         <figcaption class="caption">Nutzungen und Erschließung</figcaption>
       </figure>
-          <figure class="plan-figure">
+        <figure class="plan-figure">
         <a class="plan-preview" href="../assets/bilder/literaturhochhaus-lageplan.webp" target="_blank" rel="noopener" aria-label="Lage am Mainufer vergrößern (neuer Tab)">
           <img src="../assets/bilder/literaturhochhaus-lageplan.webp" alt="Lageplan mit Schwesternhochhaus, Literaturhaus, Hospital und Mainufer" width="2100" height="993" loading="lazy">
         </a>
         <figcaption class="caption">Lage am Mainufer</figcaption>
       </figure>
-        </div>
       </div>
     </section>
     <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">

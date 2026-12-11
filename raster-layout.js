@@ -89,6 +89,9 @@
       const spalten = spaltenzahl(bild, 'spalten');
       const aktiv = breiteAnsicht.matches && start > 0 && spalten > 0;
       rand.style.gridColumn = aktiv ? `${start} / span ${spalten}` : '';
+      if (rand.matches('.stadl-project .project-pair > figure')) {
+        rand.parentElement.style.setProperty('--paar-bild-spalten', aktiv ? spalten : '');
+      }
     }
     abstaendeOben();
   }

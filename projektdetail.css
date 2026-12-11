@@ -55,11 +55,6 @@
   .concept-slider-track:not(:has(> :nth-child(4))) { overflow: visible; scroll-snap-type: none; }
   .concept-slider-track:not(:has(> :nth-child(4)))::after { content: none; }
   .concept-slider-track:not(:has(> :nth-child(4))) > figure { flex: 0 1 auto; }
-  .stadl-project .concept-slider-track { align-items: stretch; }
-  .stadl-project .concept-slider-track > figure { display: grid; grid-template-rows: 1fr auto; flex: 1.1 1 0; }
-  .stadl-project .concept-slider-track > figure:nth-child(2) { flex-grow: 1.2; }
-  .stadl-project .concept-slider-track > figure:last-child { flex-grow: .55; }
-  .stadl-project .concept-slider-track .plan-preview { align-content: center; }
 }
 .plan-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.35rem; align-items: start; }
 .plan-preview { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; cursor: zoom-in; }
@@ -84,7 +79,7 @@
 .project-pair-controls input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
 .project-pairs-switchable .project-pair[hidden] { display: none; }
 .project-pairs-switchable .project-pair img { width: 100%; height: auto; max-height: none; aspect-ratio: 1.7; object-fit: contain; }
-.project-pairs-switchable .project-pair-plans > figure:only-child .plan-preview { max-width: none; background: #f1f0f0; }
+.project-pairs-switchable .project-pair-plans > figure:only-child .plan-preview { max-width: none; background: var(--plan-background, #f1f0f0); }
 .project-additional { margin-top: var(--chapter-gap); border-top: 1px solid var(--rule); }
 .project-additional :is(summary, .project-additional-title) { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; padding-block: .6rem; font-size: 1rem; font-weight: 500; }
 .project-additional summary { list-style: none; cursor: pointer; }
@@ -95,7 +90,6 @@
 .project-additional .plan-preview img { max-width: min(100%, 20rem); max-height: 15rem; }
 .plan-gallery .plan-figure-wide { grid-column: 1 / -1; }
 .project-additional .plan-figure-wide .plan-preview img { width: 100%; max-width: 100%; max-height: none; }
-.stadl-project .project-additional .plan-gallery { max-width: 78rem; row-gap: clamp(1.6rem, 3.2vw, 2.75rem); }
 .project-models { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.35rem; }
 .image-slot { display: grid; place-items: center; min-height: 8rem; padding: 1rem; border: 1px solid var(--rule); background: var(--tint); text-align: center; }
 .image-slot-cover { width: 100%; aspect-ratio: 2.8; max-height: 22rem; }
@@ -121,16 +115,7 @@
   .project-pairs-switchable .project-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   section.project-additional .plan-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .project-pairs-compact + .project-additional .plan-figure { display: grid; grid-template-rows: 1fr auto; align-self: stretch; }
-  :is(.stadl-project, .literaturhochhaus-project) .project-additional .plan-figure { display: grid; grid-template-rows: 1fr auto; align-self: stretch; }
-  .literaturhochhaus-project .project-pair:first-child { width: min(100%, 62rem); margin-inline: auto; }
-  .literaturhochhaus-project .project-pair > figure > img { align-self: center; }
-  .literaturhochhaus-project .project-pair-plans > figure:only-child .plan-preview { max-width: none; align-self: center; justify-items: center; }
-  .literaturhochhaus-project .project-pair-plans img { max-height: 34rem; }
-  .literaturhochhaus-project .project-additional .plan-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 64rem) {
-  .literaturhochhaus-project .project-additional .plan-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 78rem; }
+  .stadl-project .project-additional .plan-figure { display: grid; grid-template-rows: 1fr auto; align-self: stretch; }
 }
 
 @media (max-width: 34rem) {
@@ -167,7 +152,8 @@
   aspect-ratio: 1.7;
   object-fit: contain;
 }
-[data-raster-projekt='kulturgarage'] :is(.project-pair-plans .plan-preview, .project-additional .plan-preview:has(> img[src$='/kulturgarage-erdgeschoss.webp'])) {
+[data-raster-projekt='kulturgarage'] .project-pair-plans { --plan-background: #efefef; }
+[data-raster-projekt='kulturgarage'] .project-additional .plan-preview:has(> img[src$='/kulturgarage-erdgeschoss.webp']) {
   background: #f1f0f0;
 }
 .project-page-grid .project-pair > figure .caption,
@@ -186,6 +172,7 @@
   object-position: left bottom;
 }
 .pinakothek-project { --plan-headroom: clamp(.85rem, 2.45vw, 2.4rem); }
+.literaturhochhaus-project .project-header .display-title { font-size: clamp(2rem, 9.25vw, 3.35rem); }
 
 @media (min-width: 49rem) {
   .project-page-grid { --project-columns: 12; }
@@ -224,6 +211,80 @@
   .pinakothek-project .project-additional .plan-gallery > figure:not(.plan-figure-wide) { grid-column: span 5; }
   .pinakothek-project .project-additional .plan-gallery > .plan-figure-massstab:not(.plan-figure-wide) { grid-column: 6 / -1; }
   .pinakothek-project .project-additional .plan-preview img { aspect-ratio: 1.7; }
+
+  .stadl-project .concept-slider-track { align-items: stretch; }
+  .stadl-project .concept-slider-track > figure:first-child { grid-column: span 5; }
+  .stadl-project .concept-slider-track > figure:last-child { grid-column: span 3; }
+  .stadl-project.project-page-grid .concept-slider-track > figure {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .stadl-project .concept-slider-track .plan-preview { align-content: center; }
+  .stadl-project .concept-slider-track > figure:last-child img { max-height: clamp(12rem, 19vw, 18rem); }
+  .stadl-project .project-pairs { container-type: inline-size; }
+  .stadl-project .project-pair {
+    --project-pair-ratio: 1;
+    --bild-spalten: var(--paar-bild-spalten, 5);
+    --bild-breite: calc((100cqw - 11 * var(--project-gutter)) * var(--bild-spalten) / 12 + (var(--bild-spalten) - 1) * var(--project-gutter));
+    align-items: start;
+  }
+  .stadl-project .project-pair:has(> figure > img[src$="/stadl-manufakturen.webp"]) { --project-pair-ratio: 1.53; }
+  .stadl-project .project-pair-plans .plan-preview img {
+    height: calc(var(--bild-breite) / var(--project-pair-ratio));
+    max-height: none;
+  }
+  .stadl-project .project-additional .plan-gallery { grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr)); }
+  .stadl-project .project-additional .plan-preview img {
+    max-width: none;
+    aspect-ratio: 4 / 3;
+    object-position: center bottom;
+  }
+  .stadl-project .project-additional .plan-figure-wide .plan-preview img { aspect-ratio: auto; }
+  .stadl-project .project-models > figure { grid-column: span 6; }
+  .stadl-project .project-models img {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+    object-position: center;
+  }
+
+  .project-original-media .concept-steps { max-width: none; }
+  .project-original-media .project-pair { align-items: start; }
+  .project-page-grid.project-original-media :is(.project-main-image, .project-pair) img {
+    aspect-ratio: auto;
+    max-height: clamp(18rem, 37vw, 35rem);
+    object-fit: contain;
+    object-position: left top;
+  }
+  .project-original-media .concept-grid .plan-preview img {
+    aspect-ratio: 1.65;
+    object-position: left center;
+  }
+  .project-original-media .project-additional .plan-gallery {
+    grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr));
+  }
+  .project-original-media .project-additional .plan-preview img,
+  .project-original-media > .project-chapter > .plan-gallery .plan-preview img {
+    max-width: none;
+    aspect-ratio: var(--plan-gallery-ratio, 4 / 3);
+    object-position: left bottom;
+  }
+  .project-original-media > .project-chapter > .plan-gallery > figure,
+  .project-original-media .plan-gallery > figure:only-child { grid-column: span 6; }
+  .project-original-media .project-models > figure:only-child { grid-column: span 8; }
+  .project-original-media .project-models img {
+    aspect-ratio: auto;
+    max-height: min(65svh, 37rem);
+    object-position: left top;
+  }
+  [data-raster-projekt='az-all'] { --plan-gallery-ratio: 1; }
+  .literaturhochhaus-project .project-header .display-title { font-size: clamp(2rem, 4.1vw, 4.8rem); }
+  .project-original-media.literaturhochhaus-project .plan-gallery > figure { grid-column: span 6; }
+}
+
+@media (min-width: 64rem) {
+  .project-original-media.literaturhochhaus-project .plan-gallery > figure { grid-column: span 3; }
 }
 
 /* Gleich breite Exportfenster sichern den gemeinsamen Darstellungsmaßstab. */
