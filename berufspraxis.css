@@ -8,8 +8,12 @@
 .visibility-grid h2 { margin-bottom: .85rem; }
 .visibility-grid h2 .small { font-weight: 400; letter-spacing: normal; }
 .visibility-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
-.visibility-list a { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .15rem 1rem; padding-block: .7rem; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.visibility-list li { display: flex; justify-content: space-between; align-items: center; gap: .65rem; padding-block: .7rem; border-bottom: 1px solid var(--rule); }
+.visibility-list a { display: flex; flex-direction: column; gap: .15rem; text-decoration: none; }
 .visibility-list a:hover span:first-child { text-decoration: underline; }
+.visibility-list button { padding: .5rem .65rem; border: 1px solid var(--rule); color: inherit; background: var(--paper); font: inherit; font-size: .9rem; cursor: pointer; }
+.visibility-list button:hover { border-color: var(--ink); }
+.visibility-heading p + p { margin-top: .8rem; }
 
 @media (max-width: 43rem) {
   .visibility-grid { grid-template-columns: 1fr; }

@@ -1,0 +1,86 @@
+name: Projekte veröffentlichen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      projekt:
+        description: Projekt
+        type: choice
+        default: unveraendert
+        options:
+          - unveraendert
+          - l25
+          - kulturgarage
+          - sendlinger-blocks
+          - pinakothek
+          - stadl-manufakturen
+          - literaturhochhaus
+          - werk-01
+          - az-all
+          - schraege-sache
+          - grande-tour
+          - faltstern
+      sichtbarkeit:
+        description: Sichtbarkeit auf der Website
+        type: choice
+        default: ausblenden
+        options:
+          - einblenden
+          - ausblenden
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  veroeffentlichen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Sichtbarkeit einstellen
+        if: github.event_name == 'workflow_dispatch' && inputs.projekt != 'unveraendert'
+        env:
+          PROJEKT: ${{ inputs.projekt }}
+          SICHTBARKEIT: ${{ inputs.sichtbarkeit }}
+        run: |
+          node --input-type=module <<'JS'
+          import { sichtbarkeitLesen, sichtbarkeitSchreiben } from './werkzeuge/projektbestand.mjs';
+          const { PROJEKT, SICHTBARKEIT } = process.env;
+          const werte = await sichtbarkeitLesen();
+          if (!Object.hasOwn(werte, PROJEKT) || !['einblenden', 'ausblenden'].includes(SICHTBARKEIT)) {
+            throw new Error('Das Projekt oder die Sichtbarkeit ist ungültig.');
+          }
+          await sichtbarkeitSchreiben({ ...werte, [PROJEKT]: SICHTBARKEIT === 'einblenden' });
+          JS
+      - name: Öffentliche Seiten erzeugen
+        run: |
+          node werkzeuge/erstellen.mjs
+          node werkzeuge/pages-erstellen.mjs
+      - name: Sichtbarkeit speichern
+        if: github.event_name == 'workflow_dispatch' && inputs.projekt != 'unveraendert'
+        run: |
+          git add -A -- index.html projekte.html projekte werkzeuge/projektsichtbarkeit.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Projektsichtbarkeit aktualisieren'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v5
+        id: deployment

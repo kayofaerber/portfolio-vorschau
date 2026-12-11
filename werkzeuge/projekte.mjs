@@ -433,7 +433,7 @@ export const projekte = [
     jahr: '2019',
     ort: 'Perugia, Italien',
     hochschule: 'Technische Universität München',
-    gruppe: 'Entwurfsstudien',
+    gruppe: 'Modelle & Zeichnungen',
     text: 'Die Zeichnungen halten Räume, Gebäude und Geländesprünge in der Altstadt von Perugia fest.',
     vertiefung: ['In der Gasse bestimmen Fassaden und Stufen den Blick. Die Arkadenstudie hält die Wiederholung der Bögen und das Verhältnis zum Turm fest. Eine kleine Lageskizze ergänzt die Platzperspektive und zeigt, wie die Wege aufeinander treffen.'],
     konzept: [
@@ -455,7 +455,7 @@ export const projekte = [
     art: 'Materialstudie',
     jahr: '2018/19',
     hochschule: 'Technische Universität München',
-    gruppe: 'Entwurfsstudien',
+    gruppe: 'Modelle & Zeichnungen',
     team: 'mit Mudar Alsaid und Raphael Braham',
     text: 'Die Materialstudie untersucht, wie gefaltete und überlagerte Schichten aus transparentem Papier das Licht verändern.',
     vertiefung: ['Aus dem Papierband wird erst eine Schlaufe, dann ein Knoten und schließlich ein flaches Fünfeck. Sechzehn gefaltete Elemente bilden den räumlichen Stern. Wo sich die Teile überlagern, zeichnen sich die Schichten im Licht unterschiedlich deutlich ab.'],

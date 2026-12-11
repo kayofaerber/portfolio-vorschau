@@ -1,30 +1,10 @@
-import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
-import { kontakt, projekte as vorhandeneProjekte, startseite } from './projekte.mjs';
+import { mkdir, unlink, writeFile } from 'node:fs/promises';
+import { kontakt, startseite } from './projekte.mjs';
+import { projektbestand } from './projektbestand.mjs';
 import { projektgruppe, projektgruppen } from './projektgruppen.mjs';
 
 const website = new URL('../', import.meta.url);
-const projektordner = new URL('eigene-projekte/', import.meta.url);
-const projektdateien = await readdir(projektordner).catch((fehler) => {
-  if (fehler.code === 'ENOENT') return [];
-  throw fehler;
-});
-const eigeneProjekte = await Promise.all(projektdateien.filter((datei) => datei.endsWith('.json')).sort().map(async (datei) => {
-  const inhalt = await readFile(new URL(encodeURIComponent(datei), projektordner), 'utf8');
-  const projekt = JSON.parse(inhalt.replace(/^\uFEFF/, ''));
-  if (typeof projekt?.titel !== 'string' || !projekt.titel.trim() || typeof projekt.gruppe !== 'string' || !projekt.gruppe.trim()) {
-    throw new Error(`In werkzeuge/eigene-projekte/${datei} fehlen Titel oder Gruppe.`);
-  }
-  return { ...projekt, id: datei.slice(0, -5) };
-}));
-const projekte = [...vorhandeneProjekte, ...eigeneProjekte].map((projekt) => ({
-  ...projekt,
-  gruppe: projektgruppe(projekt.gruppe)?.titel ?? projekt.gruppe,
-}));
-for (const projekt of projekte) {
-  if (Object.hasOwn(projekt, 'sichtbar') && typeof projekt.sichtbar !== 'boolean') {
-    throw new Error(`Bei „${projekt.titel}“ muss sichtbar entweder true oder false sein.`);
-  }
-}
+const projekte = await projektbestand();
 const sichtbareProjekte = projekte.filter(istSichtbar);
 const entwuerfe = projekte.filter((projekt) => !istSichtbar(projekt));
 const name = 'Kayo A. Färber';
@@ -139,7 +119,7 @@ function archivliste(liste) {
       <ul class="archive">
         ${archivreihen(eintraege)}
       </ul>` : `
-      <p class="archive-empty small">${titel === 'Realisiert' ? 'Hier folgen realisierte Projekte.' : 'Hier folgen Entwurfsstudien.'}</p>`}
+      <p class="archive-empty small">Hier sind noch keine Projekte sichtbar.</p>`}
     </section>`).join('\n    ');
   return `<nav class="archive-nav" aria-label="Projektbereiche">
       ${spruenge}
@@ -151,7 +131,13 @@ function sichtbarkeitsliste(id, titel, liste, leertext) {
   return `<section aria-labelledby="${id}">
         <h2 class="section-title" id="${id}">${titel} <span class="small">(${liste.length})</span></h2>${liste.length ? `
         <ul class="visibility-list">
-          ${liste.map((projekt) => `<li><a href="../${projektdatei(projekt)}"><span>${html(projekt.titel)}</span><span class="small">${html(projekt.gruppe)}</span></a></li>`).join('\n          ')}
+          ${liste.map((projekt) => `<li>
+            <a href="../${projektdatei(projekt)}"><span>${html(projekt.titel)}</span><span class="small">${html(projekt.gruppe)}</span></a>
+            <form method="post" action="./_uebersicht.html">
+              <input type="hidden" name="projekt" value="${projekt.id}">
+              <button type="submit" name="sichtbar" value="${!projekt.sichtbar}" aria-label="${html(projekt.titel)} ${projekt.sichtbar ? 'ausblenden' : 'einblenden'}">${projekt.sichtbar ? 'Ausblenden' : 'Einblenden'}</button>
+            </form>
+          </li>`).join('\n          ')}
         </ul>` : `
         <p class="archive-empty small">${leertext}</p>`}
       </section>`;
@@ -298,6 +284,7 @@ function projektseite(projekt) {
     'project-page shell',
     projekt.praesentation && 'project-presentation',
     projekt.spaltenraster && 'project-page-grid',
+    projekt.originalformate && 'project-original-media',
     projekt.id === 'pinakothek' && 'pinakothek-project',
     projekt.id === 'stadl-manufakturen' && 'stadl-project',
     projekt.id === 'literaturhochhaus' && 'literaturhochhaus-project',
@@ -354,9 +341,6 @@ function projektseite(projekt) {
 }
 
 const projekteNachId = new Map(projekte.map((projekt) => [projekt.id, projekt]));
-if (projekteNachId.size !== projekte.length || projekte.some(({ id }) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))) {
-  throw new Error('Jede Projekt-ID muss eindeutig sein und darf nur Kleinbuchstaben, Zahlen und Bindestriche enthalten.');
-}
 const ausgewaehlteProjekte = [startseite.titelbild, ...startseite.auswahl].map((id) => {
   const projekt = projekteNachId.get(id);
   if (!projekt || (istSichtbar(projekt) && !(projekt.vorschau ?? projekt.bild))) throw new Error(`Startseitenprojekt ohne Bild: ${id}`);
@@ -394,7 +378,8 @@ const archiv = layout({ titel: 'Projektübersicht', beschreibung: `Projektübers
 const sichtbarkeitsuebersicht = layout({ titel: 'Projektsichtbarkeit', beschreibung: 'Status der sichtbaren Projekte und lokalen Entwürfe', pfad: '../', styles: ['berufspraxis.css'], inhalt: `  <main id="inhalt" class="shell">
     <header class="heading-block visibility-heading">
       <h1 class="display-title">Projektsichtbarkeit</h1>
-      <p>Der Status gilt für Projektübersicht, Startseite und Detailseite. Klicke auf einen Projektnamen, um die jeweilige Seite zu öffnen.</p>
+      <p>Schalte Projekte für deine lokale Vorschau ein oder aus. Die Änderung gilt für Startseite, Übersicht und Detailseite.</p>
+      <p><a class="access-link" href="http://127.0.0.1:4177/entwuerfe/_uebersicht.html">Im lokalen Editor öffnen</a> · <a class="access-link" href="https://github.com/kayofaerber/portfolio-vorschau/actions/workflows/portfolio-pages.yml">Online-Sichtbarkeit auf GitHub ändern</a></p>
     </header>
     <div class="visibility-grid">
       ${sichtbarkeitsliste('sichtbar', 'Sichtbar', sichtbareProjekte, 'Keine sichtbaren Projekte.')}

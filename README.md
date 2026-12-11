@@ -24,10 +24,11 @@ Für eine Studie setze am Ende `Entwurfsstudien`. Der Befehl erzeugt für dieses
 
 ### Projekte ein- oder ausblenden
 
-- `"sichtbar": false` blendet das Projekt beim Erzeugen der Website gemeinsam aus der Projektübersicht, der Startseite und den sichtbaren Detailseiten aus. Die Seite bleibt als lokale Vorschau unter `entwuerfe/` erreichbar.
-- `"sichtbar": true` nimmt das Projekt beim nächsten Erzeugen unter **Entwurfsstudien** oder **Realisiert** auf. Bestehende Projekte ohne dieses Feld gelten als sichtbar.
+Starte `node werkzeuge/raster-editor.mjs` und öffne im Editor **Projektsichtbarkeit**. Dort siehst du alle lokalen Projekte mit Vorschau und den Schaltflächen **Einblenden** und **Ausblenden**. Die Option gilt für die Startseite, die Projektübersicht und die Adresse der Detailseite. Ausgeblendete Seiten bleiben lokal unter `entwuerfe/` erreichbar.
 
-Die lokale Statusübersicht `entwuerfe/_uebersicht.html` zeigt beide Listen und verlinkt jedes Projekt an seiner aktuellen Adresse. Setze den Wert in der Projektdatei und führe `node werkzeuge/erstellen.mjs` aus. Du kannst Codex auch bitten, das Projekt einzublenden und die Vorschau neu zu erzeugen.
+Für die veröffentlichte Website melde dich auf GitHub an und öffne [Projekte veröffentlichen](https://github.com/kayofaerber/portfolio-vorschau/actions/workflows/portfolio-pages.yml). Wähle **Run workflow**, das Projekt und **einblenden** oder **ausblenden**. Starte den Lauf und warte, bis er abgeschlossen ist. Die [Online-Statusliste](https://github.com/kayofaerber/portfolio-vorschau/blob/main/werkzeuge/projektsichtbarkeit.json) zeigt die gespeicherte Einstellung je Projekt.
+
+`werkzeuge/projektsichtbarkeit.json` hat Vorrang vor dem Wert `sichtbar` in der Projektdatei. Ohne Eintrag gilt die Einstellung im Projekt. Die automatisch erzeugte Website übernimmt nur sichtbare Seiten und die von ihnen verwendeten Dateien.
 
 ### Die Website als Ganzes bearbeiten
 
@@ -83,4 +84,4 @@ node werkzeuge/erstellen.mjs
 
 ## Für GitHub Pages
 
-Übernimm für GitHub Pages die erzeugten Seiten der sichtbaren Projekte und ihre Webdateien. Der Ordner `entwuerfe/` ist in `.gitignore` eingetragen. Halte auch die JSON-Dateien und Bilder unfertiger Projekte bei der Veröffentlichung lokal, da Dateien im öffentlichen GitHub-Repository direkt abrufbar sind. Die Quelldateien im Ordner `Grundlagen Projekte` liegen außerhalb der Website.
+GitHub Actions erzeugt und veröffentlicht die sichtbaren Seiten bei Änderungen auf `main`. Die Ordner `entwuerfe/` und `_site/` sind in `.gitignore` eingetragen. Halte die JSON-Dateien und Bilder unfertiger Projekte lokal, da Dateien im öffentlichen GitHub-Repository direkt abrufbar sind. Die Quelldateien im Ordner `Grundlagen Projekte` liegen außerhalb der Website.
