@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Die Masterthesis untersucht, wie sich Hanf, Holz und Lehm im städtischen Wohnungsbau einsetzen lassen. Der Entwurf für ein Wohnhaus an der Ligsalzstraße übersetzt die Materialstudien in eine konkrete Bauaufgabe.">
+  <meta name="description" content="Ein Wohnhaus für die Ligsalzstraße im Münchner Westend. Der Entwurf ergänzt die Häuserzeile und führt von einem öffentlichen Buchladen über den gemeinsamen Hof bis in die Wohnungen.">
   <meta name="theme-color" content="#ffffff">
   <title>L25 · Kayo A. Färber</title>
   <link rel="stylesheet" href="../styles.css">
@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../assets/raster-anpassungen.css">
   <script src="../menue.js" defer></script>
   <script src="../raster-layout.js" defer></script>
+  <script src="../projektblaetter.js" defer></script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -25,137 +26,199 @@
       </nav>
     </details>
   </header>
-  <main id="inhalt" class="project-page shell project-presentation project-page-grid project-original-media" data-raster-projekt="l25">
-    <div class="project-opening">
-      <header class="project-header heading-block">
+  <main id="inhalt" class="project-page shell project-page-grid project-leaf-page" data-raster-projekt="l25">
+    <nav class="project-leaf-nav" aria-label="L25 – Projektseiten">
+      <a href="./l25.html" aria-current="page">Entwurf</a>
+      <a href="./l25-konstruktion.html">Konstruktion</a>
+      <a href="./l25-materialrecherche.html">Materialrecherche</a>
+    </nav>
+    <header class="project-opening project-leaf-heading" id="beschreibung">
+      <div class="project-header heading-block">
         <a class="access-link" href="../projekte.html">Projektübersicht</a>
-        <h1 class="display-title">L25</h1>
+        <p class="leaf-project-name">L25 <span class="small">· Masterthesis 2026</span></p>
+        <h1 class="display-title">Entwurf</h1>
         <p class="project-subtitle">Bauen mit Hanf, Holz und Lehm</p>
-        <nav class="project-jumps" aria-label="Auf dieser Projektseite">
-          <a href="#bilder">Bilder</a>
-          <a href="#beschreibung">Beschreibung</a>
-          <a href="#konzept">Konzept</a>
-          <a href="#lageplaene">Lage</a>
-          <a href="#plaene">Pläne</a>
-          <a href="#abschluss">Materialversuch</a>
-        </nav>
-      </header>
-      <section class="project-visuals" id="bilder" aria-labelledby="visualisierungen">
-        <h2 id="visualisierungen" class="visual-heading small">Bilder &amp; Visualisierungen</h2>
+        <p class="leaf-intro">Ein Wohnhaus für die Ligsalzstraße im Münchner Westend. Der Entwurf ergänzt die Häuserzeile und führt von einem öffentlichen Buchladen über den gemeinsamen Hof bis in die Wohnungen.</p>
+      </div>
+      <div class="project-visuals" id="bilder">
         <figure class="project-main-image">
-        <img src="../assets/bilder/l25-strasse.webp" alt="Straßenperspektive des Wohnhauses L25 zwischen zwei Bestandsgebäuden" width="1093" height="1640" fetchpriority="high">
-        <figcaption class="caption">Straßenansicht, Entwurfsvisualisierung</figcaption>
+        <img src="../assets/bilder/l25-strasse.webp" alt="Straßenperspektive des neuen Wohnhauses zwischen den Nachbargebäuden" width="1093" height="1640" fetchpriority="high">
+        <figcaption class="caption">Das Wohnhaus an der Ligsalzstraße</figcaption>
       </figure>
-      </section>
-    </div>
-    <section class="project-info" id="beschreibung" aria-labelledby="zum-projekt">
-      <div class="project-copy">
-        <h2 id="zum-projekt" class="section-title">Projektbeschreibung</h2>
-        <details class="project-description">
-          <summary>
-            <span class="description-lead">Die Masterthesis untersucht, wie sich Hanf, Holz und Lehm im städtischen Wohnungsbau einsetzen lassen. Der Entwurf für ein Wohnhaus an der Ligsalzstraße übersetzt die Materialstudien in eine konkrete Bauaufgabe.</span>
-            <span class="description-toggle" aria-hidden="true"><span class="read-more">Mehr lesen</span><span class="read-less">Weniger lesen</span></span>
-          </summary>
-          <div class="description-extra">
-            <p>Im Erdgeschoss liegen Gewerbe und Gemeinschaftsräume, darüber die Wohnungen. Der Schnitt zeigt die Geschosse zwischen Straße und Hof. In der Konstruktion übernehmen der Kern aus Brettsperrholz, das Holztragwerk und die Gebäudehülle verschiedene Aufgaben. Ein Musterstück aus Hanfkalk ergänzt die gezeichneten Wanddetails.</p>
-          </div>
-        </details>
       </div>
-      <dl class="project-meta">
-        <div><dt>Art</dt><dd>Masterthesis</dd></div>
-        <div><dt>Jahr</dt><dd>2026</dd></div>
-        <div><dt>Ort</dt><dd>München</dd></div>
-        <div><dt>Hochschule</dt><dd>Technische Universität München</dd></div>
-      </dl>
-    </section>
-    <section class="project-chapter" id="konzept" aria-labelledby="konzept-titel">
-      <h2 id="konzept-titel" class="section-title">Idee &amp; Konzept</h2>
-      <section id="lageplaene" aria-labelledby="lageplaene-titel" class="concept-location">
-        <h3 id="lageplaene-titel" class="concept-subtitle">Lage &amp; Fragestellung</h3>
-        <p>Das Wohnhaus schließt eine Lücke in der Ligsalzstraße. Die Straßenfront setzt die Häuserzeile fort. Zum Hof öffnen sich das Erdgeschoss und die Balkone der Wohnungen.</p>
-      </section>
-      <h3 class="concept-subtitle concept-approach">Entwurfsansatz</h3>
-      <div class="concept-steps">
-        <div><h4>Material als Ausgangspunkt</h4><p>Hanf, Holz und Lehm werden daraufhin untersucht, welche Aufgaben sie im Bau übernehmen können.</p></div>
-        <div><h4>Vom Detail zum Stadthaus</h4><p>Die Materialstudien werden an einem konkreten Wohnhaus erprobt, vom Grundriss bis zum Fassadenaufbau.</p></div>
-      </div>
-      <div class="concept-grid">
+    </header>
+    <nav class="leaf-index" aria-label="Abschnitte auf dieser Seite">
+      <a href="#lageplaene">Westend</a>
+      <a href="#konzept">Straßenfassade</a>
+      <a href="#plaene">Erdgeschoss</a>
+      <a href="#hof">Hof</a>
+      <a href="#wohnen">Wohnungen</a>
+      <a href="#grundrisse">Grundrisse</a>
+      <a href="#schnitt">Schnitt</a>
+      <a href="#modellfotos">Modell</a>
+    </nav>
+    <section class="project-chapter leaf-section" id="lageplaene" aria-labelledby="lageplaene-titel">
+      <header class="leaf-section-intro">
+        <h2 class="section-title" id="lageplaene-titel">Eine Baulücke im Westend</h2>
+        <div class="leaf-section-copy">
+          <p>Die Ligsalzstraße liegt in einem dicht bebauten Blockrand. Das Grundstück grenzt im Süden an eine Brandwand. An seiner Nordseite bleibt Platz für die Durchfahrt und den Abstand zum Nachbarhaus.</p>
+          <p>Der Neubau übernimmt die Fassadenflucht und orientiert sich in seiner Tiefe am südlichen Nachbargebäude. Ein Teil des Grundstücks bleibt unbebaut und wird zum begrünten Hof.</p>
+        </div>
+      </header>
+      <div class="plan-gallery">
         <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/l25-nutzungen.webp" target="_blank" rel="noopener" aria-label="Nutzungsverteilung im Haus vergrößern (neuer Tab)">
-          <img src="../assets/bilder/l25-nutzungen.webp" alt="Drei Axonometrien markieren Wohnungen, Erschließung, Gemeinschaftsräume und Gewerbe nach Geschoss" width="1353" height="1549" loading="lazy">
+        <a class="plan-preview" href="../assets/bilder/l25-lage-westend.webp" target="_blank" rel="noopener" aria-label="Lage im Westend vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-lage-westend.webp" alt="Lageplan mit der Ligsalzstraße und den umliegenden Baublöcken" width="2028" height="1632" loading="lazy">
         </a>
-        <figcaption class="caption">Nutzungsverteilung im Haus</figcaption>
+        <figcaption class="caption">Lage im Westend</figcaption>
       </figure>
         <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/l25-konstruktion.webp" target="_blank" rel="noopener" aria-label="Aufbau des Tragwerks und der Hülle vergrößern (neuer Tab)">
-          <img src="../assets/bilder/l25-konstruktion.webp" alt="Vier Aufbauschritte vom Keller über Kern und Holztragwerk bis zur Gebäudehülle" width="1605" height="1650" loading="lazy">
+        <a class="plan-preview" href="../assets/bilder/l25-westend-axo.webp" target="_blank" rel="noopener" aria-label="Der Neubau im Blockrand vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-westend-axo.webp" alt="Axonometrie mit dem Wohnhaus in der Lücke zwischen den Nachbargebäuden" width="2250" height="1632" loading="lazy">
         </a>
-        <figcaption class="caption">Aufbau des Tragwerks und der Hülle</figcaption>
+        <figcaption class="caption">Der Neubau im Blockrand</figcaption>
       </figure>
       </div>
     </section>
-    <section class="project-chapter" id="plaene" aria-labelledby="plan-titel">
-      <h2 id="plan-titel" class="section-title">Von der Straße zum Hof</h2>
-      <div class="project-pairs project-pairs-compact">
-      <div class="project-pair">
-        <figure>
-        <img src="../assets/bilder/l25-hof.webp" alt="Begrünter Hof mit Balkonen und Sitzbereichen am Wohnhaus" width="1080" height="1440" loading="lazy">
-        <figcaption class="caption">Hofperspektive</figcaption>
-      </figure>
-        <div class="project-pair-plans">
-          <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/l25-erdgeschoss.webp" target="_blank" rel="noopener" aria-label="Erdgeschoss mit Hof vergrößern (neuer Tab)">
-          <img src="../assets/bilder/l25-erdgeschoss.webp" alt="Erdgeschoss mit Gemeinschaftsräumen, Ladeneinheit und Hof" width="1600" height="2120" loading="lazy">
-        </a>
-        <figcaption class="caption">Erdgeschoss mit Hof</figcaption>
-      </figure>
+    <section class="project-chapter leaf-section" id="konzept" aria-labelledby="konzept-titel">
+      <header class="leaf-section-intro">
+        <h2 class="section-title" id="konzept-titel">Die Häuserzeile weiterbauen</h2>
+        <div class="leaf-section-copy">
+          <p>Die Westfassade greift den Rhythmus der benachbarten Gebäude auf. Ein höheres Erdgeschoss bildet den Sockel. Über ihm gliedern Gesimse die drei Regelgeschosse, und vier Fenster je Etage setzen die Ordnung der Straße fort.</p>
+          <p>Die Traufe führt die Dachkante der Nachbarhäuser weiter. Das ausgebaute Krüppelwalmdach mit Gauben nimmt eine im Westend verbreitete Dachform auf.</p>
         </div>
-      </div>
-      <div class="project-pair">
-        <figure>
-        <img src="../assets/bilder/l25-innen.webp" alt="Innenraum mit sichtbaren Holzbalken und einer langen Fensterseite" width="1184" height="1440" loading="lazy">
-        <figcaption class="caption">Innenperspektive</figcaption>
-      </figure>
-        <div class="project-pair-plans">
-          <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/l25-gebaeudeschnitt.webp" target="_blank" rel="noopener" aria-label="Gebäudeschnitt zwischen Straße und Hof vergrößern (neuer Tab)">
-          <img src="../assets/bilder/l25-gebaeudeschnitt.webp" alt="Gebäudeschnitt mit Wohnungen, Balkonen und Hof zwischen den Nachbarhäusern" width="2400" height="1600" loading="lazy">
+      </header>
+      <div class="plan-gallery">
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/l25-strassenansicht.webp" target="_blank" rel="noopener" aria-label="Straßenansicht · West vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-strassenansicht.webp" alt="Westfassade mit abgesetzter Sockelzone, Gesimsen und Dachgauben zwischen den Nachbarhäusern" width="2406" height="1314" loading="lazy">
         </a>
-        <figcaption class="caption">Gebäudeschnitt zwischen Straße und Hof</figcaption>
+        <figcaption class="caption">Straßenansicht · West</figcaption>
       </figure>
+      </div>
+    </section>
+    <section class="project-chapter leaf-section" id="plaene" aria-labelledby="plaene-titel">
+      <header class="leaf-section-intro">
+        <h2 class="section-title" id="plaene-titel">Buchladen und Hauseingang</h2>
+        <div class="leaf-section-copy">
+          <p>Der Buchladen aus dem früheren Gebäude bekommt wieder einen Platz an der Straße. Große Fenster öffnen die Gewerbeeinheit zum Gehweg. Lager und Nebenräume liegen weiter innen.</p>
+          <p>Für die Bewohner führt die nördliche Durchfahrt an der Ladeneinheit vorbei zum Hof. Dort markiert der leicht vorspringende Treppenhauskörper den Hauseingang. Fahrrad- und Müllraum liegen in der Nähe.</p>
         </div>
+      </header>
+      <div class="plan-gallery">
+        <figure>
+        <img src="../assets/bilder/l25-innen.webp" alt="Bücherregale, ein langer Tisch und eine sichtbare Holzbalkendecke im Buchladen" width="1184" height="1440" loading="lazy">
+        <figcaption class="caption">Buchladen an der Ligsalzstraße</figcaption>
+      </figure>
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/l25-erdgeschoss.webp" target="_blank" rel="noopener" aria-label="Erdgeschoss mit Buchladen und Hof vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-erdgeschoss.webp" alt="Grundriss mit Ladeneinheit zur Straße, seitlicher Durchfahrt und Freiraum im Blockinneren" width="1600" height="2120" loading="lazy">
+        </a>
+        <figcaption class="caption">Erdgeschoss mit Buchladen und Hof</figcaption>
+      </figure>
       </div>
+    </section>
+    <section class="project-chapter leaf-section" id="hof" aria-labelledby="hof-titel">
+      <header class="leaf-section-intro">
+        <h2 class="section-title" id="hof-titel">Ein gemeinsamer Raum im Block</h2>
+        <div class="leaf-section-copy">
+          <p>Der Hof vermittelt zwischen dem Hauseingang und dem privaten Wohnen. Ein Kiesweg führt zur gemeinschaftlichen Terrasse im rückwärtigen Teil des Grundstücks. Der dort angeordnete Gemeinschaftsraum kann für Treffen und Feste genutzt werden.</p>
+          <p>Die Ostfassade öffnet sich mit Balkonen zum Grün. Der hervortretende Treppenhauskörper fasst die Balkone seitlich und macht den Eingang vom Hof aus erkennbar.</p>
+        </div>
+      </header>
+      <div class="plan-gallery">
+        <figure>
+        <img src="../assets/bilder/l25-hof.webp" alt="Blick durch den begrünten Hof auf Hauseingang und Balkone" width="1080" height="1440" loading="lazy">
+        <figcaption class="caption">Hof mit Bäumen und Balkonen</figcaption>
+      </figure>
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/l25-hofansicht.webp" target="_blank" rel="noopener" aria-label="Hofansicht · Ost vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-hofansicht.webp" alt="Hoffassade mit Balkonen, Treppenhaus und angrenzender Bebauung" width="2406" height="1290" loading="lazy">
+        </a>
+        <figcaption class="caption">Hofansicht · Ost</figcaption>
+      </figure>
       </div>
-      <section class="project-additional">
-        <h3 class="project-additional-title">Weitere Darstellungen</h3>
-        <div class="plan-gallery">
-          <figure class="plan-figure">
-        <a class="plan-preview plan-preview-inset" href="../assets/bilder/l25-regelgeschoss.webp" target="_blank" rel="noopener" aria-label="Regelgeschoss vergrößern (neuer Tab)">
-          <img src="../assets/bilder/l25-regelgeschoss.webp" alt="Zwei Wohnungen eines Regelgeschosses mit gemeinsamer Erschließung" width="1506" height="1699" loading="lazy">
+    </section>
+    <section class="project-chapter leaf-section" id="wohnen" aria-labelledby="wohnen-titel">
+      <header class="leaf-section-intro">
+        <h2 class="section-title" id="wohnen-titel">Zwei Wohnungen pro Etage</h2>
+        <div class="leaf-section-copy">
+          <p>Das zentrale Treppenhaus erschließt zwei gespiegelte Wohnungen je Geschoss. Ihre Räume reichen von der Straße im Westen bis zum Hof im Osten. Der Grundriss bekommt so auf beiden Seiten Tageslicht.</p>
+          <p>Ein Verteilerflur erschließt Schlafzimmer, Arbeits- oder Kinderzimmer und Bad. Die Wohnküche liegt zum Hof und öffnet sich zu einem tiefen Balkon. Die Küchenzeile liegt am Badkern, wodurch die Installationswege kurz bleiben.</p>
+        </div>
+      </header>
+      <div class="plan-gallery">
+        <figure>
+        <img src="../assets/bilder/l25-wohnung.webp" alt="Wohnung mit Esstisch, Holzdecke und Blick in die angrenzenden Räume" width="1384" height="2112" loading="lazy">
+        <figcaption class="caption">Wohnküche mit sichtbarer Holzbalkendecke</figcaption>
+      </figure>
+        <figure>
+        <img src="../assets/bilder/l25-blick-zum-hof.webp" alt="Innenperspektive mit sichtbaren Holzbalken und Blick durch die Öffnung ins Hofgrün" width="1026" height="1596" loading="lazy">
+        <figcaption class="caption">Blick durch die Wohnung zum Hof</figcaption>
+      </figure>
+      </div>
+    </section>
+    <section class="project-chapter leaf-section" id="grundrisse" aria-labelledby="grundrisse-titel">
+      <header class="leaf-section-intro">
+        <h2 class="section-title" id="grundrisse-titel">Regelgeschoss und Dachgeschoss</h2>
+        <div class="leaf-section-copy">
+          <p>Im Regelgeschoss sind die beiden Wohnungszugänge und die zentralen Nebenräume am Treppenhaus gebündelt. Die Wohnräume öffnen sich zu den beiden Fassaden.</p>
+          <p>Das Dachgeschoss behält die Erschließung und die Anordnung der beiden Wohnungen bei. Dachschrägen und Gauben verändern die Zuschnitte. Beide Pläne zeigen denselben Ausschnitt, sodass Treppenhaus und Außenwände direkt vergleichbar sind.</p>
+        </div>
+      </header>
+      <div class="plan-gallery">
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/l25-grundriss-regel.webp" target="_blank" rel="noopener" aria-label="Regelgeschoss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-grundriss-regel.webp" alt="Zwei durchgesteckte Wohnungen mit gemeinsamem Treppenhaus und hofseitigen Balkonen" width="1184" height="1168" loading="lazy">
         </a>
         <figcaption class="caption">Regelgeschoss</figcaption>
       </figure>
-          <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/l25-fassadenschnitt.webp" target="_blank" rel="noopener" aria-label="Fassadenschnitt vergrößern (neuer Tab)">
-          <img src="../assets/bilder/l25-fassadenschnitt.webp" alt="Vertikaler Schnitt durch die Fassade und ihre Geschossanschlüsse" width="619" height="1950" loading="lazy">
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/l25-grundriss-dach.webp" target="_blank" rel="noopener" aria-label="Dachgeschoss vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-grundriss-dach.webp" alt="Zwei Wohnungen im ausgebauten Dachgeschoss, im selben Ausschnitt wie das Regelgeschoss" width="1184" height="1168" loading="lazy">
         </a>
-        <figcaption class="caption">Fassadenschnitt</figcaption>
+        <figcaption class="caption">Dachgeschoss</figcaption>
       </figure>
-          <figure class="plan-figure">
-        <a class="plan-preview" href="../assets/bilder/l25-wandaufbau.webp" target="_blank" rel="noopener" aria-label="Schichten der Außenwand vergrößern (neuer Tab)">
-          <img src="../assets/bilder/l25-wandaufbau.webp" alt="Schnitt und aufgelöste Axonometrie mit beschrifteten Schichten einer Außenwand" width="2099" height="1360" loading="lazy">
-        </a>
-        <figcaption class="caption">Schichten der Außenwand</figcaption>
-      </figure>
-        </div>
-      </section>
+      </div>
     </section>
-    <section class="project-chapter" id="abschluss" aria-labelledby="abschluss-titel">
-      <h2 id="abschluss-titel" class="section-title">Materialversuch</h2>
-      <div class="project-models">
+    <section class="project-chapter leaf-section" id="schnitt" aria-labelledby="schnitt-titel">
+      <header class="leaf-section-intro">
+        <h2 class="section-title" id="schnitt-titel">Das Haus im Schnitt</h2>
+        <div class="leaf-section-copy">
+          <p>Im Gebäudeschnitt lassen sich Sockel, Wohnungen und Dach als zusammenhängender Aufbau lesen. Das höhere Erdgeschoss bietet Platz für den Buchladen. Darüber wiederholen sich die Wohngeschosse, während der Dachraum unter dem Krüppelwalm seine eigene Geometrie erhält.</p>
+          <p>Die Nutzungsaxonometrien zeigen, wie der öffentliche Laden, der gemeinsame Erschließungskern, die Gemeinschaftsräume und die privaten Wohnungen verteilt sind.</p>
+        </div>
+      </header>
+      <div class="plan-gallery">
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/l25-gebaeudeschnitt.webp" target="_blank" rel="noopener" aria-label="Gebäudeschnitt vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-gebaeudeschnitt.webp" alt="Schnitt durch den Buchladen und die darüberliegenden Wohnungen" width="2400" height="1600" loading="lazy">
+        </a>
+        <figcaption class="caption">Gebäudeschnitt</figcaption>
+      </figure>
+        <figure class="plan-figure">
+        <a class="plan-preview" href="../assets/bilder/l25-nutzungen.webp" target="_blank" rel="noopener" aria-label="Nutzungsverteilung im Haus vergrößern (neuer Tab)">
+          <img src="../assets/bilder/l25-nutzungen.webp" alt="Axonometrien der Wohnungen, Erschließung, Gemeinschaftsräume und Gewerbeeinheit" width="1353" height="1549" loading="lazy">
+        </a>
+        <figcaption class="caption">Nutzungsverteilung im Haus</figcaption>
+      </figure>
+      </div>
+    </section>
+    <section class="project-chapter leaf-section" id="modellfotos" aria-labelledby="modellfotos-titel">
+      <header class="leaf-section-intro">
+        <h2 class="section-title" id="modellfotos-titel">Straße und Hof im Modell</h2>
+        <div class="leaf-section-copy">
+          <p>Im Modell lässt sich das Verhältnis zur Nachbarbebauung von beiden Seiten lesen. Zur Straße schließt das Haus die Zeile. Zum Blockinneren zeigen die Balkone und der Hof eine offenere Seite des Entwurfs.</p>
+        </div>
+      </header>
+      <div class="plan-gallery">
         <figure>
-        <img src="../assets/bilder/l25-materialversuch.webp" alt="Musterstück mit Hanfkalk und sichtbaren Holzteilen auf einem Rollwagen in der Werkstatt" width="1218" height="1349" loading="lazy">
-        <figcaption class="caption">Hanfkalk-Musterstück in der Werkstatt</figcaption>
+        <img src="../assets/bilder/l25-modell-strasse.webp" alt="Modell des Neubaus in der bestehenden Häuserzeile" width="1448" height="1712" loading="lazy">
+        <figcaption class="caption">Modell von der Straßenseite</figcaption>
+      </figure>
+        <figure>
+        <img src="../assets/bilder/l25-modell-hof.webp" alt="Rückseite des Modells mit Balkonen und Bäumen im Hof" width="1424" height="1712" loading="lazy">
+        <figcaption class="caption">Modell von der Hofseite</figcaption>
       </figure>
       </div>
     </section>

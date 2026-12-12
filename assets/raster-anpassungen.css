@@ -27,43 +27,6 @@
       "vertikal": 50,
       "bildfolge": 3
     },
-    "kulturgarage-querschnitt.webp": {
-      "rahmenBreite": 31.909,
-      "rahmenHoehe": 12.136,
-      "rahmenOben": 0,
-      "bildGroesse": 100,
-      "bildX": 0,
-      "bildY": 0,
-      "ausschnittBreite": 100,
-      "ausschnittHoehe": 100,
-      "horizontal": 50,
-      "vertikal": 50
-    },
-    "kulturgarage-laengsschnitt.webp": {
-      "rahmenBreite": 31.909,
-      "rahmenHoehe": 12.136,
-      "ausschnittBreite": 100,
-      "ausschnittHoehe": 100,
-      "horizontal": 50,
-      "vertikal": 50
-    },
-    "kulturgarage-erdgeschoss.webp": {
-      "rahmenBreite": 31.909,
-      "rahmenHoehe": 12.136,
-      "rahmenOben": 0,
-      "rahmenLinks": 0,
-      "bildGroesse": 147,
-      "bildX": 22.25,
-      "bildY": -5,
-      "ausschnittBreite": 100,
-      "ausschnittHoehe": 100,
-      "horizontal": 50,
-      "vertikal": 50,
-      "platz": {
-        "start": 1,
-        "spalten": 4
-      }
-    },
     "kulturgarage-axonometrie.webp": {
       "rahmenBreite": 100,
       "rahmenHoehe": null,
@@ -183,13 +146,6 @@ main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure i
 main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-schwarzplan.webp"]) { height: auto; grid-template-rows: auto; }
 main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure:has(> img[src$="/kulturgarage-schwarzplan.webp"]), main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-schwarzplan.webp"]) { overflow-x: clip; }
 main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure img[src$="/kulturgarage-schwarzplan.webp"] { max-width: 99.975%; width: 99.975%; height: auto; min-height: 0; max-height: none; aspect-ratio: 99.975 / 82.329; object-fit: contain; --raster-bild-faktor: 1.16; --raster-bild-x: -0.571; --raster-bild-y: 0.924; object-fit: contain; transform-origin: center; transform: translate(-0.571%, 0.924%) scale(1.16); clip-path: inset(6.1000% 6.4043% 7.6931% 7.3888%); --raster-bildfolge: 3; }
-main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-querschnitt.webp"]) { height: auto; grid-template-rows: auto; }
-main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure img[src$="/kulturgarage-querschnitt.webp"] { max-width: 31.909%; width: 31.909%; height: auto; min-height: 0; max-height: none; aspect-ratio: 31.909 / 12.136; object-fit: contain; }
-main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-laengsschnitt.webp"]) { height: auto; grid-template-rows: auto; }
-main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure img[src$="/kulturgarage-laengsschnitt.webp"] { max-width: 31.909%; width: 31.909%; height: auto; min-height: 0; max-height: none; aspect-ratio: 31.909 / 12.136; object-fit: contain; }
-main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-erdgeschoss.webp"]) { height: auto; grid-template-rows: auto; }
-main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure:has(> img[src$="/kulturgarage-erdgeschoss.webp"]), main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure .plan-preview:has(> img[src$="/kulturgarage-erdgeschoss.webp"]) { overflow-x: clip; }
-main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure img[src$="/kulturgarage-erdgeschoss.webp"] { max-width: 31.909%; width: 31.909%; height: auto; min-height: 0; max-height: none; aspect-ratio: 31.909 / 12.136; object-fit: contain; --raster-bild-faktor: 1.47; --raster-bild-x: 22.25; --raster-bild-y: -5; object-fit: contain; transform-origin: center; transform: translate(22.25%, -5%) scale(1.47); clip-path: inset(19.3878% 31.1224% 12.5850% 0.8503%); --raster-start: 1; --raster-spalten: 4; }
 main.project-page.project-page-grid[data-raster-projekt="kulturgarage"] figure img[src$="/kulturgarage-axonometrie.webp"] { --raster-start: 5; --raster-spalten: 4; --raster-bildfolge: 2; }
 main.project-page.project-page-grid[data-raster-projekt="pinakothek"] figure .plan-preview:has(> img[src$="/pinakothek-konzept.webp"]) { height: auto; grid-template-rows: auto; }
 main.project-page.project-page-grid[data-raster-projekt="pinakothek"] figure img[src$="/pinakothek-konzept.webp"] { width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 100 / 162.418; object-fit: contain; --raster-oben-erweitert: 1; margin-block-start: max(-5.524%, var(--raster-oben-grenze, 0px)); --raster-start: 1; --raster-spalten: 3; }

@@ -1,7 +1,7 @@
 import { copyFile, mkdir, readFile } from 'node:fs/promises';
 import { dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { projektbestand } from './projektbestand.mjs';
+import { projektbestand, projektseiten } from './projektbestand.mjs';
 
 const quelle = fileURLToPath(new URL('../', import.meta.url));
 const ziel = join(quelle, '_site');
@@ -9,7 +9,7 @@ await mkdir(ziel);
 const projekte = (await projektbestand()).filter(({ sichtbar }) => sichtbar);
 const dateien = new Set([
   'index.html', 'projekte.html', 'kontakt.html', 'assets/schrift/OFL.txt',
-  ...projekte.map(({ id }) => `projekte/${id}.html`),
+  ...projekte.flatMap((projekt) => projektseiten(projekt).map(({ datei }) => datei)),
 ]);
 
 for (const datei of dateien) {

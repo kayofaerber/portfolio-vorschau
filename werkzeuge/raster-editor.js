@@ -480,9 +480,11 @@ projektwahl.addEventListener('change', () => {
 });
 
 vorschau.addEventListener('load', () => {
+  groessenBeobachter.disconnect();
   const seite = vorschau.contentDocument;
   hauptteil = seite?.querySelector('[data-raster-projekt]');
   if (!hauptteil) return;
+  document.getElementById('projektseite').href = seite.URL;
 
   // Das Original liest seine gespeicherte CSS-Datei. Der Editor ersetzt sie in der Vorschau live.
   const gespeichert = seite.querySelector('link[href$="/raster-anpassungen.css"]');
@@ -574,7 +576,7 @@ vorschau.addEventListener('load', () => {
   });
   seite.addEventListener('click', (ereignis) => {
     const link = ereignis.target.closest('a');
-    if (link && !link.getAttribute('href').startsWith('#')) ereignis.preventDefault();
+    if (link && !link.getAttribute('href').startsWith('#') && !link.closest('.project-leaf-nav')) ereignis.preventDefault();
   });
   felderBefuellen();
   vorschauAktualisieren(true);

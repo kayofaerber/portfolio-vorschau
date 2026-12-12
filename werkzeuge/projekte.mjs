@@ -1,3 +1,5 @@
+import { l25Blaetter } from './l25-blaetter.mjs';
+
 export const startseite = {
   titelbild: 'pinakothek',
   auswahl: ['l25', 'kulturgarage'],
@@ -14,7 +16,6 @@ export const projekte = [
   {
     id: 'l25',
     spaltenraster: true,
-    originalformate: true,
     titel: 'L25',
     untertitel: 'Bauen mit Hanf, Holz und Lehm',
     art: 'Masterthesis',
@@ -22,43 +23,10 @@ export const projekte = [
     ort: 'München',
     hochschule: 'Technische Universität München',
     gruppe: 'Entwurfsstudien',
-    text: 'Die Masterthesis untersucht, wie sich Hanf, Holz und Lehm im städtischen Wohnungsbau einsetzen lassen. Der Entwurf für ein Wohnhaus an der Ligsalzstraße übersetzt die Materialstudien in eine konkrete Bauaufgabe.',
-    vertiefung: ['Im Erdgeschoss liegen Gewerbe und Gemeinschaftsräume, darüber die Wohnungen. Der Schnitt zeigt die Geschosse zwischen Straße und Hof. In der Konstruktion übernehmen der Kern aus Brettsperrholz, das Holztragwerk und die Gebäudehülle verschiedene Aufgaben. Ein Musterstück aus Hanfkalk ergänzt die gezeichneten Wanddetails.'],
-    konzept: [
-      { titel: 'Material als Ausgangspunkt', text: 'Hanf, Holz und Lehm werden daraufhin untersucht, welche Aufgaben sie im Bau übernehmen können.' },
-      { titel: 'Vom Detail zum Stadthaus', text: 'Die Materialstudien werden an einem konkreten Wohnhaus erprobt, vom Grundriss bis zum Fassadenaufbau.' },
-    ],
-    bild: { datei: 'l25-strasse.webp', breite: 1093, hoehe: 1640, alt: 'Straßenperspektive des Wohnhauses L25 zwischen zwei Bestandsgebäuden', beschriftung: 'Straßenansicht, Entwurfsvisualisierung' },
+    text: 'Ein Wohnhaus an der Ligsalzstraße und eine Untersuchung zu Hanf, Holz und Lehm im städtischen Wohnungsbau.',
+    bild: l25Blaetter[0].bild,
     vorschau: { datei: 'l25-hof.webp', alt: 'Begrünter Hof mit Balkonen des Wohnhauses L25' },
-    konzeptbilder: [
-      { datei: 'l25-nutzungen.webp', breite: 1353, hoehe: 1549, alt: 'Drei Axonometrien markieren Wohnungen, Erschließung, Gemeinschaftsräume und Gewerbe nach Geschoss', beschriftung: 'Nutzungsverteilung im Haus' },
-      { datei: 'l25-konstruktion.webp', breite: 1605, hoehe: 1650, alt: 'Vier Aufbauschritte vom Keller über Kern und Holztragwerk bis zur Gebäudehülle', beschriftung: 'Aufbau des Tragwerks und der Hülle' },
-    ],
-    praesentation: {
-      lage: 'Das Wohnhaus schließt eine Lücke in der Ligsalzstraße. Die Straßenfront setzt die Häuserzeile fort. Zum Hof öffnen sich das Erdgeschoss und die Balkone der Wohnungen.',
-      titel: 'Von der Straße zum Hof',
-      kompakt: true,
-      paare: [
-        {
-          bild: { datei: 'l25-hof.webp', breite: 1080, hoehe: 1440, alt: 'Begrünter Hof mit Balkonen und Sitzbereichen am Wohnhaus', beschriftung: 'Hofperspektive' },
-          plaene: [{ datei: 'l25-erdgeschoss.webp', breite: 1600, hoehe: 2120, alt: 'Erdgeschoss mit Gemeinschaftsräumen, Ladeneinheit und Hof', beschriftung: 'Erdgeschoss mit Hof' }],
-        },
-        {
-          bild: { datei: 'l25-innen.webp', breite: 1184, hoehe: 1440, alt: 'Innenraum mit sichtbaren Holzbalken und einer langen Fensterseite', beschriftung: 'Innenperspektive' },
-          plaene: [{ datei: 'l25-gebaeudeschnitt.webp', breite: 2400, hoehe: 1600, alt: 'Gebäudeschnitt mit Wohnungen, Balkonen und Hof zwischen den Nachbarhäusern', beschriftung: 'Gebäudeschnitt zwischen Straße und Hof' }],
-        },
-      ],
-      weiterePlaeneOffen: true,
-      weiterePlaene: [
-        { datei: 'l25-regelgeschoss.webp', breite: 1506, hoehe: 1699, alt: 'Zwei Wohnungen eines Regelgeschosses mit gemeinsamer Erschließung', beschriftung: 'Regelgeschoss', einzug: true },
-        { datei: 'l25-fassadenschnitt.webp', breite: 619, hoehe: 1950, alt: 'Vertikaler Schnitt durch die Fassade und ihre Geschossanschlüsse', beschriftung: 'Fassadenschnitt' },
-        { datei: 'l25-wandaufbau.webp', breite: 2099, hoehe: 1360, alt: 'Schnitt und aufgelöste Axonometrie mit beschrifteten Schichten einer Außenwand', beschriftung: 'Schichten der Außenwand' },
-      ],
-      abschluss: {
-        titel: 'Materialversuch',
-        bilder: [{ datei: 'l25-materialversuch.webp', breite: 1218, hoehe: 1349, alt: 'Musterstück mit Hanfkalk und sichtbaren Holzteilen auf einem Rollwagen in der Werkstatt', beschriftung: 'Hanfkalk-Musterstück in der Werkstatt' }],
-      },
-    },
+    blaetter: l25Blaetter,
   },
   {
     id: 'kulturgarage',
@@ -108,7 +76,7 @@ export const projekte = [
       ],
       weiterePlaeneOffen: true,
       weiterePlaene: [
-        { datei: 'kulturgarage-erdgeschoss.webp', breite: 2400, hoehe: 1328, alt: 'Erdgeschoss des Wohnblocks mit Hof, Rampenzugang und umliegenden Freiflächen', beschriftung: 'Erdgeschoss im Umfeld' },
+        { datei: 'kulturgarage-erdgeschoss.webp', breite: 2400, hoehe: 1328, alt: 'Erdgeschoss des Wohnblocks mit Hof, Rampenzugang und umliegenden Freiflächen', beschriftung: 'Erdgeschoss im Umfeld', breit: true },
         { datei: 'kulturgarage-laengsschnitt.webp', breite: 2400, hoehe: 721, alt: 'Längsschnitt durch den Baukörper und die darunterliegenden Rampenebenen', beschriftung: 'Längsschnitt' },
         { datei: 'kulturgarage-querschnitt.webp', breite: 2200, hoehe: 872, alt: 'Querschnitt durch die Bebauung und die unterirdische Halle', beschriftung: 'Querschnitt' },
       ],

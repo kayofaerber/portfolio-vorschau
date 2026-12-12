@@ -1,6 +1,6 @@
 import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import { kontakt, startseite } from './projekte.mjs';
-import { projektbestand } from './projektbestand.mjs';
+import { projektbestand, projektseiten } from './projektbestand.mjs';
 import { projektgruppe, projektgruppen } from './projektgruppen.mjs';
 
 const website = new URL('../', import.meta.url);
@@ -72,7 +72,7 @@ function istSichtbar(projekt) {
 }
 
 function projektdatei(projekt, sichtbar = istSichtbar(projekt)) {
-  return `${sichtbar ? 'projekte' : 'entwuerfe'}/${projekt.id}.html`;
+  return projektseiten(projekt, sichtbar)[0].datei;
 }
 
 function bildkarte(projekt, hero = false) {
@@ -238,7 +238,60 @@ function medienbereich(projekt, zeigtPlaene, abschluss) {
     </section>${galerie}` : galerie;
 }
 
-function projektseite(projekt) {
+function blattabschnitt({ id, titel, text, punkte, medien }) {
+  const einzelmotiv = medien?.length === 1 && medien[0].breite <= medien[0].hoehe * 1.15;
+  return `<section class="project-chapter leaf-section${einzelmotiv ? ' leaf-section-single' : ''}" id="${html(id)}" aria-labelledby="${html(id)}-titel">
+      <header class="leaf-section-intro">
+        <h2 class="section-title" id="${html(id)}-titel">${html(titel)}</h2>
+        <div class="leaf-section-copy">
+          ${text.map((absatz) => `<p>${html(absatz)}</p>`).join('\n          ')}${punkte?.length ? `
+          <ul>${punkte.map((punkt) => `<li>${html(punkt)}</li>`).join('')}</ul>` : ''}
+        </div>
+      </header>${medien?.length ? `
+      <div class="plan-gallery">
+        ${medien.map((motiv) => motiv.foto ? abbildung(motiv) : planabbildung(motiv)).join('\n        ')}
+      </div>` : ''}
+    </section>`;
+}
+
+function blattseite(projekt, blatt) {
+  const { titel, text, bild: titelmotiv, abschnitte } = blatt;
+  const seiten = projektseiten(projekt);
+  const ersteSeite = blatt === seiten[0].blatt;
+  const zurueck = istSichtbar(projekt) ? '../projekte.html' : './_uebersicht.html';
+  const blattlinks = seiten.map(({ datei, blatt: ziel }) =>
+    `<a href="./${datei.split('/').at(-1)}"${ziel === blatt ? ' aria-current="page"' : ''}>${html(ziel.titel)}</a>`).join('\n      ');
+  const sprunglinks = abschnitte.map(({ id, titel, kurz }) =>
+    `<a href="#${html(id)}">${html(kurz ?? titel)}</a>`).join('\n      ');
+  const seitenTitel = ersteSeite ? projekt.titel : `${projekt.titel} · ${titel}`;
+  const scripts = ersteSeite ? ['raster-layout.js', 'projektblaetter.js'] : ['raster-layout.js'];
+
+  return layout({ titel: seitenTitel, beschreibung: text, pfad: '../', styles: ['projektdetail.css', 'assets/raster-anpassungen.css'], scripts, themeColor: '#ffffff', inhalt: `  <main id="inhalt" class="project-page shell project-page-grid project-leaf-page" data-raster-projekt="${html(projekt.id)}">
+    <nav class="project-leaf-nav" aria-label="${html(projekt.titel)} – Projektseiten">
+      ${blattlinks}
+    </nav>
+    <header class="project-opening project-leaf-heading" id="beschreibung">
+      <div class="project-header heading-block">
+        <a class="access-link" href="${zurueck}">Projektübersicht</a>
+        <p class="leaf-project-name">${html(projekt.titel)} <span class="small">· ${html(projekt.art)} ${html(projekt.jahr)}</span></p>
+        <h1 class="display-title">${html(titel)}</h1>${ersteSeite ? `
+        <p class="project-subtitle">${html(projekt.untertitel)}</p>` : ''}
+        <p class="leaf-intro">${html(text)}</p>
+      </div>
+      <div class="project-visuals" id="bilder">
+        ${abbildung(titelmotiv, true)}
+      </div>
+    </header>
+    <nav class="leaf-index" aria-label="Abschnitte auf dieser Seite">
+      ${sprunglinks}
+    </nav>
+    ${abschnitte.map(blattabschnitt).join('\n    ')}
+    <a class="access-link back-end" href="${zurueck}">Alle Projekte</a>
+  </main>` });
+}
+
+function projektseite(projekt, blatt) {
+  if (blatt) return blattseite(projekt, blatt);
   const uebersicht = istSichtbar(projekt)
     ? { pfad: '../projekte.html', titel: 'Projektübersicht', zurueck: 'Alle Projekte' }
     : { pfad: './_uebersicht.html', titel: 'Projektsichtbarkeit', zurueck: 'Zur Statusübersicht' };
@@ -406,14 +459,14 @@ const kontaktseite = layout({ titel: 'Kontakt', beschreibung: `Kontaktseite und 
 const dateien = [
   ['index.html', home], ['projekte.html', archiv], ['kontakt.html', kontaktseite],
   ['entwuerfe/_uebersicht.html', sichtbarkeitsuebersicht],
-  ...projekte.map((projekt) => [projektdatei(projekt), projektseite(projekt)]),
+  ...projekte.flatMap((projekt) => projektseiten(projekt).map(({ datei, blatt }) => [datei, projektseite(projekt, blatt)])),
 ];
 await Promise.all(['projekte/', 'entwuerfe/'].map((ordner) => mkdir(new URL(ordner, website), { recursive: true })));
-await Promise.all(projekte.map((projekt) => {
-  return unlink(new URL(projektdatei(projekt, !istSichtbar(projekt)), website)).catch((fehler) => {
+await Promise.all(projekte.flatMap((projekt) => projektseiten(projekt, !istSichtbar(projekt)).map(({ datei }) => {
+  return unlink(new URL(datei, website)).catch((fehler) => {
     if (fehler.code !== 'ENOENT') throw fehler;
   });
-}));
+})));
 await Promise.all(dateien.map(([datei, inhalt]) => writeFile(new URL(datei, website), inhalt, 'utf8')));
 console.log(`${sichtbareProjekte.length} sichtbare Projektseiten und ${entwuerfe.length} lokale Entwürfe erstellt.`);
 console.log('Statusübersicht: entwuerfe/_uebersicht.html');

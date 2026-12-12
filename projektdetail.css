@@ -26,6 +26,62 @@
 
 .project-chapter { margin-top: var(--chapter-gap); padding-top: 1rem; border-top: 1px solid var(--rule); }
 .project-chapter > .section-title { margin-bottom: 1.25rem; }
+.project-leaf-nav {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem clamp(.8rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+.project-leaf-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.85rem;
+  border-bottom: 2px solid transparent;
+  font-size: clamp(.85rem, 2vw, 1rem);
+  text-decoration: none;
+}
+.project-leaf-nav a[aria-current] { border-color: var(--ink); font-weight: 600; }
+.project-leaf-nav a:hover { text-decoration: underline; }
+.project-page.project-leaf-page [id] { scroll-margin-block-start: 4.25rem; }
+.project-leaf-page .project-leaf-heading { padding-block-start: clamp(1.7rem, 4vw, 3.6rem); }
+.project-leaf-page .project-leaf-heading .project-header { padding-block: 0; }
+.project-leaf-page .project-leaf-heading .display-title { font-size: clamp(2rem, 8.5vw, 3.2rem); }
+.project-leaf-heading .leaf-project-name { margin-block: 1.15rem .25rem; font-weight: 600; }
+.leaf-project-name .small { font-weight: 400; }
+.project-leaf-heading .leaf-intro { max-width: 44ch; margin-top: 1.15rem; }
+.project-page-grid.project-leaf-page .project-main-image img {
+  max-height: min(65svh, 37rem);
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+.leaf-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.25rem;
+  margin-top: clamp(1.35rem, 3vw, 2.4rem);
+  padding-block: .8rem;
+  border-block: 1px solid var(--rule);
+  font-size: .925rem;
+}
+.leaf-section-copy { max-width: 62ch; }
+.leaf-section-copy p + p, .leaf-section-copy ul { margin-top: .75rem; }
+.leaf-section-copy ul { padding-inline-start: 1.1rem; }
+.leaf-section-copy li + li { margin-top: .35rem; }
+.leaf-section-intro { display: grid; gap: .85rem; }
+.leaf-section .plan-gallery { margin-top: var(--project-gutter); }
+.project-page-grid .leaf-section .plan-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 46rem;
+  object-fit: contain;
+  object-position: left center;
+}
 .concept-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem clamp(1.25rem, 4vw, 4.2rem); max-width: 67rem; }
 .concept-steps :is(h3, h4) { margin: 0 0 .35rem; font-size: 1rem; font-weight: 600; }
 .concept-steps p { max-width: 47ch; }
@@ -153,8 +209,12 @@
   object-fit: contain;
 }
 [data-raster-projekt='kulturgarage'] .project-pair-plans { --plan-background: #efefef; }
-[data-raster-projekt='kulturgarage'] .project-additional .plan-preview:has(> img[src$='/kulturgarage-erdgeschoss.webp']) {
-  background: #f1f0f0;
+[data-raster-projekt='kulturgarage'] .project-additional {
+  --zusatz-plan-ratio: auto;
+}
+[data-raster-projekt='kulturgarage'] .project-additional .plan-preview img {
+  max-width: 100%;
+  max-height: none;
 }
 .project-page-grid .project-pair > figure .caption,
 .project-page-grid .project-main-image .caption,
@@ -190,8 +250,13 @@
   .project-page-grid .project-pair-plans > figure:only-child .plan-preview { max-width: none; }
   .project-page-grid .project-pair-plans > figure:only-child { max-width: none; }
   .project-page-grid .project-pairs-switchable .project-pair > :is(figure, .project-pair-plans) { grid-column: span 6; }
-  .project-page-grid .project-additional .plan-preview img { aspect-ratio: 2.5; object-position: left bottom; }
+  .project-page-grid .project-additional .plan-preview img { aspect-ratio: var(--zusatz-plan-ratio, 2.5); object-position: left bottom; }
   .project-page-grid .project-models img { width: 100%; height: auto; aspect-ratio: 1.1; max-height: 23rem; }
+
+  [data-raster-projekt='kulturgarage'] .project-additional .plan-gallery {
+    grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr));
+  }
+  [data-raster-projekt='kulturgarage'] .project-additional .plan-figure:not(.plan-figure-wide) { grid-column: span 6; }
 
   .pinakothek-project { --project-pair-ratio: 1.45; }
   .project-page-grid .concept-slider { max-width: none; }
@@ -281,6 +346,40 @@
   [data-raster-projekt='az-all'] { --plan-gallery-ratio: 1; }
   .literaturhochhaus-project .project-header .display-title { font-size: clamp(2rem, 4.1vw, 4.8rem); }
   .project-original-media.literaturhochhaus-project .plan-gallery > figure { grid-column: span 6; }
+  .project-page-grid .leaf-section .plan-gallery { align-items: stretch; }
+  .project-page-grid .leaf-section .plan-gallery > figure {
+    display: grid;
+    grid-column: span 6;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .project-page-grid .leaf-section .plan-gallery:has(> figure:nth-child(3)) > figure { grid-column: span 4; }
+  .leaf-section .plan-gallery .plan-preview { align-content: center; }
+  .leaf-section .plan-gallery figure > img { align-self: center; }
+  .project-page-grid .leaf-section .plan-gallery img { max-height: clamp(18rem, 42vw, 34rem); }
+  .project-leaf-page .project-leaf-heading .display-title { font-size: clamp(2rem, 4.2vw, 5rem); }
+  .leaf-section-intro { grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr)); gap: var(--project-gutter); }
+  .leaf-section-intro .section-title { grid-column: span 4; }
+  .leaf-section-intro .leaf-section-copy { grid-column: span 8; }
+  .project-page-grid .leaf-section .plan-gallery > figure:only-child { grid-column: span 9; }
+  .leaf-section-single {
+    display: grid;
+    grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr));
+    gap: var(--project-gutter);
+    align-items: start;
+  }
+  .leaf-section-single .leaf-section-intro {
+    display: block;
+    grid-column: span 5;
+  }
+  .leaf-section-single .leaf-section-copy { margin-top: .9rem; }
+  .project-page-grid .leaf-section-single .plan-gallery {
+    display: block;
+    grid-column: span 7;
+    margin-top: 0;
+  }
+  .project-page-grid .leaf-section-single .plan-gallery > figure:only-child { display: block; }
 }
 
 @media (min-width: 64rem) {
