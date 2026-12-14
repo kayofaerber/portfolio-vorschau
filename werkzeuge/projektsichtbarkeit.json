@@ -10,6 +10,6 @@
   "schraege-sache": true,
   "grande-tour": true,
   "faltstern": true,
-  "mehrfamilienhaus-hoefa": true,
-  "neuherbergstrasse": true
+  "mehrfamilienhaus-hoefa": false,
+  "neuherbergstrasse": false
 }
